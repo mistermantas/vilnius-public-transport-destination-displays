@@ -75,6 +75,7 @@ section.part{padding-top:clamp(52px,7vw,92px)}
 .panel[hidden]{display:none}
 .sign{margin:0 0 44px}.glass{background:#070808;border-radius:14px;padding:clamp(8px,1.5vw,20px)}.glass svg,.lcd svg{display:block;width:100%;height:auto}
 .lcd:not(.glass) svg{border-radius:14px;box-shadow:0 0 0 1px var(--line)}.sign:has(.small){max-width:820px}
+.board svg{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 18px rgba(0,0,0,.08)}
 .duo{display:grid;grid-template-columns:1fr 17%;gap:14px;align-items:center}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px}.cap p{font-size:14px;color:var(--mut)}.cap .row{flex:none;flex-wrap:nowrap;gap:8px}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows 260ms var(--out)}.fold>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s 260ms;margin:0 -4px;padding:0 4px}
@@ -456,7 +457,7 @@ const signs=[
 {id:'t215',g:'trolley',name:'Solaris Trollino II 15 AC, front',year:'2004–06',n:'7',a:'STOTIS',two:1,split:1,ex:[['7','STOTIS'],['3','ŠIAURĖS','MIESTELIS']],
  c:144,r:19,px:8,py:8.6,nf:N.b,nfs:N.bp,nc:15,ctr:[80,85.5,89],one:['b19','b16s','b7'],oneI:['b19s','b16s','b7'],icons:['stnf'],stn:'stnf',stnR:1,im:2,ci:71.5,en:['b7n'],wipe:250,l1:['b7'],l2:['b7w','b7'],y1:2,y2:12,flip:1,col:'#d6df4e',led:'#fbffc0',off:'#3b3f42',bg:'#2f3336',rr:.43,
  facts:'144 × 19 yellow flip-dots, each with its own light. On routes 1, 2, 7 and 20 to the station it also writes CENTRAL STATION. No photo showed that text, so its size is a guess.'},
-{id:'t215s',g:'trolley',name:'Solaris Trollino II 15 AC, side',year:'2004–06',n:'7',a:'Stotis',b:'PAŠILAIČIAI',two:1,via:'a',dash:' -',ex:[['7','Stotis','PAŠILAIČIAI'],['16','Lazdynai','STOTIS'],['3','Karoliniškės – Žvėrynas','ŠIAURĖS MIESTELIS']],
+{id:'t215s',g:'trolley',name:'Solaris Trollino II 15 AC, side',year:'2004–06',n:'7',a:'Žvėrynas – Stotis – Justiniškės',b:'PAŠILAIČIAI',two:1,via:'a',ex:[['7','Žvėrynas – Stotis – Justiniškės','PAŠILAIČIAI'],['16','Lazdynai','STOTIS'],['3','Karoliniškės – Žvėrynas','ŠIAURĖS MIESTELIS']],
  c:112,r:19,px:8,py:8.6,nf:N.b,nfs:N.bp,nc:8,ctr:[67,67,67],one:['b16s','b7'],wipe:250,l1:['b7l'],l2:['b7','b7n'],y1:1,y2:12,flip:1,col:'#d6df4e',led:'#fbffc0',off:'#3b3f42',bg:'#2f3336',rr:.43,
  facts:'A smaller flip-dot sign at the top of the first side window. 112 × 19 dots, measured on one photo. The first line steps through the places, each with a dash, and the second line keeps the destination.'},
 {id:'t215i',g:'trolley',name:'Solaris Trollino II 15 AC, inside',blank:120,year:'red dots, above the driver’s cab',n:'19',a:'SAULĖTEKIS',b:'Teodoro Narbuto st.',ex:[['19','SAULĖTEKIS','Teodoro Narbuto st.'],['19','SAULĖTEKIS','Lietuvos sąjūdžio kelias'],['7','STOTIS'],['1','KAROLINIŠKĖS']],
@@ -504,7 +505,7 @@ const stops=t=>t.split(/\s*[–—]\s*|\s+-\s+/).filter(Boolean); // "Stotis –
 const clock=()=>new Date().toLocaleTimeString('lt-LT',{timeZone:'Europe/Vilnius',hour:'2-digit',minute:'2-digit',hour12:false});
 function screens(s){const v=s.v,cs=s.en&&!(s.two&&v.b)&&isStn(v.a)&&ENG.test(v.n)?[{a:'CENTRAL STATION',f:s.en}]:[];
   if(s.stop)return[...(v.b?[{a:v.b,n:'',f:s.stop,full:1},{get a(){return'Laikas '+clock()},n:'',f:s.stop,full:1}]:[]),{},...cs];
-  if(s.via){const p=stops(v[s.via]);return p.length?(v.cyc?p:p.slice(0,1)).map(t=>({[s.via]:t+(s.dash||'')})):[{}]}
+  if(s.via){const p=stops(v[s.via]);return p.length?(v.cyc?p:p.slice(0,1)).map(t=>({[s.via]:t})):[{}]}
   if(s.launch&&!v.n&&v.a!==UKR&&v.a)return[{}]; // launch text: the red crest stays, a long text scrolls as one line
   const o=[s.uf&&v.a===UKR&&!v.b?{f:s.uf,y:s.uy}:{}];if(!v.cyc||!v.a||/^išvyksta/i.test(v.b))return o;
   o.push(...cs);if(s.ap&&!v.b&&/^oro\s+uostas$/i.test(v.a))o.push({a:'AIRPORT',f:s.ap});
@@ -715,13 +716,32 @@ const ireset=()=>inner.forEach(s=>{if(s.form.elements.view)s.form.elements.view.
 const iroute=i=>{const[n,to,,from,y]=ROUTES[i],p=PATHS[i],num=/[TB]/.test(y)&&kind(n)[1]!==y?y+n:n;inner.forEach(s=>iset(s,{n:num,from,to,list:s.id==='i18'?p.map(j=>STOPS[j].t).join('\n'):list(p),cur:s.id==='i18'?1:0,path:p,min:'1',rows:table(p[0],num)}))};
 const fonts=document.fonts?.load(`700 20px Mont`,'Aė').then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 20px Mont`,'Aė')))).then(()=>inner.forEach(idraw),()=>{})||Promise.resolve();
 /* ---------- the printed route board behind the glass of the older Škodas ---------- */
-const BOARD={id:'board',name:'White route board',year:'Škoda 9Tr, 14Tr and 15Tr',ver:0,v:{},ex:[['4','ANTAKALNIS – GEROSIOS VILTIES ST.','Centras'],['4','ANTAKALNIS – ŽEMIEJI PANERIAI','Centras'],['12','ŽIRMŪNAI – ŽEMIEJI PANERIAI','Šeimyniškių g. – J. Basanavičiaus g.']],
+const BOARD={id:'board',name:'White route board',year:'Škoda 9Tr, 14Tr and 15Tr',ver:0,v:{},ex:[['4','ANTAKALNIS – GEROSIOS VILTIES st.','Centras'],['4','ANTAKALNIS – ŽEMIEJI PANERIAI','Centras'],['12','ŽIRMŪNAI – ŽEMIEJI PANERIAI','Šeimyniškių g. – J. Basanavičiaus g.']],
  facts:'A printed board in a side window, copied from photos of a 9Tr and a 14Tr. The 9Tr also has one behind the windscreen. The number is on the left, the ends of the route are on top, and the places are below.'};
-/* one board: 1000 × 310; t(text, x, y, size, options) draws one text with its middle at x, y */
-const board=(v,t)=>{const w=v.a.length>22?v.a.split(/(?<=[–—-])\s*/):[v.a],A=w.length===2?w:[v.a],n=A.length+(v.b?1:0),y=n===3?[74,150,240]:n===2?A.length===2?[108,202]:[112,226]:[155],c=typeInk(v.n);t(v.n,128,160,v.n.length>2?120:v.n.length>1?170:250,{f:c,room:205});A.forEach((q,i)=>t(q,618,y[i],62,{f:RED2,room:700}));if(v.b)t(v.b,618,v.a?y[n-1]:155,42,{f:RED2,room:690,w:600})};
-const RED2='#b3161b',typeInk=n=>({G:GREEN,N:'#17181a',B:BLUE}[rtype(n)]||'#cf1a1f');
-{const s=BOARD,e=document.createElement('article');UI.card(e,s,'<div class="glass board"><svg role="img" viewBox="0 0 1000 310"></svg></div>',UI.field('n','Number',{c:'num',max:4})+UI.field('a','Ends of the route')+UI.field('b','Places'),UI.chips(s.ex.map(x=>esc(x[0]+' '+x[1]))));
- $('#g-trolley').append(e);s.svg=$('svg',e);s.form=$('form',e);s.draw=()=>{const q=s.form.elements;s.v={n:q.n.value.trim(),a:q.a.value.trim(),b:q.b.value.trim()};let o=rc(0,0,1000,310,'#f7f7f3');board(s.v,(t,x,y,fs,p)=>o+=tx(t,x,y,fs,{...p,m:1,a:'middle'}));s.svg.innerHTML=o;s.svg.setAttribute('aria-label',[s.name,...Object.values(s.v)].join(' '));s.ver++};
+/* the lettering of the board: every letter is one line of an even width, as on road signs. Capitals are 14 high, small letters 10; y runs down, the baseline is 0 */
+const DIN={A:[8.8,'M0 0L4.4-14 8.8 0M1.4-4.4H7.4'],B:[8,'M0-7.4V-14H4.4A3.3 3.3 0 0 1 4.4-7.4H0V0H4.4A3.7 3.7 0 0 0 4.4-7.4'],C:[7.8,'M7.8-3.7A3.9 3.9 0 0 1 0-3.9V-10.1A3.9 3.9 0 0 1 7.8-10.3'],D:[8,'M0 0V-14H4A4 4 0 0 1 8-10V-4A4 4 0 0 1 4 0Z'],E:[7,'M7 0H0V-14H7M0-7.3H6'],F:[7,'M0 0V-14H7M0-7.1H6'],G:[8,'M7.9-10.4A3.95 3.95 0 0 0 0-10.1V-3.9A3.95 3.95 0 0 0 7.9-3.9V-6.6H4.4'],H:[8.2,'M0 0V-14M8.2 0V-14M0-7.2H8.2'],I:[0,'M0 0V-14'],J:[5.6,'M5.6-14V-3.6A3.4 3.4 0 0 1 0-1.4'],K:[8.2,'M0 0V-14M7.8-14 0-5M3.1-8.6 8.2 0'],L:[6.6,'M0-14V0H6.6'],M:[10,'M0 0V-14L5-5.4 10-14V0'],N:[8.4,'M0 0V-14L8.4 0V-14'],O:[8,'M0-10A4 4 0 0 1 8-10V-4A4 4 0 0 1 0-4Z'],P:[8,'M0 0V-14H4.2A3.8 3.8 0 0 1 4.2-6.4H0'],Q:[8.6,'M0-10A4 4 0 0 1 8-10V-4A4 4 0 0 1 0-4ZM4.8-3.4 8.8.6'],R:[8.2,'M0 0V-14H4.2A3.8 3.8 0 0 1 4.2-6.4H0M4.4-6.4 8.2 0'],S:[7.8,'M7.4-11.6C6.8-13.2 5.4-14 3.9-14 1.8-14 .3-12.6.3-10.6.3-8.4 1.9-7.7 3.9-7.3 6-6.9 7.8-6.1 7.8-3.7 7.8-1.4 6.1 0 3.9 0 2 0 .6-.9 0-2.6'],T:[8.4,'M0-14H8.4M4.2-14V0'],U:[8,'M0-14V-4A4 4 0 0 0 8-4V-14'],V:[8.6,'M0-14 4.3 0 8.6-14'],W:[12.4,'M0-14 3.1 0 6.2-12 9.3 0 12.4-14'],X:[8.4,'M0-14 8.4 0M8.4-14 0 0'],Y:[8.4,'M0-14 4.2-6.6 8.4-14M4.2-6.6V0'],Z:[7.8,'M0-14H7.8L0 0H7.8'],
+ a:[6.6,'M.4-8.6C1-9.6 2-10 3.4-10 5.6-10 6.6-9 6.6-7V0M6.6-5.8H3C1-5.8 0-4.7 0-2.9 0-1.1 1.1 0 2.9 0 4.8 0 6.6-1 6.6-3'],b:[6.8,'M0-14V0M0-6.6A3.4 3.4 0 0 1 6.8-6.6V-3.4A3.4 3.4 0 0 1 0-3.4'],c:[6.2,'M6.2-8.6C5.6-9.6 4.6-10 3.4-10A3.4 3.4 0 0 0 0-6.6V-3.4A3.4 3.4 0 0 0 3.4 0C4.6 0 5.6-.4 6.2-1.4'],d:[6.8,'M6.8-14V0M6.8-6.6A3.4 3.4 0 0 0 0-6.6V-3.4A3.4 3.4 0 0 0 6.8-3.4'],e:[6.8,'M0-5H6.8V-6.6A3.4 3.4 0 0 0 0-6.6V-3.4A3.4 3.4 0 0 0 3.4 0C4.8 0 5.8-.5 6.5-1.5'],f:[4.4,'M4.8-14C2.6-14 1.6-13.2 1.6-11V0M0-9.6H4.4'],g:[6.8,'M6.8-10V.6A3.2 3.2 0 0 1 3.6 3.8C2.3 3.8 1.3 3.4.6 2.4M6.8-6.6A3.4 3.4 0 0 0 0-6.6V-3.4A3.4 3.4 0 0 0 6.8-3.4'],h:[6.6,'M0-14V0M0-6.7A3.3 3.3 0 0 1 6.6-6.7V0'],i:[0,'M0-10V0M0-14V-12.2'],j:[1.6,'M1.6-10V1.6C1.6 3 1 3.8-.6 3.8M1.6-14V-12.2'],k:[6.4,'M0-14V0M6-10 0-3.8M2.3-6.2 6.4 0'],l:[1.8,'M0-14V-2.2C0-.6.6 0 2.2 0'],m:[11.2,'M0-10V0M0-7.2A2.8 2.8 0 0 1 5.6-7.2V0M5.6-7.2A2.8 2.8 0 0 1 11.2-7.2V0'],n:[6.6,'M0-10V0M0-6.7A3.3 3.3 0 0 1 6.6-6.7V0'],o:[6.8,'M0-6.6A3.4 3.4 0 0 1 6.8-6.6V-3.4A3.4 3.4 0 0 1 0-3.4Z'],p:[6.8,'M0-10V4M0-6.6A3.4 3.4 0 0 1 6.8-6.6V-3.4A3.4 3.4 0 0 1 0-3.4'],q:[6.8,'M6.8-10V4M6.8-6.6A3.4 3.4 0 0 0 0-6.6V-3.4A3.4 3.4 0 0 0 6.8-3.4'],r:[4.8,'M0-10V0M0-6.6C0-9 1.4-10 3.2-10 4-10 4.6-9.8 5-9.4'],s:[6.2,'M6-8.5C5.4-9.5 4.4-10 3.1-10 1.4-10 .2-9.1.2-7.6.2-6 1.4-5.6 3.1-5.3 4.9-5 6.2-4.4 6.2-2.6 6.2-.9 4.9 0 3.1 0 1.7 0 .6-.5 0-1.6'],t:[4.4,'M1.6-13V-2.4C1.6-.7 2.4 0 4.4 0M0-9.7H4.4'],u:[6.6,'M6.6-10V0M0-10V-3.3A3.3 3.3 0 0 0 6.6-3.3'],v:[6.8,'M0-10 3.4 0 6.8-10'],w:[10.4,'M0-10 2.6 0 5.2-9 7.8 0 10.4-10'],x:[6.6,'M0-10 6.6 0M6.6-10 0 0'],y:[6.8,'M0-10 3.5 0M6.8-10 3 1.6C2.4 3.2 1.7 3.8 0 3.8'],z:[6.2,'M0-10H6.2L0 0H6.2'],
+ 0:[7.6,'M0-10.2A3.8 3.8 0 0 1 7.6-10.2V-3.8A3.8 3.8 0 0 1 0-3.8Z'],1:[4.2,'M0-10.8 4.2-14V0'],2:[7.6,'M.2-10.4A3.6 3.6 0 0 1 7.3-10.2C7.3-8.8 6.8-7.9 5.9-6.9L0 0H7.6'],3:[7.6,'M.3-11C.7-12.9 2-14 3.8-14A3.3 3.3 0 0 1 3.8-7.4H2.6M3.8-7.4A3.7 3.7 0 0 1 3.8 0C1.8 0 .4-1.1 0-3.1'],4:[8,'M4.9-14 0-3.2H8M5.9-6.6V0'],5:[7.6,'M7-14H.8L.4-6.8C1.2-8 2.4-8.6 3.8-8.6A3.8 3.8 0 0 1 7.6-4.8V-3.8A3.8 3.8 0 0 1 0-3'],6:[7.6,'M4.9-14 .6-6M0-4.2A3.8 4.2 0 0 1 7.6-4.2A3.8 4.2 0 0 1 0-4.2Z'],7:[7.4,'M0-11.6V-14H7.4L2.6 0'],8:[7.6,'M3.8-7.6A3.2 3.2 0 0 1 3.8-14A3.2 3.2 0 0 1 3.8-7.6A3.8 3.8 0 0 1 3.8 0A3.8 3.8 0 0 1 3.8-7.6Z'],9:[7.6,'M2.7 0 7-8M7.6-9.8A3.8 4.2 0 0 1 0-9.8A3.8 4.2 0 0 1 7.6-9.8Z'],
+ '-':[5,'M0-5.6H5'],'–':[7,'M0-5.6H7'],'.':[0,'M0-.9V.9'],',':[.6,'M.6-.9V.6L0 2.6'],'/':[6,'M0 1.4 6-14.6'],'(':[2.6,'M2.6-15C-.8-10.4-.8-3 2.6 1.6'],')':[2.6,'M0-15C3.4-10.4 3.4-3 0 1.6'],'„':[3,'M0-1V1M3-1V1'],'“':[3,'M0-14.6V-11.6M3-14.6V-11.6']};
+const DIAC={'\u030c':(x,t)=>`M${x-2.2} ${t-4.6}L${x} ${t-2.2} ${x+2.2} ${t-4.6}`,'\u0307':(x,t)=>`M${x} ${t-4}V${t-2.1}`,'\u0304':(x,t)=>`M${x-2.2} ${t-3}H${x+2.2}`,'\u0328':(x,t,w)=>`M${w-.3} 0C${w-2} 1.4 ${w-1.8} 3.4 ${w+.7} 3`};
+const SL=/[ATVWYXvwyxL]/; // sloping letters stand closer to their neighbours
+/* a line of text as one path: h = height of the capitals, x = left edge or middle */
+const din=(t,x,y,h,{room=1e9,mid,w=1.45}={})=>{const q=[];let X=0;for(const c of t.normalize('NFD')){if(SL.test(c))X-=X?.75:0;if(DIAC[c]){const l=q[q.length-1];if(l)q.push([DIAC[c](l[2]/2,l[3]?-10:-14,l[2]),l[1],l[2],l[3]]);continue}if(c===' '){X+=4.4;continue}const g=DIN[c]||DIN['-'];q.push([g[1],X,g[0],/[a-z]/.test(c)]);X+=g[0]+2.7-(SL.test(c)?.75:0)}
+  const W=Math.max(1,X-2.7),k=h/14,s=Math.min(k,room/W),x0=mid?x-W*s/2:x;return{g:q.map(([d,a])=>({d,x:x0+a*s})),s,y:y-(k-s)*5,w:w*k/s*Math.max(.72,s/k)}};
+/* one board, 1000 × 310, always two lines and always red. The marks are worn paint and dirt; they stay at the same places */
+const RED2='#c2203a',BW=1000,BH=310;
+const wear=(()=>{const r=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)},o=[];
+  for(let i=0;i<70;i++){const x=r(i+20)*1000,y=r(i+60)*310;for(let k=0;k<3;k++)o.push({d:`M${(x+k*7).toFixed(1)} ${(y+r(i*3+k)*9).toFixed(1)}h${(1+r(i+k*9)*5).toFixed(1)}`,c:'#7f7b6e',a:.08+r(i+k+40)*.16,w:1+r(i+7)*3})}
+  for(let i=0;i<34;i++){const l=8+r(i+130)*64;o.push({d:`M${r(i+100)*1000} ${r(i+160)*310}l${l} ${(r(i+190)-.5)*l*.7}`,c:i%3?'#8d8a80':'#55534c',a:.1+r(i+220)*.22,w:.8+r(i+250)*1.3})}
+  for(const[x,y]of[[0,0],[1000,0],[0,310],[1000,310]])for(let i=0;i<5;i++)o.push({d:`M${x} ${y+(y?-1:1)*(4+r(x+y+i)*40)}l${(x?-1:1)*(5+r(x+i*3)*26)} ${(y?1:-1)*4}`,c:'#7b776a',a:.22,w:2+r(i+x)*3});
+  o.push({d:'M0 306H1000',c:'#7b776a',a:.2,w:7},{d:'M0 3H1000',c:'#7b776a',a:.1,w:4});return o})();
+const chip=(()=>{const r=i=>{const v=Math.sin(i*91.7+1.3)*24634.6345;return v-Math.floor(v)},o=[];for(let i=0;i<210;i++){const l=1.5+r(i+300)*(i%7?6:26);o.push(`M${(r(i)*1000).toFixed(1)} ${(40+r(i+500)*230).toFixed(1)}l${l.toFixed(1)} ${((r(i+900)-.6)*l).toFixed(1)}`)}return o.join('')})();
+/* pen(path, {x, y, s}, width, colour, opacity) draws one line; the page draws SVG, the models draw on a canvas */
+const board=(v,pen)=>{const at={x:0,y:0,s:1};for(const q of wear)pen(q.d,at,q.w,q.c,q.a);const put=(...a)=>{const l=din(...a);for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,.92)};
+  let a=v.a,b=v.b;if(!b){const p=a.split(/\s*[–—]\s*|\s+-\s+/);if(p.length>1){b=p.pop();a=p.join(' – ')+' –'}}
+  put(v.n,34,240,172,{room:138,w:1.75});put(a,592,146,56,{room:782,mid:1,w:1.5});if(b)put(b,592,227,48,{room:760,mid:1,w:1.5});pen(chip,at,1.7,'#f4f3ec',.8)};
+{const s=BOARD,e=document.createElement('article');UI.card(e,s,'<div class="board"><svg role="img" viewBox="0 0 1000 310"></svg></div>',UI.field('n','Number',{c:'num',max:4})+UI.field('a','Ends of the route')+UI.field('b','Places'),UI.chips(s.ex.map(x=>esc(x[0]+' '+x[1]))));
+ $('#g-trolley').append(e);s.svg=$('svg',e);s.form=$('form',e);s.draw=()=>{const q=s.form.elements;s.v={n:q.n.value.trim(),a:q.a.value.trim(),b:q.b.value.trim()};let o=rc(0,0,BW,BH,'#f4f3ec');board(s.v,(d,q,w,c,a)=>o+=`<path d="${d}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(3)})" stroke="${c}" stroke-width="${(w/q.s).toFixed(2)}" stroke-opacity="${a}" stroke-linejoin="round" fill="none"/>`);s.svg.innerHTML=o;s.svg.setAttribute('aria-label',[s.name,...Object.values(s.v)].join(' '));s.ver++};
  s.set=(n,a,b)=>{const q=s.form.elements;q.n.value=n;q.a.value=a;q.b.value=b||'';s.draw()};s.form.addEventListener('input',s.draw);e.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>s.set(...s.ex[b.dataset.x]));fonts.finally(s.draw)}
 let ck=clock();setInterval(()=>{const t=performance.now(),c=clock(),n=c!==ck;ck=c;inner.forEach(s=>{const f=s.v.view==='ab'&&t>s.due;if(f){s.flipd=!s.flipd;s.due=t+8000}if(f||n&&!s.v.time)idraw(s)})},500);
 
@@ -1113,7 +1133,7 @@ const t4front=o=>[R(-1400,0,2800,3100,CR,0),
   ...each([-1,1],s=>[...head(s*1186,634,34,'#ffb84a'),...head(s*1057,616,47),...head(s*911,597,45)]),
   A([[-742,570],[742,570],[612,322],[-612,322]],RD,2),S([[-1400,318],[-1190,300],[-612,322]],2),S([[1400,318],[1190,300],[612,322]],2),
   ...plate(0,424,530,122,o.pl),...sun(0,775,162,76),{t:'VVT',x:-888,y:718,h:112,w:700,f:'#1c1c1c',o:1},{t:o.no,x:o.t18?860:-580,y:o.t18?800:724,h:112,w:600,f:'#2a2723',o:1},...(o.t18?[]:dog(962,875,1)),
-  ...both([S([[1234,322],[1236,1086],[1238,2450]],1,'#33393c')]),
+  ...both([A([[1236,300],[1236,1086],[1240,2450],[1262,2560],[1400,2560],[1400,300]],PO,2,0,{g:.6})]),
   ...wiper([-480,978],[-139,1716],[-119,1190],[-119,2228]),...wiper([639,1103],[139,1722],[83,1190],[83,2200])];
 const t4rear=o=>{const T8=o.t18;return settle([R(-1400,0,2800,3100,BK,0,0,{g:.75}),
   R(-1214,1656,2428,1150,'#0f1213',3,16,{g:.92}),{p:rr(T8?-900:-1010,T8?1850:1800,T8?1960:2170,(T8?2380:2310)-(T8?1850:1800),20),f:'glass',in:0,tint:['#1d2427','#465156','#20272a'],o:1},...(T8?[S([[-1214,2394],[1214,2394]],2,'#2e3436'),S([[-900,1656],[-900,2806]],1,'#2e3436')]:[]),
@@ -1133,16 +1153,15 @@ const t4rear=o=>{const T8=o.t18;return settle([R(-1400,0,2800,3100,BK,0,0,{g:.75
   ...both([S([[1226,318],[1226,1330],[1232,2480],[1196,2780]],1,'#4b5154')]),{p:rr(-1400,0,2800,386),cut:1}],low(320,1290,65))};
 /* gate of Vilnius: the mark above the front door */
 const gate=[[110,508],[175,262],[285,195],[278,265],[305,258],[332,175],[465,153],[450,235],[478,240],[505,160],[592,205],[575,310],[560,467],[505,467],[522,275],[497,270],[475,348],[388,325],[400,248],[345,258],[332,330],[230,378],[235,310],[205,318],[165,503]].map(([x,y])=>[1460-(x-110)*880/482,2424+(508-y-(x-110)*.085)*.79]);
+const PO='#24282b';
 const t4base=(L,o)=>[R(-300,0,L+600,3300,CR,0),
   A([[-300,498],[L+300,498],[L+300,200],[-300,200]],RD,2),S([[290,378],[L+300,378]],1),
   // the dark band and the roof line
   A([[-300,2375],[-300,1214],[L-900,1214],[L-840,1276,40],[L+300,1290],[L+300,2375]],BK,2,0,{g:.8}),
   A([[-300,2736],[-300,2375],[L+300,2375],[L+300,2736]],RD,2,0,{g:.55}),A([[-300,3300],[-300,2736],[L+300,2736],[L+300,3300]],o.top||RD,2,0,{g:.5}),
   ...o.roof,A([[L+300,1290],[L-150,1266],[L-31,1252],[L+300,1240]],BK,0),
-  A([[-300,3300],[-300,200],[470,200],[470,2375],[-300,2375]],BK,2,0,{g:.6}),
-  // corner: bumper, lamps and panel turn round from the front
-  A([[-300,322],[286,322],[286,574],[-300,560]],RD,2),A([[-300,574],[286,574],[286,694],[-300,680]],'#141617',2),A([[-300,690],[286,694],[286,1092],[-300,1080]],CR,2),...lamp(196,634,76,50,'#e88a12',0),
-  A([[-300,1186],[272,1180,60],[300,2404],[-300,2430]],'#20282b',2,0,{g:.95}),S([[286,300],[300,1180],[318,2404],[352,2736]],2,'#3a4043'),S([[-300,2446],[330,2410]],1,'#3a4043'),
+  // corner post: one plain dark column from the skirt to the roof; bumper, lamps and panel stay on the front face
+  A([[-300,3300],[-300,200],[290,200],[290,2736],[330,3300]],PO,2,0,{g:.6}),S([[290,318],[290,2375],[330,2736]],2,'#0b0d0e'),S([[-300,2446],[290,2412]],1,'#3a4043'),
   // rear edge and the rise of the skirt
   S([[L-31,400],[L-31,1290],[L-62,2375],[L-250,2736]],2,'#4b5154'),{p:rp([[L-880,316],[L-31,408],[L+300,440],[L+300,-200],[L-880,-200]]),cut:1,trim:1}];
 const t4mir=mir([{x0:210,x1:400,y0:1900,y1:2540,z0:1284,z1:1470,c:'#15181a',b:60},{x0:-240,x1:-100,y0:2090,y1:2680,z0:-1440,z1:-1215,c:'#15181a',b:60}],
@@ -1167,22 +1186,22 @@ const t4rack=(L,t18)=>{const c=t18?'#6d7376':'#1d2022',x0=L-1150,x1=L-190,t=(pts
  const win=(l,o)=>l.flatMap(([i,V,n])=>pane(bk[i]+9,bk[i+1]-9,1232+(n||0),2362,V?{v}:{}));
  M.push({id:'trollino12',in:{y0:1232,y1:2362,t:1700,c:'#a9afb1',s:'#2c3f6b',sh:'#4a5054',lp:1,b:60,L:{s:[2300,3060,3820,6500,7260,8020,8780,9540,10300,11060],q:[3060,6500,8020,9540],p:[4700,6250]},R:{s:[2300,3060,3820,6700,7460,8220,8980],q:[3060,7460],p:[4480,9420]},D:[5030,9960]},name:'Solaris Trollino IV 12 Škoda',len:'12 m',tyre:478,rs:{rim:.605,holes:10},top:3460,roof:'#a7a49a',rim:'#b1b5b7',coverOver:1,yR:386,yTR:2838,xa:-560,body:t4body(L),sections:[{x0:0,x1:L,nose:1,tail:1}],wheels:wheelsAt([w[0]],[w[1]]),
   left:[...t4base(L,{roof:roof([2835,2285],[7930,8560],t4edge)}),
-    ...win([[0,1],[1,1],[2],[3],[4,1],[5,0,54]]),...pane(480,1821,1232,2362,{i:40}),...pane(10975,11940,1290,2362),
+    ...win([[0,1],[1,1],[2],[3],[4,1],[5,0,54]]),...pane(304,1821,1232,2362,{i:40}),...pane(10975,11940,1290,2362),
     ...w.flatMap(x=>t4arch(x,{back:x===w[0]?0:1})),
     // driver's window with its two sliding panes
     R(738,1436,760,700,'#0f1213',2,30,{g:.9}),R(764,1466,350,640,'glass',1,20,{in:0,tint:GL}),R(1122,1466,350,640,'glass',1,20,{in:0,tint:GL}),K(rr(1108,1446,24,680)),K(rr(1050,1700,26,130,8)),
     // the swept panel under it
-    A([[470,498],[470,1118],[1300,1118,60],[1532,1040],[1060,752,60],[952,498]],CR,2),{p:rp([[470,380],[470,498],[952,498],[936,380]]),f:RD,g:.5,o:1},A([[1532,1040,8],[1086,750,60],[956,380],[916,380],[1034,770,60],[1490,1064]],BK,0,0,{o:1,solid:1}),A([[1532,1040],[1822,1128],[1560,1128],[1300,1118]],BK,0,0,{o:0}),S([[1532,1040],[2234,1222]],2),
+    A([[290,498],[290,1118],[1300,1118,60],[1532,1040],[1060,752,60],[952,498]],CR,2),{p:rp([[290,380],[290,498],[952,498],[936,380]]),f:RD,g:.5,o:1},A([[1532,1040,8],[1086,750,60],[956,380],[916,380],[1034,770,60],[1490,1064]],BK,0,0,{o:1,solid:1}),A([[1532,1040],[1822,1128],[1560,1128],[1300,1118]],BK,0,0,{o:0}),S([[1532,1040],[2234,1222]],2),
     ...seams([1836,4490,6190,7680,9900],378,1212),S([[1836,1130],[1836,1200]]),...lamp(2010,1086,155,78),...lamp(1900,440),...each(side.slice(1),x=>lamp(x,440)),
     ...sun(760,2556,92,48),...vilnius(10540,2536,1640),...each([2575,2500],y=>K(rr(11530,y-14,190,24,4),{f:'#2b3032'})),{t:'2755',x:3580,y:1126,h:118,w:700,f:'#2a2723',o:1},
     S([[9900,1040],[11200,1040],[11200,380]]),...bolt(1090,440,10)],
   right:[...t4base(L,{roof:roof([2687,2275],[7919,8560])}),
-    ...win([[0,1],[1],[3,1],[4,1]]).filter(Boolean),...pane(11146,11940,1290,2362),
+    ...pane(1756,bk[1]-9,1232,2362,{v}),...win([[1],[3,1],[4,1]]),...pane(11146,11940,1290,2362),
     A([[3240,2375],[5109,2375],[4700,2736],[2781,2736]],BK,2,0,{g:.75}),R(3420,2432,1156,216,'#0b0d0e',2,14,{g:.92}),R(3436,2448,1124,184,'#101213',1,8,{g:.92}),
-    ...w.flatMap(x=>t4arch(x)),A([[1819,1128],[1819,498],[2000,498],[2080,937],[2234,1222]],CR,2),{p:rr(1819,378,186,120),f:RD,g:.5,o:1},S([[2234,1218],[2140,1060],[2070,900],[2024,700],[2003,500],[2000,378]],2),
-    ...door({x:[462,1819],y:[345,2375],leaf:[430,2310],lv:[[500,1070],[1212,1782]],sill:[372,422],rail:1}),...door({x:[4734,6187],y:[345,2375],leaf:[475,2322],lv:[[4797,5381],[5531,6125]],sill:[345,412],rail:1,em:[5452,5470].slice(0,0)}),...door({x:[9631,11137],y:[312,2375],leaf:[475,2322],lv:[[9678,10287],[10434,11053]],sill:[312,352],rail:1}),
+    ...w.flatMap(x=>t4arch(x)),A([[1742,1106],[1742,498],[2000,498],[2080,937],[2234,1222]],CR,2),{p:rr(1742,378,263,120),f:RD,g:.5,o:1},S([[2234,1218],[2140,1060],[2070,900],[2024,700],[2003,500],[2000,378]],2),
+    ...door({x:[292,1742],y:[308,2375],leaf:[430,2310],lv:[[330,944],[1090,1704]],sill:[372,422],rail:1}),...door({x:[4734,6187],y:[345,2375],leaf:[475,2322],lv:[[4797,5381],[5531,6125]],sill:[345,412],rail:1,em:[5452,5470].slice(0,0)}),...door({x:[9631,11137],y:[312,2375],leaf:[475,2322],lv:[[9678,10287],[10434,11053]],sill:[312,352],rail:1}),
     ...seams([6190,7680,9614,11140],378,1212),{p:gate.length?rp(gate):0,f:'#f1f2f0',g:.5,o:2},S([[1030,2375],[900,2736]],1,'#33393c'),K(rp([[620,2690],[470,2690],[420,2560],[470,2430],[600,2430],[640,2520]],20),{f:'#24292b'}),{p:el(530,2560,52),f:'#0a0b0c',g:.8,o:1,oc:'paper'},
-    {t:'Trollino 12',sx:.85,x:2300,y:1344,h:92,w:600,f:'#eceff0',o:1},...lamp(1984,1256,128,70),R(1934,1002,118,116,'#14181a',2,16),{p:el(1993,1060,36),s:'#c88a1e',lw:9,o:1},{p:el(1993,936,40),f:'#c22422',o:2},...lamp(1910,456),...btn(6330,1040),...btn(11250,1005),...each([4350,7050,9500,11420],x=>lamp(x,440)),{t:'2755',x:3580,y:1126,h:118,w:700,f:'#2a2723',o:1}],
+    {t:'Trollino 12',sx:.85,x:2300,y:1344,h:92,w:600,f:'#eceff0',o:1},...lamp(1960,1256,128,70),R(1856,976,118,116,'#14181a',2,16),{p:el(1915,1034,36),s:'#c88a1e',lw:9,o:1},{p:el(1915,906,40),f:'#c22422',o:2},...lamp(1866,456),...btn(6330,1040),...btn(11250,1005),...each([4350,7050,9500,11420],x=>lamp(x,440)),{t:'2755',x:3580,y:1126,h:118,w:700,f:'#2a2723',o:1}],
   front:t4front({no:'2755',pl:'KUN 264'}),rear:t4rear({no:'2755',pl:'KUN 264',name:'Trollino 12'}),
   covers:[{yb:2736,c:RD,r:70,wi:760,cin:'#c9c9c2',st:[...t4nose,[2340,2996,1207,1050,2900],[2560,3092,1207,1005,2900],[2850,3196,1207,970,2900],[3080,3243,1207,950,2900],[4970,3224,1207,950,2900],[5420,3135,1207,980,2900],[6230,3128,1207,980,2900],[6700,2996,1207,1025,2900],[7130,2869,1207,1070,2850],[7500,2862,1206,1080,2850],[8120,2860,1206,1080,2850],[8560,2740,1205,1180,2738]],lines:[[[2370,3005],[2530,2905],[2790,2740]],[[3130,3240],[3190,3000],[3250,2740]],[[4640,3224],[4740,2990],[4890,2740]],[[7030,2896],[7200,2830],[7400,2740]]],marks:[t4cam],marksR:t4vents}],
   boxes:[{x0:1300,x1:2350,y0:2890,y1:3140,z0:-740,z1:740,c:RD,b:40,g:.5},{x0:2700,x1:4650,y0:2890,y1:3215,z0:-690,z1:690,c:'#dcdcd5',b:40,lv:2,fan:3,top:1},{x0:4850,x1:6150,y0:2890,y1:3090,z0:-690,z1:690,c:'#596064',b:30,lv:7,top:1},{x0:7700,x1:9330,y0:2870,y1:2965,z0:-760,z1:760,c:'#dcdcd5',b:60,fan:2,top:1},{x0:9480,x1:9900,y0:2875,y1:2925,z0:-330,z1:330,c:'#cfd0ca',b:30,hatch:1,top:1},{x0:10360,x1:11660,y0:2875,y1:3055,z0:-900,z1:560,c:'#8b8f8c',b:30,lv:11,lvs:5,top:1},
@@ -1194,19 +1213,19 @@ const t4rack=(L,t18)=>{const c=t18?'#6d7376':'#1d2022',x0=L-1150,x1=L-190,t=(pts
  const refl=l=>each(l,x=>lamp(x,440));
  M.push({id:'trollino18',in:{y0:1232,y1:2362,t:1720,c:'#e9b51d',s:'#2b3f70',sh:'#1b1f23',lp:1,L:{s:[2300,3060,3820,4580,5340,8000,8760,11640,13980,14740,15500,16260],q:[3060,4580,8000,11640,14740],p:[6400,7440,12560,13480]},R:{s:[2300,3060,3820,4580,7900,8660,14000,14760],q:[3060,8660,14000],p:[5950,11300]},D:[1560,6610,12380,15960]},name:'Solaris Trollino IV 18 Medcom',len:'18 m',tyre:478,rs:{rim:.605,holes:10},top:3460,roof:'#a7a49a',rim:'#b1b5b7',coverOver:1,yR:386,yTR:2838,body:t4body(L),sections:[{x0:0,x1:9606,nose:1},{x0:11060,x1:L,tail:1}],joint:J,wheels:wheelsAt([w[0]],[w[1],w[2]]),
   left:[...t4base(L,{roof:[A([[-300,2736],[-300,2375],[2835,2375],...t4edge,[2285,2736]],BK,2,0,{g:.75}),A([[13687,2736],[13060,2375],[L+300,2375],[L+300,3300],[13100,3300],[13100,2736]],BK,2,0,{g:.75}),S([[13687,2736],[L-100,2736]],1,'#33393c')]}),
-    ...[1,2,3,4].flatMap(i=>pane(bk[i]+9,bk[i+1]-9,1232,2362)),...pane(bk[0]+9,bk[1]-9,1232,2362),...pane(480,1821,1232,2362,{i:40}),...[[11240,12313],[12331,13830],[13848,15530],[15548,17000]].flatMap(q=>pane(...q,1232,2362)),...pane(17018,17940,1290,2362,{in:0}),
+    ...[1,2,3,4].flatMap(i=>pane(bk[i]+9,bk[i+1]-9,1232,2362)),...pane(bk[0]+9,bk[1]-9,1232,2362),...pane(304,1821,1232,2362,{i:40}),...[[11240,12313],[12331,13830],[13848,15530],[15548,17000]].flatMap(q=>pane(...q,1232,2362)),...pane(17018,17940,1290,2362,{in:0}),
     ...w.flatMap(x=>t4arch(x,{back:x===w[0]?0:1})),
     R(738,1436,760,700,'#0f1213',2,30,{g:.9}),R(764,1466,350,640,'glass',1,20,{in:0,tint:GL}),R(1122,1466,350,640,'glass',1,20,{in:0,tint:GL}),K(rr(1108,1446,24,680)),K(rr(1050,1700,26,130,8)),
-    A([[470,498],[470,1118],[1300,1118,60],[1532,1040],[1060,752,60],[952,498]],CR,2),{p:rp([[470,380],[470,498],[952,498],[936,380]]),f:RD,g:.5,o:1},A([[1532,1040,8],[1086,750,60],[956,380],[916,380],[1034,770,60],[1490,1064]],BK,0,0,{o:1,solid:1}),A([[1532,1040],[1822,1128],[1560,1128],[1300,1118]],BK,0,0,{o:0}),S([[1532,1040],[2234,1222]],2),
+    A([[290,498],[290,1118],[1300,1118,60],[1532,1040],[1060,752,60],[952,498]],CR,2),{p:rp([[290,380],[290,498],[952,498],[936,380]]),f:RD,g:.5,o:1},A([[1532,1040,8],[1086,750,60],[956,380],[916,380],[1034,770,60],[1490,1064]],BK,0,0,{o:1,solid:1}),A([[1532,1040],[1822,1128],[1560,1128],[1300,1118]],BK,0,0,{o:0}),S([[1532,1040],[2234,1222]],2),
     ...louvre(17290,17650,1470,2140,12),...seams([1836,4500,6206,7680,11240,13000,15640,16990],378,1212),...lamp(2010,1086,155,78),...refl([1880,4380,7060,9430,11590,13110,15870,17420]),
     ...sun(760,2556,92,48),...vilnius(16080,2536,1640),...each([2575,2500],y=>K(rr(17530,y-14,190,24,4),{f:'#2b3032'})),{t:'2870',x:3550,y:1138,h:122,w:700,f:'#2a2723',o:1},S([[15640,1040],[16990,1040]]),S([[11060,2736],[13687,2736]],2),...bolt(1090,440,10)],
   right:[...t4base(L,{roof:[A([[-300,2736],[-300,2375],[L+300,2375],[L+300,3300],[17900,3300],[17900,2736]],BK,2,0,{g:.75}),...[[3290,2740],[6990,7300],[13080,13620],[17490,17050]].map(([a,b])=>S([[a,2375],[b,2736]],1,'#33393c'))]}),
-    ...pane(1839,3259,1232,2362),...pane(3277,4743,1232,2362),...pane(4761,6200,1232,2362,{v}),...pane(7677,9560,1232,2362,{v}),...pane(11130,11942,1232,2362),...pane(13521,15503,1232,2362,{v}),...pane(17062,17940,1290,2362),
-    ...w.flatMap(x=>t4arch(x)),A([[1819,1128],[1819,498],[2000,498],[2080,937],[2234,1222]],CR,2),{p:rr(1819,378,186,120),f:RD,g:.5,o:1},S([[2234,1218],[2140,1060],[2070,900],[2024,700],[2003,500],[2000,378]],2),
-    ...door({x:[462,1819],y:[345,2375],leaf:[430,2310],lv:[[500,1070],[1212,1782]],sill:[372,422],rail:1}),...door({x:[6209,7668],y:[345,2375],leaf:[475,2322],lv:[[6270,6860],[7004,7606]],sill:[345,412],rail:1}),...door({x:[11950,13512],y:[345,2375],leaf:[475,2322],lv:[[12028,12637],[12800,13430]],sill:[345,412],rail:1}),...door({x:[15512,17053],y:[312,2375],leaf:[475,2322],lv:[[15600,16209],[16375,16975]],sill:[312,352],rail:1}),
+    ...pane(1756,3259,1232,2362),...pane(3277,4743,1232,2362),...pane(4761,6200,1232,2362,{v}),...pane(7677,9560,1232,2362,{v}),...pane(11130,11942,1232,2362),...pane(13521,15503,1232,2362,{v}),...pane(17062,17940,1290,2362),
+    ...w.flatMap(x=>t4arch(x)),A([[1742,1106],[1742,498],[2000,498],[2080,937],[2234,1222]],CR,2),{p:rr(1742,378,263,120),f:RD,g:.5,o:1},S([[2234,1218],[2140,1060],[2070,900],[2024,700],[2003,500],[2000,378]],2),
+    ...door({x:[292,1742],y:[308,2375],leaf:[430,2310],lv:[[330,944],[1090,1704]],sill:[372,422],rail:1}),...door({x:[6209,7668],y:[345,2375],leaf:[475,2322],lv:[[6270,6860],[7004,7606]],sill:[345,412],rail:1}),...door({x:[11950,13512],y:[345,2375],leaf:[475,2322],lv:[[12028,12637],[12800,13430]],sill:[345,412],rail:1}),...door({x:[15512,17053],y:[312,2375],leaf:[475,2322],lv:[[15600,16209],[16375,16975]],sill:[312,352],rail:1}),
     ...each([3980,14640],x=>[R(x-600,2428,1200,216,'#0b0d0e',2,14,{g:.92}),R(x-584,2444,1168,184,'#101213',1,8,{g:.92})]),
     ...seams([3268,4752,11240,13512,17056],378,1212),{p:rp(gate),f:'#f1f2f0',g:.5,o:2},S([[1030,2375],[900,2736]],1,'#33393c'),K(rp([[620,2690],[470,2690],[420,2560],[470,2430],[600,2430],[640,2520]],20),{f:'#24292b'}),{p:el(530,2560,52),f:'#0a0b0c',g:.8,o:1,oc:'paper'},...each([6930],x=>[K(rp([[x-290,2660],[x+290,2660],[x+230,2530],[x-230,2530]],30),{f:'#24292b'}),{p:el(x,2590,44),f:'#0a0b0c',g:.8,o:1,oc:'paper'}]),
-    {t:'Trollino 18',sx:.85,x:2340,y:1344,h:92,w:600,f:'#eceff0',o:1},...lamp(1984,1256,128,70),R(1934,1002,118,116,'#14181a',2,16),{p:el(1993,1060,36),s:'#c88a1e',lw:9,o:1},{p:el(1993,936,40),f:'#c22422',o:2},...lamp(1910,456),...btn(7860,1085),...btn(13690,1085),...btn(17210,1020),...refl([4960,7900,9430,11590,13700,15300,17420]),{t:'2870',x:3560,y:1130,h:122,w:700,f:'#2a2723',o:1}],
+    {t:'Trollino 18',sx:.85,x:2340,y:1344,h:92,w:600,f:'#eceff0',o:1},...lamp(1960,1256,128,70),R(1856,976,118,116,'#14181a',2,16),{p:el(1915,1034,36),s:'#c88a1e',lw:9,o:1},{p:el(1915,906,40),f:'#c22422',o:2},...lamp(1866,456),...btn(7860,1085),...btn(13690,1085),...btn(17210,1020),...refl([4960,7900,9430,11590,13700,15300,17420]),{t:'2870',x:3560,y:1130,h:122,w:700,f:'#2a2723',o:1}],
   front:t4front({no:'2870',pl:'OBO 349',t18:1}),rear:t4rear({no:'2870',pl:'OBO 349',name:'Trollino 18',t18:1}),
   covers:[{yb:2736,c:RD,r:70,wi:760,cin:'#c9c9c2',st:[...t4nose,[2900,2964,1207,1060,2900],[3700,2962,1207,1060,2900],[3990,3085,1207,1010,2900],[4210,3166,1207,975,2900],[4420,3202,1207,962,2900],[8480,3200,1207,962,2900],[8800,3092,1207,1000,2900],[9200,2880,1207,1070,2850],[9500,2742,1205,1180,2738]],lines:[[[2380,2968],[2560,2866],[2770,2740]]],marks:[t4cam],marksR:t4vents},
    // behind the joint the driver's side has one short hump; the door side carries its cover to the rear corner
@@ -1439,7 +1458,7 @@ const LW=[[2080,3308],[3377,4714],[4793,6100],[6189,7516],[7594,8941]];
     ...door({x:[613,1968],y:[268,2350],leaf:[350,2325],lv:[[640,1212],[1355,1935]],g:[600,2280],diag:1,rc:'#d6d62e',sill:[272,326]}),...door({x:[4890,6268],y:[250,2350],leaf:[350,2325],lv:[[4925,5513],[5663,6235]],g:[600,2280],diag:1,rc:'#d6d62e',sill:[254,308]}),...door({x:[9575,10918],y:[250,2350],leaf:[350,2325],lv:[[9610,10190],[10330,10885]],g:[600,2280],diag:1,rc:'#d6d62e',sill:[254,308]}),
     ...cap(1290),...cap(5590),...cap(10230),
     // side display: a black panel in the red band
-    R(3155,2458,1677,300,'#0f1112',2,10,{g:.9}),R(3171,2474,1645,268,'#0b0c0d',1,6,{g:.92}),
+    R(3114,2438,1760,340,'#0f1112',2,10,{g:.9}),R(3130,2454,1728,308,'#0b0c0d',1,6,{g:.92}),
     {p:rp(gate.map(([x,y])=>[1690-(1460-x)*.92,2453+(y-2424)*1.0])),f:'#f1f2f0',g:.5,o:2},...each([8600,8860],x=>[{p:el(x,2520,30,22),f:'#101213',g:.6,o:2}]),
     {t:o_no,x:2365,y:1054,h:118,w:600,sx:.84,f:'#2a2723',o:1},...flap(3775,4045),...oval(11443,655),...lp([2090,4430,6833,9400,11247]),
     ...each([4705,2140],x=>[{p:el(x,1045,30),f:'#17191b',o:2},{p:el(x,1045,13),f:'#8c1b17',o:1}]),{p:el(4705,888,46),f:'#c7b98a',g:.7,o:2},{p:el(4705,888,24),f:'#17191b',o:1}],
@@ -1460,7 +1479,7 @@ const LW=[[2080,3308],[3377,4714],[4793,6100],[6189,7516],[7594,8941]];
    ...[1,-1].flatMap(s=>[{pts:[[11330,3000,s*365],[11345,3150,s*365],[11400,3205,s*365],[11560,3215,s*365],[11610,3160,s*365],[11625,3000,s*365]],r:20,c:'#1a1d1f',top:1},{pts:curve([11500,3205,s*365],[11500,3400,s*330],[11505,3310,s*470],10),r:16,c:'#1a1d1f',top:1},{pts:[...curve([11150,3010,s*930],[11700,3075,s*980],[12110,3070,s*1120],10),...curve([12110,3070,s*1120],[12230,3070,s*1010],[12080,3080,s*820],8).slice(1)],r:11,c:'#1a1d1f',top:1}]),{pts:[[11480,3190,-365],[11480,3190,365]],r:24,c:'#8b9294',top:1},{pts:[[11470,3010,0],[11480,3190,0]],r:16,c:'#1a1d1f',top:1}],
   roofLines:[],
   pole:{x:6980,y:3110,z:270,len:6150,hook:3345,c:'#a9aeb0',c2:'#f0b91b',bow:110,zh:365},rope:{x:L+60,y:1350,zs:[105,-265]},
-  signs:[{id:'s32',face:'F',a:0,y:2503,w:1640,h:262,off:12},{id:'side',face:'R',a:3994,y:2608,w:1520,h:242,off:9},{id:'num',face:'B',a:802,y:1943,w:316,h:216,off:8}]})}
+  signs:[{id:'s32',face:'F',a:0,y:2503,w:1640,h:262,off:12},{id:'side',face:'R',a:3994,y:2608,w:1420,h:226,off:9},{id:'num',face:'B',a:802,y:1943,w:316,h:216,off:8}]})}
 /* ---- Škoda 9Tr, car 1387: a round body with curved glass at both ends. Measured from a side photo and the factory drawing ---- */
 {const L=11000,w=[2250,7650],CM='#efe6cb',R9='#cf2418',ST='#8d918f',GR='#c9cdcb';
 /* window: silver frame, bar at 42 % from the top, two panes above it */
@@ -1519,9 +1538,11 @@ return M.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))})();
 const SIGNPIC={};
 function signTex(q,o={}){const id=q.id,S=SIGNPIC[id]||={c:document.createElement('canvas'),key:''},c=S.c,g=c.getContext('2d');
   if(id==='vvt'){if(!S.key){c.width=900;c.height=162;g.fillStyle='#eef0ec';g.fillRect(0,0,900,162);g.font='italic 700 128px Mont,Montserrat,sans-serif';g.textAlign='center';g.textBaseline='middle';[['V','#1d4fa3',360],['V','#7a2f58',445],['T','#d6241d',530]].forEach(([t,f,x])=>{g.fillStyle=f;g.fillText(t,x,88)});S.key='1'}return S}
-  if(id==='board'||id==='cardw'){const v=o.v||BOARD.v,k=id+Object.values(v).join('|')+typeInk(v.n);if(S.key!==k){const w=id==='board';c.width=w?1000:400;c.height=w?310:206;g.fillStyle='#f7f7f3';g.fillRect(0,0,c.width,c.height);const t=(t,x,y,fs,p)=>{g.font=`${p.w||700} ${fs}px Mont,Montserrat,sans-serif`;const l=g.measureText(t).width;if(l>p.room)g.font=`${p.w||700} ${fs*p.room/l}px Mont,Montserrat,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=p.f;g.fillText(t,x,y+fs*.3585*Math.min(1,p.room/l))};w?board(v,t):t(v.n,200,106,120,{f:typeInk(v.n),room:330});S.key=k}return S}
+  /* printed boards: paper with red lettering, drawn by the same pen as on the page */
+  const paper=(w,h,f)=>{c.width=w;c.height=h;g.fillStyle='#f4f3ec';g.fillRect(0,0,w,h);f((d,q,lw,col,a)=>{g.save();g.translate(q.x,q.y);g.scale(q.s,q.s);g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=lw*1.25/q.s;g.lineJoin='round';g.stroke(new Path2D(d));g.restore()})};
+  const one=(n,w,h,H)=>paper(w,h,pen=>{const l=din(n,w/2,h/2+H/2,H,{room:w*.78,mid:1,w:1.85});for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,.95)});
+  if(id==='board'||id==='cardw'||id==='card'){const v=id==='card'?{n:o.n||signs.find(s=>s.id==='s32').v.n||''}:o.v||BOARD.v,k=id+Object.values(v).join('|');if(S.key!==k){id==='board'?paper(BW,BH,pen=>board(v,pen)):id==='cardw'?one(v.n,400,206,120):one(v.n,256,256,150);S.key=k}return S}
   const by=k=>signs.find(s=>s.id===k),nm=id==='num'||id==='num2',s=by(id==='num'||id==='card'?'s32':id==='num2'?'t215':id);
-  if(id==='card'){const n=s.v.n||'';if(S.key!=='c'+n+typeInk(n)){c.width=c.height=256;g.fillStyle='#fbfbf8';g.fillRect(0,0,256,256);g.fillStyle=typeInk(n);g.textAlign='center';g.textBaseline='middle';const f=n.length>2?110:n.length>1?160:190;g.font=`700 ${f}px Mont,Montserrat,sans-serif`;g.fillText(n,128,136);S.key='c'+n+typeInk(n)}return S}
   const W=s.c*s.px,H=s.r*s.py,n=s.num,ox=n?n.c*n.px+s.gapx:0,A=e=>s.el[e]?.getAttribute('d')||'',lit=A('lit'),nb=A('nb'),nl=A('nl'),key=s.ver;
   if(S.key===key)return S;S.key=key;const TH=n?Math.max(H,n.r*n.py):H,k=1.15,cut=nm?id==='num'?.165:.16:1;c.width=Math.round((ox+W)*k*cut);c.height=Math.round(TH*k);const nc=nm?(s.lay?.x0||2)-2:0;if(nm){g.setTransform(1,0,0,1,0,0);g.fillStyle=s.bg;g.fillRect(0,0,c.width,c.height);const L=(c.width/k-nc*s.px)/2;g.setTransform(k,0,0,k,L*k,0);g.beginPath();g.rect(0,0,nc*s.px,TH);g.clip()}else g.setTransform(k,0,0,k,0,0);
   if(!S.off){S.off=new Path2D;const r=Math.min(s.px,s.py)*.36;for(let y=0;y<s.r;y++)for(let x=0;x<s.c;x++)S.off.rect((x+.5)*s.px-r,(y+.5)*s.py-r,2*r,2*r)}
@@ -1742,11 +1763,10 @@ function ride(g,R,E,f,q,hit,put){
 
 /* ---------- the second style: the trolleybuses drive the route under the wires ---------- */
 let GL3=null;const glc=cv(W,H),TX={},MD=id=>MODELS.find(m=>m.id===id);
-function tex3(id,R,st={}){if(/^vvt/.test(id))return signTex({id});if(id==='board'||id==='cardw')return signTex({id},{v:{n:R.num,a:`${R.from} – ${R.to}`.toLocaleUpperCase('lt'),b:R.places.slice(1).join(' – ')}});const T=TX[id]||={},step=st.step||0,cus=id==='card'||id==='num'||id==='num2';let L,key;
+function tex3(id,R,st={}){if(/^vvt/.test(id))return signTex({id});if(id==='card')return signTex({id},{n:R.num});if(id==='board'||id==='cardw')return signTex({id},{v:{n:R.num,a:`${R.from} – ${R.to}`.toLocaleUpperCase('lt'),b:R.places.slice(1).join(' – ')}});const T=TX[id]||={},step=st.step||0,cus=id==='card'||id==='num'||id==='num2';let L,key;
   if(cus)key=id+R.num;else{L=lay(id,st.v||shows(id,R,step),st.sc);key=[id,R.i,step,st.key||'',L.rolls.length?st.k|0:0].join('|')}
   if(T.key===key)return T;T.key=key;
-  if(id==='card'){const c=T.c||=cv(256,256),g=c.getContext('2d');g.fillStyle='#fbfbf8';g.fillRect(0,0,256,256);word(g,R.num,128,132,R.num.length>1?150:190,{f:'#cf1a1f',a:'center'})}
-  else if(cus){const f=id==='num2'?'t215':'s32',s=sign(f),Q=lay(f,{n:R.num}),p=paint(f,Q,s.c*s.px*2,{slot:'n'}),w=(Q.x0-2)*s.px*2,W2=Math.round(p.height*(id==='num'?1.46:1.517)),c=T.c||=cv(W2,p.height),g=c.getContext('2d');g.fillStyle=s.bg;g.fillRect(0,0,W2,c.height);g.drawImage(p,0,0,w,c.height,(W2-w)/2,0,w,c.height)}
+  if(cus){const f=id==='num2'?'t215':'s32',s=sign(f),Q=lay(f,{n:R.num}),p=paint(f,Q,s.c*s.px*2,{slot:'n'}),w=(Q.x0-2)*s.px*2,W2=Math.round(p.height*(id==='num'?1.46:1.517)),c=T.c||=cv(W2,p.height),g=c.getContext('2d');g.fillStyle=s.bg;g.fillRect(0,0,W2,c.height);g.drawImage(p,0,0,w,c.height,(W2-w)/2,0,w,c.height)}
   else T.c=paint(id,L,1500,{...opt(id,R),slot:'3',fx:st.fx,nfx:st.nfx,k:st.k||0});return T}
 const DARK=[30,36,78],DAY=[205,217,230],rgb=(a,b,k,m=1)=>`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)*m)).join()})`;
 function wires(g,R,f){
