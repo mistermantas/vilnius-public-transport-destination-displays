@@ -27,7 +27,7 @@ Each folder has line drawings (SVG) from the front, back, left, right and top, a
 
 The page writes the music from the route. The route number sets the tempo and the key, and each stop plays one note. There are two styles:
 
-- On the wires: the trolleybuses drive the route, and the two overhead wires vibrate with the music. [Watch route 7](videos/route-7-on-the-wires.mp4). Trolleybus routes only.
+- On the wires: the trolleybuses drive the route in 3D, and their signs change on the way. [Watch route 7](videos/route-7-on-the-wires.mp4). Trolleybus routes only.
 - Dots: the signs fill the screen. [Watch route 7](videos/route-7-dots.mp4)
 
 To make your own, press "Make a video", then "Download MP4". It needs a current version of Chrome, Edge or Safari.
@@ -36,7 +36,7 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 The rows and columns of dots were counted on photos, and many letters are copied dot for dot. Letters that no photo showed are drawn to match. Press "Notes" under a sign to see what is measured and what is a guess.
 
-The trolleybuses are drawn from photos and published lengths. Small parts, such as the equipment on the roof, are simplified.
+Each trolleybus is drawn over photos of the same model and scaled to its published length. The 3D models use the same measurements. Small parts, such as the equipment on the roof, are simplified.
 
 Routes and stops come from [stops.lt](https://www.stops.lt/vilnius/), December 2026. The arrival times on the 2026 screen are samples.
 
