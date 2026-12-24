@@ -2,7 +2,7 @@
 
 The destination signs of Vilnius buses and trolleybuses on one web page, with seven trolleybuses in 3D. Type any text and the signs show it.
 
-Download `index.html` and open it in a browser. It works offline.
+Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` and open it in a browser. It works offline.
 
 ## What you can do
 
