@@ -111,7 +111,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <div class="dock">
     <div><div id="who" aria-live="polite"></div><div id="models"></div></div>
     <div><div class="row"><div id="views"></div></div>
-      <div class="row"><label class="sw box"><input type="checkbox" role="switch" id="up" checked>On the wires</label><div id="mode"></div><button type="button" class="btn" id="get"></button></div></div>
+      <div class="row"><label class="sw box"><input type="checkbox" role="switch" id="up" checked>Poles up</label><div id="mode"></div><button type="button" class="btn" id="get"></button></div></div>
   </div>
 </section>
 
@@ -589,7 +589,7 @@ function build(s){
   UI.card(e,s,`<div class="glass${s.rear?' duo':''}">${svg}${rear}</div>`,UI.field('n','Number',{c:'num',max:4})+UI.field('a',s.via==='a'?VIA:'Text')
   +(s.two||s.stop?UI.field('b',s.stop?'Stop':s.via==='b'?VIA:'Second line'):'')+(s.icons?UI.pick('icon','Icon',[['none','None'],...s.icons.map(k=>[k,ICN[k]])]):'')
   +(s.colors?UI.dots('col','Number colour',[['#e5202b','Red'],['#0d84c4','Blue'],['#0fa644','Green'],['#e88a00','Orange'],['none','Off','#111']]):'')
-  +(s.inv?UI.sw('inv','Inverted'):'')+(s.flip&&s.led?UI.sw('led','Lights on'):'')+((s.uf||s.en||s.ap||s.via)&&!s.stop?UI.sw('cyc','Change screens',1):''),
+  +(s.inv?UI.sw('inv','Inverted'):'')+(s.flip&&s.led?UI.sw('led','Lights on'):'')+((s.uf||s.en||s.ap||s.via)&&!s.stop?UI.sw('cyc','Cycle messages',1):''),
   UI.chips((s.ex||[]).map(x=>esc((s.via==='a'?[x[0],x[2]]:s.via?x.slice(0,2):x).join(' ')))));
   $('#g-'+s.g).append(e);s.form=$('form',e);s.el={};e.querySelectorAll('[data-e]').forEach(x=>s.el[x.dataset.e]=x);if(s.rear)s.el.rear=[...e.querySelectorAll('.re')];if(s.num)s.form.elements.col.value=s.num.bg;
   s.form.addEventListener('input',e=>{const q=s.form.elements;if(e.target.name==='n')auto(s,q.n.value);if(e.target.name==='n'||e.target.name==='a')autoIcon(s,q.n.value,q.a.value);read(s);draw(s)});
