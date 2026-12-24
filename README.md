@@ -8,6 +8,7 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 
 - Pick a route, or type a number and a destination. Every sign shows it, on the page and on the 3D trolleybuses.
 - Turn a trolleybus, raise or lower its poles, or switch to a line drawing.
+- Switch on the headlights, the turn signals, the hazard lights, the brake lights or the lights inside.
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses.
 - Edit one sign at a time: front, side, rear and inside. The older signs and one Prague tram are there too.
 - Make a one-minute music video of any route.
