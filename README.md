@@ -1,21 +1,42 @@
-# Vilnius public transport destination displays
+# Vilnius ant ratų: destination displays and trolleybuses
 
-The destination signs and inside screens of Vilnius buses and trolleybuses, redrawn on one web page. You can type any text on them.
+The destination signs of Vilnius buses and trolleybuses on one web page, with five trolleybuses in 3D. Type any text and the signs show it.
 
-To use it, download `index.html` and open it in a browser. There is nothing to install, and it works offline.
+Download `index.html` and open it in a browser. It works offline.
 
-## What is on the page
+## What you can do
 
-- Front, side and inside signs of the Škoda 32Tr SOR, Solaris Trollino II and Trollino IV, and the electric MAN Lion's City
-- The screens inside the vehicles that show the next stops, in their 2018, 2022 and 2026 versions
-- Older signs from the bus operators VVT and Transrevis, plus one Prague tram
-- Every trolleybus, express, bus and night route, with its stops
+- Pick a route, or type a number and a destination. Every sign shows it, on the page and on the 3D trolleybuses.
+- Turn a trolleybus, raise or lower its poles, or switch to a line drawing.
+- Edit one sign at a time: front, side, rear and inside. The older signs and one Prague tram are there too.
+- Make a one-minute music video of any route.
 
-Pick a route in the top bar and every sign shows it. You can also edit each sign separately. The signs change screens, scroll and flip like the real ones.
+## Trolleybuses
+
+| Model | Files |
+| --- | --- |
+| Škoda 14Tr | [models/14tr](models/14tr) |
+| Škoda 15Tr | [models/15tr](models/15tr) |
+| Solaris Trollino II 15 AC | [models/trollino15](models/trollino15) |
+| Solaris Trollino IV 12 Škoda | [models/trollino12](models/trollino12) |
+| Solaris Trollino IV 18 Medcom | [models/trollino18](models/trollino18) |
+
+Each folder has line drawings (SVG) from the front, back, left, right and top, and a coloured 3D model (GLB) that opens in Blender. Every file comes twice: with the poles on the wires and with the poles down.
+
+## Music videos
+
+The page writes the music from the route. The route number sets the tempo and the key, and each stop plays one note. There are two styles:
+
+- On the wires: the trolleybuses drive the route, and the two overhead wires vibrate with the music. [Watch route 7](videos/route-7-on-the-wires.mp4). Trolleybus routes only.
+- Dots: the signs fill the screen. [Watch route 7](videos/route-7-dots.mp4)
+
+To make your own, press "Make a video", then "Download MP4". It needs a current version of Chrome, Edge or Safari.
 
 ## How accurate it is
 
-The rows and columns of dots were measured from photos, and many letters are copied dot for dot. Letters that no photo showed are drawn to match. The notes under each sign say what is measured and what is a guess.
+The rows and columns of dots were counted on photos, and many letters are copied dot for dot. Letters that no photo showed are drawn to match. Press "Notes" under a sign to see what is measured and what is a guess.
+
+The trolleybuses are drawn from photos and published lengths. Small parts, such as the equipment on the roof, are simplified.
 
 Routes and stops come from [stops.lt](https://www.stops.lt/vilnius/), December 2026. The arrival times on the 2026 screen are samples.
 
