@@ -898,9 +898,20 @@ function poles(m,M,up){const p=M.pole;for(const q of poleAt(M,up)){const{A,B,a,s
     const h=mix(.15,0,up),H=(x,y)=>[B[0]+x*Math.cos(h)-y*Math.sin(h),B[1]+x*Math.sin(h)+y*Math.cos(h),B[2]]; // the head stays level with the wire
     m.tube([H(-30,-20),H(20,30),H(60,38)],22,{c:'#2a2d30',g:.4});m.tube([H(-60,40),H(170,40)],24,{c:'#8a6a35',g:.5});m.tube([H(-60,40),H(-95,10)],16,{c:'#2a2d30'});m.tube([H(170,40),H(205,12)],16,{c:'#2a2d30'});
     const e=M.rope,R=pts[16];const E=[e.x,e.y,e.zs?e.zs[s>0?0:1]:s*e.z],K=V.add(V.add([0,0,0],R,.5),E,.5);K[1]-=mix(320,60,up);m.tube(curve(R,K,E,12),6,{c:'#3b3f42',g:.1,n:5})}}
-return{dome,bars,barMesh,hullMesh,letters,V,cl,mix,rp,rr,el,ln,flipX,toD,bb,keyed,shell,levels,loop,Mesh,curve,cv,skin,bow,cover,poles,poleAt,hex,WIRE,GAP,NQ,NC,NS}})();
+/* the Solaris badge: one S cut out of an oval, two arcs and a diagonal band. Coordinates from -1 to 1; the lower half is the upper half turned by 180 degrees */
+const SB={from:141,to:-27,end:[.66,-.28],notch:[-.197,.546],h:[[.74,.06],[.6,.41],[.26,.5],[.12,.54],[-.04,.555]]},sbAt=t=>[Math.cos(t*Math.PI/180),Math.sin(t*Math.PI/180)];
+/* the outline as a path */
+function badgePath(x,y,a,b){const half=k=>{const P=([u,v])=>[x+k*a*u,y+k*b*v],arc=(t0,t1)=>{const n=Math.ceil(Math.abs(t1-t0)/50),o=[];for(let i=0;i<n;i++){const p=mix(t0,t1,i/n),q=mix(t0,t1,(i+1)/n),h=4/3*Math.tan((q-p)*Math.PI/720),[c,s]=sbAt(p),[e,f]=sbAt(q);o.push(['C',...P([c-h*s,s+h*c]),...P([e+h*f,f-h*e]),...P([e,f])])}return o},[h1,h2,m,h3,h4]=SB.h;
+    return[...arc(SB.from,SB.to),['L',...P(SB.end)],['C',...P(h1),...P(h2),...P(m)],['C',...P(h3),...P(h4),...P(SB.notch)],['L',...P(sbAt(SB.from-180))]]};
+  return[['M',x+a*sbAt(SB.from)[0],y+b*sbAt(SB.from)[1]],...half(1),...half(-1),['Z']]}
+/* the same badge as a raised part: o = middle, u = to the viewer's right, n = towards the viewer */
+function badgeMesh(m,{o,u,n,a,b,d=9,c,g=.7}){const bz=(p,q,r,s,t)=>{const w=1-t;return[0,1].map(i=>w*w*w*p[i]+3*w*w*t*q[i]+3*w*t*t*r[i]+t*t*t*s[i])},[h1,h2,md,h3,h4]=SB.h,P1=sbAt(SB.from),N=24,out=[],inn=[];
+  for(let i=0;i<=N;i++){const t=mix(SB.from,SB.to,i/N),k=6;out.push(sbAt(t));if(i<=k)inn.push([0,1].map(j=>mix(P1[j]*.999,SB.notch[j],i/k)));else{const q=(i-k)/(N-k);inn.push(q<.5?bz(SB.notch,h4,h3,md,q*2):bz(md,h2,h1,SB.end,q*2-1))}}
+  const at=([p,q],e,s)=>[0,1,2].map(i=>o[i]+u[i]*a*p*s+(i===1?b*q*s:0)+n[i]*e),strip=(A,B,s)=>{const row=(i,e)=>[at(A[i],-4,s),at(A[i],e,s),at(B[i],e,s),at(B[i],-4,s)],R=A.map((_,i)=>row(i,d));m.grid([row(0,-4),...R,row(A.length-1,-4)],{c,g,crease:30})},neg=p=>p.map(v=>-v);
+  strip(out,inn,1);strip(out,inn,-1);strip([SB.notch,neg(P1)],[P1,neg(SB.notch)],1)}
+return{dome,bars,barMesh,hullMesh,badgePath,badgeMesh,letters,V,cl,mix,rp,rr,el,ln,flipX,toD,bb,keyed,shell,levels,loop,Mesh,curve,cv,skin,bow,cover,poles,poleAt,hex,WIRE,GAP,NQ,NC,NS}})();
 Object.assign(BUS,(()=>{
-const{dome,bars,barMesh,hullMesh,letters,V,cl,mix,rp,rr,el,ln,toD,bb,shell,levels,loop,Mesh,cv,skin,cover,poles,poleAt,WIRE,GAP,NQ,NC,NS}=BUS;
+const{dome,bars,barMesh,hullMesh,badgeMesh,letters,V,cl,mix,rp,rr,el,ln,toD,bb,shell,levels,loop,Mesh,cv,skin,cover,poles,poleAt,WIRE,GAP,NQ,NC,NS}=BUS;
 const HALF=NQ+NC+NS+NQ+NC,TOT=HALF*2,E0=NQ+4; // columns of one body loop; E0 = where the front face ends, in the middle of the corner
 /* ---- 3D: all meshes of one model ---- */
 function build(M){
@@ -920,6 +931,7 @@ function build(M){
   for(const q of(M.boxes||[]).filter(q=>q.fan))for(let i=0;i<q.fan;i++){const x=mix(q.x0,q.x1,(i+.5)/q.fan),z=(q.z0+q.z1)/2,R=Math.min((q.x1-q.x0)/q.fan/2-70,(q.z1-q.z0)/2-90);solid.tube([[x,q.y1-10,z],[x,q.y1+22,z]],R,{c:'#3a3f41',n:28,g:.2});solid.tube([[x,q.y1+20,z],[x,q.y1+34,z]],R*.24,{c:'#777d80',n:16})}
   for(const q of bars(M,b))barMesh(solid,q);
   for(const q of M.hulls||[])hullMesh(solid,q);
+  for(const q of M.badges||[])badgeMesh(solid,q);
   for(const t of M.tubes||[])solid.tube(t.pts,t.r,{c:t.c,g:t.g??.4,n:t.n||10});
   if(M.joint){const j=M.joint,n=j.n||13,rows=[];for(let i=0;i<=n*2;i++){const x=mix(j.x0,j.x1,i/(n*2)),d=i%2?j.d||75:0,w=j.w-d,y1=j.yt-d,y0=j.yb+d*.3,r=130;rows.push([[x,y0,-w+60],[x,y0+60,-w],[x,y1-r,-w],[x,y1-r*.3,-w+r*.3],[x,y1,-w+r],[x,y1,w-r],[x,y1-r*.3,w-r*.3],[x,y1-r,w],[x,y0+60,w],[x,y0,w-60]])}
     solid.grid(rows,{closed:1,c:j.c,g:.12,crease:20,flip:0,cols:r=>r%2?j.c:j.c2})}
@@ -1104,8 +1116,8 @@ const bolt=(x,y,r=14)=>[{p:el(x,y,r),f:'#8b9092',o:1},{p:ln([[x-r*.6,y-r*.6],[x+
 const plate=(u,y,w,h,t)=>[{p:rr(u-w/2-14,y-h/2-14,w+28,h+28,14),f:'#1b1d1e',g:.4,o:2},{p:rr(u-w/2,y-h/2,w,h,10),f:'#f4f5f3',g:.5,o:1},{p:rr(u-w/2,y-h/2,w*.09,h,6),f:'#1d4fa3',o:1},...(t?[{t,sx:.84,x:u+w*.048,y,h:h*.86,w:600,f:'#15171a',ls:4,o:1}]:[])];
 const dog=(x,y,k=1)=>[{p:[['M',x-150*k,y-64*k],['C',x-106*k,y-66*k,x-41*k,y-50*k,x+6*k,y-12*k],['L',x+25*k,y+50*k],['C',x+31*k,y+81*k,x+53*k,y+106*k,x+84*k,y+112*k],['C',x+112*k,y+119*k,x+144*k,y+119*k,x+162*k,y+122*k],['C',x+178*k,y+120*k,x+177*k,y+97*k,x+162*k,y+88*k],['C',x+141*k,y+66*k,x+119*k,y+38*k,x+91*k,y+19*k],['C',x+106*k,y-9*k,x+94*k,y-50*k,x+62*k,y-78*k],['L',x+61*k,y-100*k],['C',x+75*k,y-108*k,x+78*k,y-114*k,x+75*k,y-120*k],['L',x+17*k,y-120*k],['L',x+19*k,y-88*k],['C',x-28*k,y-106*k,x-81*k,y-106*k,x-125*k,y-100*k],['C',x-131*k,y-109*k,x-125*k,y-114*k,x-128*k,y-120*k],['L',x-173*k,y-120*k],['C',x-172*k,y-97*k,x-166*k,y-78*k,x-150*k,y-64*k],['Z']],f:'#5d9e38',g:.5,o:2},{p:[['M',x+75*k,y+111*k],['C',x+34*k,y+103*k,x+16*k,y+56*k,x+14*k,y+6*k],['C',x+11*k,y-38*k,x+22*k,y-66*k,x+38*k,y-62*k],['C',x+62*k,y-50*k,x+88*k,y-6*k,x+91*k,y+38*k],['C',x+92*k,y+75*k,x+88*k,y+100*k,x+75*k,y+111*k],['Z']],f:'#7db64e',o:1},{p:[['M',x+147*k,y+120*k],['C',x+166*k,y+125*k,x+177*k,y+116*k,x+172*k,y+103*k],['C',x+169*k,y+91*k,x+156*k,y+91*k,x+147*k,y+103*k],['Z']],f:'#2f6a3a',o:1},{p:[['M',x-153*k,y-64*k],['C',x-166*k,y-50*k,x-167*k,y-44*k,x-167*k,y-31*k]],s:'#2f5a2c',lw:6,o:1},{p:[['M',x-164*k,y+42*k],['C',x-106*k,y+50*k,x-44*k,y+28*k,x-3*k,y-12*k]],s:'#cfd3cc',lw:5,o:1},{p:el(x+105*k,y+95*k,7*k),f:'#12330d',o:1}];
 const dach=(x,y,k=1,t)=>[{p:[['M',x-324*k,y-64*k],['C',x-289*k,y-47*k,x-258*k,y-39*k,x-233*k,y-25*k],['C',x-219*k,y-6*k,x-186*k,y+0*k,x-158*k,y-8*k],['L',x-147*k,y-22*k],['C',x-53*k,y-39*k,x+58*k,y-42*k,x+142*k,y-28*k],['C',x+211*k,y-17*k,x+267*k,y+6*k,x+294*k,y+50*k],['C',x+308*k,y+81*k,x+317*k,y+111*k,x+322*k,y+139*k],['C',x+333*k,y+97*k,x+325*k,y+53*k,x+306*k,y+19*k],['L',x+283*k,y-17*k],['C',x+292*k,y-36*k,x+289*k,y-50*k,x+281*k,y-57*k],['L',x+253*k,y-57*k],['L',x+256*k,y-33*k],['C',x+197*k,y-56*k,x+114*k,y-72*k,x+31*k,y-81*k],['C',x-39*k,y-88*k,x-94*k,y-85*k,x-153*k,y-78*k],['C',x-156*k,y-92*k,x-153*k,y-100*k,x-164*k,y-108*k],['L',x-197*k,y-106*k],['L',x-200*k,y-72*k],['C',x-233*k,y-72*k,x-275*k,y-72*k,x-314*k,y-72*k],['C',x-325*k,y-72*k,x-328*k,y-67*k,x-324*k,y-64*k],['Z']],f:'#3f9e2f',g:.5,o:2},{p:[['M',x-211*k,y-11*k],['L',x-158*k,y-8*k],['C',x-150*k,y-36*k,x-158*k,y-69*k,x-181*k,y-83*k],['C',x-203*k,y-72*k,x-214*k,y-42*k,x-211*k,y-11*k],['Z']],f:'#58b33f',o:1},...(t?[]:[{t:'ŽEMAGRINDIS',x:x+50*k,y:y-134*k,h:42*k,w:700,f:'#2a2723',o:1,sx:1.15}])];
-/* the Solaris mark: an oval with an S */
-const sun=(x,y,a,b,f=SV)=>[{p:el(x,y,a,b),f,g:.8,s:'#5d6366',lw:6,o:2},{p:[['M',x+a*.72,y+b*.42],['C',x+a*.3,y+b*.8,x-a*.75,y+b*.7,x-a*.6,y+b*.18],['C',x-a*.5,y-b*.05,x+a*.42,y+b*.12,x+a*.5,y-b*.2],['C',x+a*.52,y-b*.62,x-a*.4,y-b*.7,x-a*.72,y-b*.42]],s:'#4e5457',lw:b*.26,o:2}];
+/* the Solaris mark: an S cut out of an oval */
+const sun=(x,y,a,b,f=SV)=>[{p:BUS.badgePath(x,y,a,b),f,g:.8,s:'#565c60',lw:Math.min(9,b*.12),o:2}];
 const driver=(u,y)=>[{p:rp([[u-330,y-40],[u-300,y+470,120],[u+300,y+470,120],[u+330,y-40]],40),f:'rgba(24,30,40,.75)',g:.95},{p:el(u,y+90,260,70),s:'#0c0f12',lw:34,g:.95}];
 /* wiper: pivot, elbow at the blade, blade from a to b */
 const wiper=(p,e,a,b)=>{const d=[e[0]-p[0],e[1]-p[1]],l=Math.hypot(...d),n=[-d[1]/l,d[0]/l],q=(k,w)=>[p[0]+d[0]*k+n[0]*w,p[1]+d[1]*k+n[1]*w];return[{p:rp([q(-.03,26),q(.3,20),q(1,9),q(1,-9),q(.3,-20),q(-.03,-26)]),f:'#0d0e0f',g:.3,o:2},{p:ln([q(.3,0),q(.98,0)]),s:'#3a3e40',lw:5,o:1},{p:ln([a,b]),s:'#0b0c0d',lw:20,cap:'round',o:3},{p:ln([[a[0]+18,a[1]],[b[0]+18,b[1]]]),s:'#2a2d2f',lw:7,o:1},{p:el(...p,40),f:'#1c1f20',g:.4,o:2},{p:el(...p,15),f:'#4a4f52',o:1}]};
@@ -1163,14 +1175,15 @@ const t4front=o=>[R(-1400,0,2800,3100,CR,0),
     {p:rp([[902,470],[1100,462],[1112,436],[930,430]],8),f:'#f6fbff',g:1,o:2},{p:el(1172,458,46),f:'#1b1e20',g:.8,o:2},{p:el(1172,458,30),f:'#3a4043',g:.95,o:1}]),
   ...each([-1,1],s=>[...head(s*1186,634,34,'#ffb84a'),...head(s*1057,616,47),...head(s*911,597,45)]),
   A([[-742,570],[742,570],[612,322],[-612,322]],RD,2),S([[-1400,318],[-1190,300],[-612,322]],2),S([[1400,318],[1190,300],[612,322]],2),
-  ...plate(0,424,530,122,o.pl),...sun(0,775,162,76),{t:'VVT',x:-888,y:718,h:112,w:700,f:'#1c1c1c',o:1},{t:o.no,x:o.t18?860:-580,y:o.t18?800:724,h:112,w:600,f:'#2a2723',o:1},...(o.t18?[]:dog(962,875,1)),
+  ...plate(0,424,530,122,o.pl),...sun(0,775,162,80),{t:'VVT',x:-888,y:718,h:112,w:700,f:'#1c1c1c',o:1},{t:o.no,x:o.t18?860:-580,y:o.t18?800:724,h:112,w:600,f:'#2a2723',o:1},...(o.t18?[]:dog(962,875,1)),
   ...both([A([[1236,300],[1236,1086],[1240,2450],[1262,2560],[1400,2560],[1400,300]],PO,2,0,{g:.6})]),
   ...wiper([-480,978],[-139,1716],[-119,1190],[-119,2228]),...wiper([639,1103],[139,1722],[83,1190],[83,2200])];
+/* the same raised Solaris badge at both ends: silver in front, moulded in the body colour on the rope housing */
+const t4badges=L=>[{o:[2,775,0],u:[0,0,1],n:[-1,0,0],a:162,b:80,c:'#a9afb3',g:.85},{o:[L+165,1022,0],u:[0,0,-1],n:[1,0,0],a:155,b:77,c:'#d3c7a3',g:.5}];
 /* the housing that winds up the two ropes */
 const PO='#24282b',reelTop=[[-520,1120],[-485,1172],[-350,1226],[-235,1190],[235,1190],[350,1226],[485,1172],[520,1120]],reelBot=[[-520,1010],[-425,862],[425,862],[520,1010]];
 const t4reel=(L,t18)=>({hulls:[{top:reelTop,bot:reelBot,x0:L-60,x1:L+165,r:34,c:'#efe5c8',g:.5}],boxes:[{x0:L-60,x1:L+165,y0:862,y1:1226,z0:-520,z1:520,c:'#efe5c8',u:1,dr:1,b:34},...[-350,350].map(u=>({x0:L+40,x1:L+110,y0:1196,y1:1229,z0:-u-62,z1:-u+62,c:'#121415',b:8,d3:1}))],
-  tubes:[...[[150,78,7],[128,60,5]].map(([a,b,r])=>({pts:Array.from({length:41},(_,i)=>{const t=i/40*2*Math.PI;return[L+164,1022+b*Math.sin(t),a*Math.cos(t)]}),r,c:'#c9bd99',n:6,d3:1})),{pts:Array.from({length:25},(_,i)=>{const t=i/12-1;return[L+164,1022+34*Math.sin(t*2.6)+t*22,-t*92]}),r:7,c:'#c9bd99',n:6,d3:1},
-    ...[-330,330].flatMap(u=>t18?[{pts:[[L+150,1040,-u],[L+168,1040,-u]],r:30,c:'#ddd2b0',n:20,d3:1}]:[{pts:[[L+150,1062,-u],[L+168,1062,-u]],r:19,c:'#17191b',n:16,d3:1},{pts:[[L+150,948,-u],[L+168,948,-u]],r:44,c:'#d8cca8',n:24,d3:1},{pts:[[L+160,945,-u],[L+172,945,-u]],r:17,c:'#2a2c2d',n:14,d3:1}])]});
+  tubes:[...[-330,330].flatMap(u=>t18?[{pts:[[L+150,1040,-u],[L+168,1040,-u]],r:30,c:'#ddd2b0',n:20,d3:1}]:[{pts:[[L+150,1062,-u],[L+168,1062,-u]],r:19,c:'#17191b',n:16,d3:1},{pts:[[L+150,948,-u],[L+168,948,-u]],r:44,c:'#d8cca8',n:24,d3:1},{pts:[[L+160,945,-u],[L+172,945,-u]],r:17,c:'#2a2c2d',n:14,d3:1}])]});
 const t4rear=o=>{const T8=o.t18;return settle([R(-1400,0,2800,3100,BK,0,0,{g:.75}),
   R(-1206,1656,2412,1150,'#0f1213',3,16,{g:.92}),{p:T8?rr(-1010,1850,2020,530,20):rr(-1150,1800,2300,510,20),f:'glass',in:0,tint:['#1d2427','#465156','#20272a'],o:1},
   ...(T8?[R(-776,2432,1552,250,'#1a1d1f',2,14,{g:.8}),R(-752,2452,1504,210,'#0b0c0d',1,8,{g:.9})]:[R(-192,2442,384,274,'#1a1d1f',2,14,{g:.8}),R(-170,2464,340,230,'#0b0c0d',1,8,{g:.9})]),
@@ -1183,7 +1196,7 @@ const t4rear=o=>{const T8=o.t18;return settle([R(-1400,0,2800,3100,BK,0,0,{g:.75
   ...each([-1,1],s=>[[1142,'#efece4'],[1013,'#d3151d'],[884,'#efece4'],[755,'#e8a03a']].flatMap(([x,f])=>[{p:el(s*x,638,53),f:'#0c0e0f',g:.8,o:2},{p:el(s*x,638,44),f:[f,f,'#7c7470'],g:.95,o:1},{p:el(s*x,638,17),s:'rgba(0,0,0,.35)',lw:5,o:1}])),
   R(-150,650,300,34,'#0b0c0d',2,6),...plate(0,516,550,128,o.pl),
   {p:rp([...reelTop.map(([u,y])=>[u,y,24]),...reelBot.slice().reverse().map(([u,y])=>[u,y,24])]),f:CR,o:3},...both([K(rp([[290,1190],[410,1196],[404,1176],[296,1170]])),...(T8?[{p:el(330,1040,30),s:GP,lw:6,o:1}]:[K(el(330,1062,19)),{p:el(330,948,44),f:CR,s:GP,lw:7,o:2},K(el(330,945,17))]),...bolt(395,790)]),
-  {p:el(0,1022,150,78),s:GP,lw:7,o:2},{p:el(0,1022,128,60),s:GP,lw:6,o:1},
+  {p:BUS.badgePath(0,1022,155,80),s:GP,lw:5,o:2},
   {t:o.no,x:-1046,y:1236,h:120,w:600,f:'#2a2723',o:1},{t:'VVT',x:970,y:1234,h:112,w:700,f:'#1c1c1c',o:1},{t:o.name,sx:.85,x:T8?834:952,y:T8?1790:1746,h:100,w:600,f:'#eceff0',o:1},...(T8?[]:[{t:'powered by',x:-1192,y:1904,h:72,w:600,f:'#cfd3d4',a:'left'},{t:'ŠKODA BlueDrive',x:-1192,y:1822,h:84,w:700,f:'#cfd3d4',a:'left'}]),
   // the corner posts are dark from the skirt to the roof
   ...both([A([[1210,250],[1210,2480],[1180,2790],[1400,2790],[1400,250]],PO,2,0,{g:.6})]),{p:rr(-1400,0,2800,386),cut:1}],low(320,1290,65))};
@@ -1244,7 +1257,7 @@ const t4rack=(L,t18)=>{const c=t18?'#6d7376':'#1d2022',x0=L-1150,x1=L-190,t=(pts
   boxes:[{x0:1300,x1:2350,y0:2890,y1:3140,z0:-740,z1:740,c:RD,b:40,g:.5},{x0:2700,x1:4650,y0:2890,y1:3215,z0:-690,z1:690,c:'#dcdcd5',b:40,lv:2,fan:3,top:1},{x0:4850,x1:6150,y0:2890,y1:3090,z0:-690,z1:690,c:'#596064',b:30,lv:7,top:1},{x0:7700,x1:9330,y0:2870,y1:2965,z0:-760,z1:760,c:'#dcdcd5',b:60,fan:2,top:1},{x0:9480,x1:9900,y0:2875,y1:2925,z0:-330,z1:330,c:'#cfd0ca',b:30,hatch:1,top:1},{x0:10360,x1:11660,y0:2875,y1:3055,z0:-900,z1:560,c:'#8b8f8c',b:30,lv:11,lvs:5,top:1},
    {x0:3180,x1:3240,y0:170,y1:700,z0:760,z1:1130,c:'#111',u:1,side:1,b:8},{x0:3180,x1:3240,y0:170,y1:700,z0:-1130,z1:-760,c:'#111',u:1,side:-1,b:8},{x0:9090,x1:9150,y0:170,y1:700,z0:600,z1:1130,c:'#111',u:1,side:1,b:8},{x0:9090,x1:9150,y0:170,y1:700,z0:-1130,z1:-600,c:'#111',u:1,side:-1,b:8},...t4mir.b,...t4reel(L).boxes],
   tubes:[...t4coverBits,...t4rack(L),...t4reel(L).tubes,...t4mir.t],roofLines:[{x:4700,w:760},{x:8560,w:1100},{x:10180,w:1100}],
-  pole:{x:6900,y:3090,z:270,len:6150,hook:3195,c:'#c9ccc9',bow:120,zh:365},rope:{x:L+75,y:1226,zs:[350,-350]},hulls:t4reel(L).hulls,
+  pole:{x:6900,y:3090,z:270,len:6150,hook:3195,c:'#c9ccc9',bow:120,zh:365},rope:{x:L+75,y:1226,zs:[350,-350]},hulls:t4reel(L).hulls,badges:t4badges(L),
   signs:[{id:'s32',face:'F',a:0,y:2681,w:1640,h:262,off:12},{id:'side',face:'R',a:3998,y:2540,w:1120,h:178,off:9},{id:'num',face:'B',a:0,y:2579,w:330,h:226,off:8}]})}
 {const L=18000,w=[2700,8600,14600],J={x0:9606,x1:11060,yb:300,yt:2790,w:1215,c:'#8a9093',c2:'#c3c8ca',n:20,d:46,hoop:1},bk=[1830,3268,4752,6206,7668,9606],v=[2112,2312];
  const refl=l=>each(l,x=>lamp(x,440));
@@ -1271,7 +1284,7 @@ const t4rack=(L,t18)=>{const c=t18?'#6d7376':'#1d2022',x0=L-1150,x1=L-190,t=(pts
   boxes:[{x0:2500,x1:3700,y0:2890,y1:3000,z0:-600,z1:600,c:'#cfd0ca',b:30,hatch:1,top:1},{x0:4400,x1:6300,y0:2890,y1:3200,z0:-690,z1:690,c:'#dcdcd5',b:40,lv:2,fan:3,top:1},{x0:6500,x1:8400,y0:2890,y1:3180,z0:-690,z1:690,c:'#cfd0ca',b:40,lv:6,top:1},{x0:14300,x1:15700,y0:2880,y1:2940,z0:-560,z1:560,c:'#cfd0ca',b:30,hatch:1,top:1},{x0:16150,x1:17250,y0:2880,y1:3060,z0:-690,z1:690,c:'#dcdcd5',b:40,fan:2,top:1},{x0:17300,x1:17700,y0:2870,y1:3170,z0:-420,z1:360,c:'#e6e6e0',b:26,lvs:4,top:1},
    ...[3180,9090,15090].flatMap(x=>[1,-1].map(s=>({x0:x,x1:x+60,y0:170,y1:700,z0:s>0?700:-1130,z1:s>0?1130:-700,c:'#111',u:1,side:s,b:8}))),...t8cam.b,...t4reel(L,1).boxes],
   tubes:[...t4coverBits,...t4rack(L,1),...t4reel(L,1).tubes],roofLines:[{x:4050,w:760},{x:14100,w:760}],
-  pole:{x:12700,y:3190,z:270,len:6200,hook:3180,c:'#c9ccc9',bow:120,zh:365},rope:{x:L+75,y:1226,zs:[350,-350]},hulls:t4reel(L,1).hulls,
+  pole:{x:12700,y:3190,z:270,len:6200,hook:3180,c:'#c9ccc9',bow:120,zh:365},rope:{x:L+75,y:1226,zs:[350,-350]},hulls:t4reel(L,1).hulls,badges:t4badges(L),
   signs:[{id:'t418',face:'F',a:0,y:2681,w:1640,h:270,off:12},{id:'t418s',face:'R',a:3980,y:2536,w:1168,h:172,off:9},{id:'t418s',face:'R',a:14640,y:2536,w:1168,h:172,off:9},{id:'t418b',face:'B',a:0,y:2580,w:1500,h:268,off:8}]})}
 /* ---- Solaris Trollino II 15 AC ---- */
 {const L=14590,w=[2700,9500,11190],ven=[2050,2312],gb=[1228,2375];
