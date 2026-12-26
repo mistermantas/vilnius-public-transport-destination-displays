@@ -847,8 +847,8 @@ const SL=/[ATVWYXvwyxL]/; // sloping letters stand a little closer to their neig
 /* the same letter, narrower: only x changes, so the line keeps an even width */
 const slim=(()=>{const kept={},n={M:2,L:2,H:1,V:1,A:7,C:6,Z:0,h:1,v:1,l:2};return(d,k)=>kept[d+k]||=d.replace(/([A-Za-z])([^A-Za-z]*)/g,(_,c,t)=>{const v=t.match(/-?(?:\d+\.\d+|\.\d+|\d+)/g)||[],m=n[c];return c+v.map((q,i)=>{i%=m||1;return/[Vv]/.test(c)||(c==='A'?![0,5].includes(i):i%2&&c!=='H'&&c!=='h')?q:+(q*k).toFixed(2)}).join(' ')})})();
 /* a line of text as one path: h = height of the capitals, x = left edge or middle. The painters left clear gaps between letters; a long line gets narrower letters first and only then smaller ones */
-const din=(t,x,y,h,{room=1e9,mid,w=1.9,gap=4.3}={})=>{const set=k=>{const q=[],G=1.9+(gap-1.9)*(k/.9)**1.5;let X=0;for(const c of t.normalize('NFD')){const e=SL.test(c)?.7*k:c==='J'?1.5*k:0;if(DIAC[c]){const l=q[q.length-1];if(l)q.push([DIAC[c](l[2]/2,l[3]?-10:-14,l[2]),l[1],l[2],l[3]]);continue}if(c===' '){X+=4.6*k;continue}const g=DIN[c]||DIN['-'];if(X)X-=e;q.push([slim(g[1],k),X,g[0]*k,/[a-z]/.test(c)]);X+=g[0]*k+G-(c==='J'?0:e)}return{q,W:Math.max(1,X-G)}};
-  const z=h/14;let k=.9,l=set(k);while((l.W+w)*z>room&&k>.66)l=set(k-=.02);const s=Math.min(z,room/(l.W+w)),W=(l.W+w)*s,x0=(mid?x-W/2:x)+w*s/2;return{g:l.q.map(([d,a])=>({d,x:x0+a*s})),s,y,w,W}};
+const din=(t,x,y,h,{room=1e9,mid,w=1.9,gap=4.3,k0=.9}={})=>{const set=k=>{const q=[],G=1.9+(gap-1.9)*(k/.9)**1.5;let X=0;for(const c of t.normalize('NFD')){const e=SL.test(c)?.7*k:c==='J'?1.5*k:0;if(DIAC[c]){const l=q[q.length-1];if(l)q.push([DIAC[c](l[2]/2,l[3]?-10:-14,l[2]),l[1],l[2],l[3]]);continue}if(c===' '){X+=4.6*k;continue}const g=DIN[c]||DIN['-'];if(X)X-=e;q.push([slim(g[1],k),X,g[0]*k,/[a-z]/.test(c)]);X+=g[0]*k+G-(c==='J'?0:e)}return{q,W:Math.max(1,X-G)}};
+  const z=h/14;let k=k0,l=set(k);while((l.W+w)*z>room&&k>.66)l=set(k-=.02);const s=Math.min(z,room/(l.W+w)),W=(l.W+w)*s,x0=(mid?x-W/2:x)+w*s/2;return{g:l.q.map(([d,a])=>({d,x:x0+a*s})),s,y,w,W}};
 /* one board, 1000 × 250, always two lines and always red. The marks are worn paint and dirt; they stay at the same places */
 const RED2='#c5282f',BW=1000,BH=250;
 const wear=(()=>{const r=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)},o=[];
@@ -857,13 +857,13 @@ const wear=(()=>{const r=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-M
   return o})();
 const chip=(()=>{const r=i=>{const v=Math.sin(i*91.7+1.3)*24634.6345;return v-Math.floor(v)},o=[];for(let i=0;i<210;i++){const l=1.5+r(i+300)*(i%7?6:26);o.push(`M${(r(i)*1000).toFixed(1)} ${(30+r(i+500)*190).toFixed(1)}l${l.toFixed(1)} ${((r(i+900)-.6)*l).toFixed(1)}`)}return o.join('')})();
 /* pen(path, {x, y, s}, width, colour, opacity) draws one line; the page draws SVG, the models draw on a canvas */
-const board=(v,pen,W=BW,off=0)=>{const all=(q,...z)=>{for(let x=-off;x<W;x+=1000)pen(q,{x,y:0,s:1},...z)}; // W = width of the board; on the wide one of the player the text is in the middle; off moves the marks, so that two sides are worn in different places
+const board=(v,pen,W=BW,off=0,big=W>1600?84:60)=>{const all=(q,...z)=>{for(let x=-off;x<W;x+=1000)pen(q,{x,y:0,s:1},...z)}; // W = width of the board; big = height of the capitals on the wide board of the player; off moves the marks, so that two sides are worn in different places
   for(const q of wear)all(q.d,q.w,q.c,q.a);pen(`M0 ${BH-3}H${W}`,{x:0,y:0,s:1},6,'#7b776a',.2);
   const put=(t,x,y,h,o,a=.94)=>{const l=din(t,x,y,h,o);for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,a);return l};
-  const mid=W>BW,X=mid?64:46,n=put(v.n,X,209,168,{room:v.n.length>2?250:220,w:2.15,gap:4.6}),l=X+n.W+42,x=mid?W/2:Math.max(196,l),room=mid?W-2*l:958-x,o={room,mid};
-  let a=v.a,b=v.b;const p=a.split(/\s*[–—]\s*|\s+-\s+/);
-  if(b||p.length<2){put(p.join('—'),x,b?101:150,58,o);if(b)put(b,x,b===b.toLocaleUpperCase('lt')?192:200,42,{...o,w:1.6},.8)} // the places are painted smaller and lighter
-  else{b=p.pop();put(p.join('—')+'—',x,106,58,o);put(b,x,196,58,o)}
+  /* two digits are tall and narrow and take almost the whole height. The ends of the route stay on one line that runs from the number to the edge; the places under it are smaller, thinner and lighter */
+  const wide=W>BW,X=wide?52:42,two=v.n.length>1,n=two?put(v.n,X,220,190,{room:v.n.length>2?290:220,w:1.85,gap:2.9,k0:.56}):put(v.n,X,209,168,{w:2.15}),x0=Math.max(wide?0:196,X+n.W+(wide?70:36)),x1=W-(wide?52:42);
+  const a=v.a.split(/\s*[–—]\s*|\s+-\s+/).join(' – '),h=wide?big:58,o={room:x1-x0,mid:1},x=(x0+x1)/2;
+  put(a,x,v.b?41+h:125+h/2,h,o);if(v.b)put(v.b,x,205,h*.62,{...o,w:1.55},.78);
   all(chip,1.7,'#f4f3ec',.8)};
 {const s=BOARD,e=document.createElement('article');UI.card(e,s,'<div class="board"><svg role="img" viewBox="0 0 1000 250"></svg></div>',UI.field('n','Number',{c:'num',max:4})+UI.field('a','Ends of the route')+UI.field('b','Places'),UI.chips(s.ex.map(x=>esc(x[0]+' '+x[1]))));
  $('#g-trolley').append(e);s.svg=$('svg',e);s.form=$('form',e);s.draw=()=>{const q=s.form.elements;s.v={n:q.n.value.trim(),a:q.a.value.trim(),b:q.b.value.trim()};let o=rc(0,0,BW,BH,'#f4f3ec');board(s.v,(d,q,w,c,a)=>o+=`<path d="${d}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(3)})" stroke="${c}" stroke-width="${(w/q.s).toFixed(2)}" stroke-opacity="${a}" stroke-linejoin="round" fill="none"/>`);s.svg.innerHTML=o;s.svg.setAttribute('aria-label',[s.name,...Object.values(s.v)].join(' '));s.ver++};
@@ -2097,7 +2097,7 @@ const TRACKS=[
  {n:'15',t:'???',m:'trollino12',s:'s32',bpm:126,root:48,sc:'phr',pr:[0,0,1,0],per:2,form:'iaabddddrrbddddo',k:'x..x......x..x..',c:'....x.......x..x',cl:'gate',h:'x.xxx.xxx.xxx.xx',b:'1.81..1.8.1..18.',bt:'acid',ch:'stab',cr:'x......x..x.....',tune:'0.0.1.0.0.0.3.1.0.0.1.0.5.4.3.1.',ld:'square'},
  {n:'16',t:'Stotis–Pašilaičiai',m:'trollino15',s:'t215',bpm:82,root:51,sc:'maj',pr:[1,4,0,5],form:'iaaddrddao',sw:.075,k:'x......x..x....x',c:'....x.......x...',cl:'rim',h:'x.x.x.x.x.x.x.x.',b:'1.....1...5...1.',bt:'sub',ch:'keys',cr:'x.....x...x.....',tune:'8-5.3---6-.4.1--7--4-2--5-4.2---',ld:'flute'},
  {n:'17',t:'Naujininkai–Žirmūnai',x:'feat. TBA',m:'trollino15',s:'t215',bpm:116,root:45,sc:'dor',pr:[0,3,0,6],form:'iaabdddrrbddddo',k:'x...x...x...x...',c:'............x...',cl:'rim',p:'x..x.xx.x..x.x.x',h:'..x...x...x...x.',b:'1..1....1..1..8.',bt:'sub',ch:'keys',cr:'......x.......x.',tune:'0.4.2.4.7.4.5.4.0.4.2.4.6.4.3.1.',ld:'pluck',ar:'0231'},
- {n:'18',t:'Justiniškės–Žemieji Paneriai',x:'1986',m:'9tr',s:'',bpm:114,root:45,sc:'min',pr:[0,6,5,6],form:'iaabdddrrbdddo',k:'x...x...x...x...',c:'....x.......x...',cl:'gate',h:'x.x.x.x.x.x.x.x.',b:'1.8.1.8.1.8.1.8.',bt:'saw',ch:'pad',ar:'0246',tune:'7--4--5-6--4--1-5--4--2-6--8--6-',ld:'square'},
+ {n:'18',t:'Justiniškės–Žemieji Paneriai',x:'1986',w:'Laisvės pr. – Savanorių pr.',m:'9tr',s:'',bpm:114,root:45,sc:'min',pr:[0,6,5,6],form:'iaabdddrrbdddo',k:'x...x...x...x...',c:'....x.......x...',cl:'gate',h:'x.x.x.x.x.x.x.x.',b:'1.8.1.8.1.8.1.8.',bt:'saw',ch:'pad',ar:'0246',tune:'7--4--5-6--4--1-5--4--2-6--8--6-',ld:'square'},
  {n:'19',t:'Pašilaičiai–Saulėtekis',m:'trollino15',s:'t215',bpm:138,root:40,sc:'min',pr:[0,5,2,6],form:'iaaabbddddrrbbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x.x.x.x.x.x.x.x.',b:'.111.111.111.111',bt:'saw',ch:'super',ar:'0241',tune:'7-4-7-9-8-7-5-4-6-4-6-9-8-6-5-4-',ld:'saw'},
  {n:'20',t:'Žirmūnai–Stotis',m:'trollino18',s:'t418',bpm:124,root:43,sc:'maj',pr:[3,4,5,0],form:'iaabddddrrbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x..xx..xx..xx..x',b:'1..1.8..1..1.5.8',bt:'saw',ch:'stab',cr:'x.x..x.x..x.x..x',tune:'4.4.5.4.6.6.7.6.7.7.9.7.4.2.1.0-',ld:'square'},
  {n:'21',t:'Antakalnis–Žirmūnai',m:'14tr',s:'',bpm:138,root:50,sc:'min',pr:[0,0,5,6],form:'iaaabddddrrbddddoo',k:'x.....x...x.....x..x......x.....',c:'....x.......x..x....x.......x...',cl:'snare',g:'.......x.x....x.',h:'x.x.x.x.x.x.x.x.',b:'1..1..1.....8.1.',bt:'reese',ch:'piano',cr:'x..x..x...x.x...',tune:'0--0--4-0--0--6-5--5--4-6--6--8-',ld:'saw'}];
@@ -2178,8 +2178,8 @@ const clockface=()=>{const q=pos(),l=songLen(T),r=$('#pR');r.value=q;r.style.set
 let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
 const sg=$('#pSign'),pen=sg.getContext('2d');
 const way=T=>(ROUTES.find(q=>q[4]==='T'&&q[0]===T.n&&T.t.startsWith(q[3])&&T.t.endsWith(q[1]))||[,,''])[2].split(' – ').filter(q=>!T.t.includes(q)).join(' – '); // the places on the way, for the painted board
-const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
-  if(!s){shots=[{v:{n:T.n,a:up(T.t),b:way(T)},ms:6000},end];return}
+const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
+  if(!s){if(T.x)end.v.a+=' '+T.x;shots=[{v:{n:T.n,a:up(T.t),b:T.w||way(T)},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
   if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
 let BW2=2500,sf=.57;const ratio=()=>{if(!T.s)return BW2/BH;const q=VID.geo(by(T.s));return q.w/q.h/sf}; // sf = part of the panel that the sign fills: the rest is empty, half on each side
@@ -2223,7 +2223,7 @@ function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
 
 /* the bars. One low, wide panel. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
 const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=.6,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:.84;BW2=wide?2500:1300;const rt=ratio(),br=wide?5.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:.84;BW2=wide?2000:1300;const rt=ratio(),br=wide?5.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
   const r=Math.floor(Math.min(wide?Math.max(innerWidth*.76,Math.min(innerWidth-64,680)):innerWidth-32,1520,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
   sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
   const N=wide?72:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
