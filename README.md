@@ -6,10 +6,11 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 
 ## What you can do
 
-- Pick a route, or type a number and a destination. Every sign shows it, on the page and on the 3D trolleybuses.
+- Search for a route by number or stop, or type a number and a destination. Every sign shows it, on the page and on the 3D trolleybuses.
+- Send the vehicle back to the depot. The signs show GRĮŽTA Į PARKĄ and the street of the depot.
 - Turn a trolleybus, raise or lower its poles, or switch to a line drawing.
 - Switch on the headlights, the turn signals, the hazard lights, the brake lights or the lights inside.
-- See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses.
+- See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
 - Edit one sign at a time: front, side, rear and inside. The older signs and one Prague tram are there too.
 - Make a one-minute music video of any route.
 
@@ -40,7 +41,7 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 The rows and columns of dots were counted on photos, and many letters are copied dot for dot. Letters that no photo showed are drawn to match. Press "Notes" under a sign to see what is measured and what is a guess.
 
-Each trolleybus is drawn over photos of the same model and scaled to its published length. The 3D models use the same measurements. Small parts, such as the equipment on the roof, are simplified. The rear number sign of the Škoda 32Tr is placed from a photo of the same model in Pardubice. The Škoda 9Tr is car 1387, the last one in Vilnius. The yellow numbers of the night routes are not checked on a photo.
+Each trolleybus is drawn over photos of the same model and scaled to its published length. The 3D models use the same measurements. Small parts, such as the equipment on the roof, are simplified. The rear number sign of the Škoda 32Tr is placed from a photo of the same model in Pardubice. The Škoda 9Tr is car 1387, the last one in Vilnius. The yellow numbers of the night routes are not checked on a photo. GRĮŽTA Į PARKĄ is copied from a photo of the newest front sign. On the other signs and screens its layout is a guess.
 
 Routes and stops come from [stops.lt](https://www.stops.lt/vilnius/), December 2026. The arrival times on the 2026 screen are samples.
 
