@@ -432,7 +432,7 @@ const F={
   t:'@1 .##../#####/.##..*3/..###',u:'@2 ##..##*4/.#####','ų':'@2 ##..##*4/.#####/....##','ū':'.####./....../##..##*4/.#####',v:'@2 ##..##*3/.####./..##..',y:'@2 ##..##*3/.#####/....##/.####.',z:'@2 ######/...##./..##../.##.../######','ž':'.#.#../..#.../######/...##./..##../.##.../######'})},
  sk7:{h:7,w:7,t:2,u:1,c:1,gap:1,sp:4},                        // STOTIS, two-line
  sk8:{h:8,w:6,t:1,u:1,c:2,gap:2,sp:5,lw:5},                   // per Olandų g.
- b19:{h:19,w:12,t:3,u:3,c:3,gap:2,sp:7,si:2,vs:.4},           // 2 STOTIS
+ b19:{h:19,w:12,t:3,u:3,c:3,gap:2,sp:7,si:2,vs:.4,only:/^STOTIS$/},           // 2 STOTIS, the one name without room for marks above it
  b16s:{h:16,w:8,t:3,u:2,c:1,gap:1,sp:5,si:1,jb:1,vs:.72},     // PAŠILAIČIAI
  b7:{h:7,w:6,t:2,u:1,c:1,gap:2,sp:4,si:1,                     // ŠIAURĖS, dot for dot
   mk:{'\u030c':['#.#','.#.'],'\u0307':['##','..']},x:{M:['##...##','###.###','#######','##.#.##','##...##','##...##','##...##'],R:['#####.','##..##','##..##','#####.','##..##','##..##','##..##']}},
@@ -441,6 +441,7 @@ const F={
  a11:{h:11,w:7,t:2,u:1,c:1,gap:1,sp:5,lw:6},
  g14:{h:14,w:7,t:2,u:2,c:2,gap:2,sp:6,vs:.3},
 };
+F.b16w={...F.b16s,gap:3,mx:92,x:{M:['###....###','###....###','####..####','####..####','##########','##########','###.##.###','###.##.###','###....###','###....###','###....###','###....###','###....###','###....###','###....###','###....###'],N:['###...###','###...###','###...###','####..###','####..###','#####.###','#####.###','###.#####','###.#####','###..####','###..####','###...###','###...###','###...###','###...###','###...###']}}; // ŽIRMŪNAI: the same letters, set wider
 F.uk12={...F.sol12,sp:1}; // Vilnius ♥ Ukrainą, closer to the heart
 for(const k of 'KAROLINSŲĮĄĘ')F.r7l.tb[k]??=F.r7.tb[k];
 F.sb7w={...F.sb7,gap:3};F.sb7o={...F.sb7,tb:{...F.sb7.tb,...bits({'Ė':'..##../....../######/##..../#####./##..../######'})}};F.sb7ow={...F.sb7o,gap:3}; // o = older orange sign, the dot of Ė stays inside the line
@@ -471,7 +472,7 @@ const N={ // number fonts
  rgb:{h:19,w:10,t:3,u:3,c:2,gap:1,sp:3,sup:'supm',sg:3,sy:1,x:DG},
  supm:{h:8,w:8,t:2,u:1,c:1,gap:1,sp:2},
  b:{h:19,w:13,t:3,u:3,c:3.5,gap:2,sp:4,one:'long',x:{7:['#############','#############','#############','###......####','###.....####.','........####.','.......####..','.......###...','......####...','......###....','.....####....',...Array(8).fill('.....###.....')],3:['....#####....','..#########..','.###########.','####.....####','###.......###','###.......###','..........###','.........####','......######.','......#####..','......######.','.........####','..........###','###.......###','###.......###','####.....####','.###########.','..#########..','....#####....']}},
- bp:{h:19,w:10,t:3,u:3,c:2,gap:2,sp:4,one:'long'},
+ bp:{h:19,w:10,t:3,u:3,c:2,gap:2,sp:4,one:'long',x:{1:['......###','.....####','....#####','...######','..#######','.####.###','####..###','###...###','#.....###','......###','......###','......###','......###','......###','......###','......###','......###','......###','......###'],7:['##########','##########','##########','.......###','.......###','......####','.....####.','....####..','...####...','..####....','..####....','..###.....','..###.....','..###.....','..###.....','..###.....','..###.....','..###.....','..###.....']}},
  g:{h:19,w:10,t:2,u:2,c:3,gap:2,sp:4,one:'long'},
  tp:{h:15,w:6,t:2,u:2,c:1,gap:1,sp:3},is:{h:15,w:9,t:3,u:2,c:2,gap:2,sp:3},
  a16:{h:16,w:7,t:2,u:2,c:1,gap:1,sp:3},
@@ -527,8 +528,8 @@ const signs=[
  c:160,r:19,px:7,py:9.4,nf:N.sk,one:['sk14','sol9'],l1:['si7'],l2:['sb7'],l2s:['sb7w'],y1:0,y2:12,pk:{y2:10},yo:3,col:'#f7fbf2',glow:'#d9e6d0',off:'#23272a',bg:'#0d0f0f',rr:.4,inv:1,
  facts:'160 × 19 dots, counted on photos. The real sign draws a capital Ž as a small ž, and so does this one.'},
 {id:'t215',g:'trolley',dep:'iki',nn:1,name:'Solaris Trollino II 15 AC, front',year:'2004–06',n:'7',a:'STOTIS',two:1,split:1,ex:[['7','STOTIS'],['3','ŠIAURĖS','MIESTELIS']],
- c:144,r:19,px:8,py:8.6,nf:N.b,nfs:N.bp,nc:15,ctr:[80,85.5,89],one:['b19','b16s','b7'],oneI:['b19s','b16s','b7'],icons:['stnf'],stn:'stnf',stnR:1,im:2,ci:71.5,en:['b7n'],wipe:250,l1:['b7'],l2:['b7w','b7'],y1:2,y2:12,pk:{f:['iki']},flip:1,col:'#d6df4e',led:'#fbffc0',off:'#3b3f42',bg:'#2f3336',rr:.43,
- facts:'144 × 19 yellow flip-dots, each with its own light. On routes 1, 2, 7 and 20 to the station it also writes CENTRAL STATION. No photo showed that text, so its size is a guess. On the way to the depot it shows Iki 1-ojo parko or Iki 2-ojo parko, and the rear shows 1TP or 2TP. The shape of those letters is a guess too.'},
+ c:144,r:19,px:8,py:8.6,nf:N.b,nfs:N.bp,nc:15,nl:9,ctr:[80,85.5,89],one:['b19','b16w','b16s','b7'],oneI:['b19s','b16s','b7'],icons:['stnf'],stn:'stnf',stnR:1,im:2,ci:71.5,en:['b7n'],wipe:250,l1:['b7'],l2:['b7w','b7'],y1:2,y2:12,pk:{f:['iki']},flip:1,col:'#d6df4e',led:'#fbffc0',off:'#3b3f42',bg:'#2f3336',rr:.43,
+ facts:'144 × 19 yellow flip-dots, each with its own light. The number is 19 dots high and most names are 16, so the marks of Ž, Š and Ū fit above them. Short names such as ŽIRMŪNAI have 3 dots between the letters, long names have 1. Measured on five photos. On routes 1, 2, 7 and 20 to the station it also writes CENTRAL STATION. No photo showed that text, so its size is a guess. On the way to the depot it shows Iki 1-ojo parko or Iki 2-ojo parko, and the rear shows 1TP or 2TP. The shape of those letters is a guess too.'},
 {id:'t215s',g:'trolley',dep:'iki',nn:1,name:'Solaris Trollino II 15 AC, side',year:'2004–06',n:'7',a:'Žvėrynas – Stotis – Justiniškės',b:'PAŠILAIČIAI',two:1,via:'a',ex:[['7','Žvėrynas – Stotis – Justiniškės','PAŠILAIČIAI'],['16','Lazdynai','STOTIS'],['3','Karoliniškės – Žvėrynas','ŠIAURĖS MIESTELIS']],
  c:112,r:19,px:8,py:8.6,nf:N.b,nfs:N.bp,nc:8,ctr:[67,67,67],one:['b16s','b7'],wipe:250,l1:['b7l'],l2:['b7','b7n'],y1:1,y2:12,pk:{f:['ikin']},flip:1,col:'#d6df4e',led:'#fbffc0',off:'#3b3f42',bg:'#2f3336',rr:.43,
  facts:'A smaller flip-dot sign at the top of the first side window. 112 × 19 dots, measured on one photo. The first line steps through the places. The destination below stays still.'},
@@ -643,13 +644,13 @@ UI.combo=(el,{label,ph,none,list,text,on})=>{const id='cb'+ ++combos;
   const me={get value(){return cur},set(v){cur=String(v);hide()},pick(v){me.set(v);on(cur)},set disabled(v){inp.disabled=v}};return me};
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 
-function pick(names,s,room,up,down){let r;for(const k of names){const f=F[k];r={f,...run(f,s,up(f),down(f))};if(r.w<=room)return r}return r}
+function pick(names,s,room,up,down){let r;for(const k of names){const f=F[k];r={f,...run(f,s,up(f),down(f))};if(r.w<=Math.min(room,f.mx||room)&&!(f.only&&!f.only.test(s)))return r}return r}
 function layout(s,sc={}){ // -> {m, num, roll}
   const v={...s.v,...sc},m=new M(s.c,s.r).clip();let x0=0,x1=s.c-1,num=null,room;
   if(s.num){num=new M(s.num.c,s.num.r).clip();
     if(v.n){let r=numRun(s.num.f,v.n,1,v.sup);if(r.w>s.num.c-2)r=run({...s.num.f,w:8,gap:1},v.n.toUpperCase(),0,0);num.text(r,Math.max(0,Math.floor((s.num.c-r.w)/2)),0)}
     else if(s.num.crest)num.bmp(CREST,0,0)}
-  else if(v.n){let r=numRun(s.nf,v.n,1,v.sup);if(s.nfs&&r.w>16)r=numRun(s.nfs,v.n,1,v.sup);const nc=sc.nc??s.nc,nx=nc?Math.max(1,nc-(r.w>>1)):1;m.text(r,nx,s.ya||0);x0=nx+r.w+2}
+  else if(v.n){let r=numRun(s.nf,v.n,1,v.sup);if(s.nfs&&r.w>16)r=numRun(s.nfs,v.n,1,v.sup);const nx=s.nc?Math.max(s.nl||1,s.nc-(r.w>>1)):1;m.text(r,nx,s.ya||0);x0=nx+r.w+2}
   const ic=ICON[v.icon];if(ic){const jet=v.icon==='jet',X=s.c-ic[0].length-(s.im??(jet?0:1));m.bmp(ic,X,Math.max(0,(s.r-ic.length)>>1));x1=X-(jet?1:v.icon==='stn'?2:3)}
   let c0=x0,c1=x1;if(s.reg&&!sc.full){c0=Math.max(x0-3,s.reg[0]);c1=s.reg[1]}
   room=x1-x0+1;const rolls=[];let keep=null,above=0; // rows already used by the first line
@@ -2164,11 +2165,12 @@ const digits=(c,t)=>{const key=t+T.n;if(c.key===key)return;c.key=key;c.textConte
 const clockface=()=>{const q=pos(),l=songLen(T),r=$('#pR');r.value=q;r.style.setProperty('--p',(q/l*100).toFixed(2)+'%');digits($('#pA'),mmss(q));r.setAttribute('aria-valuetext',`${mmss(q)} of ${mmss(l)}`)};
 
 /* the sign: the route, CENTRAL STATION and Vilnius ♥ Ukrainą where the real sign has them, then the name of the album on two lines */
-let shots=[],si=0,due=0,turn=null;const sg=$('#pSign'),pen=sg.getContext('2d');
-const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),[from,last]=T.t.split('–'),to=up(last||from),nc=s?.nc?{nc:1}:{},o={v:{n:T.n,a:to,b:''},sc:nc},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:{...nc,...(s?.flip?{y2:10,...(T.x?{l2:['p7l']}:{})}:{})},ms:5000};
+let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
+const sg=$('#pSign'),pen=sg.getContext('2d');
+const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),[from,last]=T.t.split('–'),to=up(last||from),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
   if(!s){shots=[{v:{n:T.n,a:T.t.toLocaleUpperCase('lt'),b:''},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
-  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(last)shots.splice(1,0,{v:{n:T.n,a:up(from)+' –',b:s.flip?to:last},sc:s.flip?{...nc,l2:['b7w','b7','p7']}:nc});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:nc});shots.push(end)};
+  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(last)shots.splice(1,0,{v:{n:T.n,a:up(from)+' –',b:s.flip?to:last},sc:s.flip?{l2:['b7w','b7','p7']}:{}});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
 const BW2=1950;const ratio=()=>{if(!T.s)return BW2/BH;const q=VID.geo(by(T.s));return q.w/q.h};
 const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
 const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();mark=''};
@@ -2176,7 +2178,7 @@ let mark='';
 function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   if(!s){let q=si,k=1;if(turn){const u=(t-turn.t)/620;if(u>=1)turn=null;else{q=u<.5?turn.old:si;k=Math.abs(Math.cos(u*Math.PI))}}const key=q+'|'+k.toFixed(3)+W;if(key===mark)return;mark=key;pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.setTransform(W/BW2,0,0,H/BH*Math.max(.02,k),0,H/2*(1-k)); // the board is turned over by hand
     pen.fillStyle=`rgb(${[244,243,236].map(c=>Math.round(c*(.55+.45*k)))})`;pen.fillRect(0,0,BW2,BH);board(shots[q].v,(d,p,w,c,a)=>{pen.save();if(!p.x&&!p.y)pen.scale(BW2/BW,1);pen.translate(p.x,p.y);pen.scale(p.s,p.s);pen.globalAlpha=a;pen.strokeStyle=c;pen.lineWidth=w/p.s;pen.lineJoin='round';pen.stroke(new Path2D(d));pen.restore()},BW2);return}
-  let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(ph?x<e:x>=e)?1:0}}} // flip-dots clear and write from left to right
+  let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(x<L.x0||(ph?x<e:x>=e))?1:0}}} // flip-dots clear and write from left to right; the number stays
   const L=VID.lay(T.s,shots[q].v,shots[q].sc),k=L.rolls.length&&!still.matches?Math.floor(Math.max(0,t-due+(shots[si].ms||4000)-700)/45):0,key=[q,k,fx?Math.floor(p):'',W].join('|');if(key===mark)return;mark=key;
   const c=VID.paint(T.s,L,W,{fx,k,col:TCOL.T,slot:'pl',bare:1});pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.drawImage(c,0,0,W,H)}
 
@@ -2208,11 +2210,11 @@ function drawBars(){const{N,p,R,m,strip,cap,s}=G,w=bc.width,h=bc.height,lo=s&&!s
     const c=s?Math.floor(2+P[i]*(R-3)):2+P[i]*(R-3);if(c>n+1){bg.globalAlpha=1;bg.drawImage(cap,x,h-(c+1)*p-m)}}
   bg.globalAlpha=1}
 function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
-let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);drawSign(t);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
+let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);if(src||turn)run2+=dt*1000;drawSign(run2);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
 const wake=()=>{since=performance.now();d.classList.remove('idle')};
 
 const busy=q=>{$('#pP').setAttribute('aria-disabled',q);$('#pR').disabled=q};
-async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0;mark='';turn=null;due=performance.now()+(shots[0].ms||4000);say();
+async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0;mark='';turn=null;due=run2+(shots[0].ms||4000);say();
   $('#pT').textContent=`T${T.n} ${T.t}`;const about=`oft joy${T.x?(/^feat/.test(T.x)?' ':' · ')+T.x:''} · ${car(T).name}`,s=$('#pS');s.classList.remove('bad');s.textContent='Writing the music…';
   digits($('#pD'),mmss(songLen(T)));$('#pR').max=songLen(T);clockface();busy(true);want=go2;face();const h='#tracks/t'+T.n;if(location.hash!==h)history.replaceState(null,'',h);document.title=`T${T.n} ${T.t}, oft joy`;
   if(!d.open){d.showModal();$('#pP').focus({focusVisible:false});cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}size();wake();
