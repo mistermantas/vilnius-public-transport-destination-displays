@@ -2167,10 +2167,10 @@ const clockface=()=>{const q=pos(),l=songLen(T),r=$('#pR');r.value=q;r.style.set
 /* the sign: the route, CENTRAL STATION and Vilnius ♥ Ukrainą where the real sign has them, then the name of the album on two lines */
 let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
 const sg=$('#pSign'),pen=sg.getContext('2d');
-const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),[from,last]=T.t.split('–'),to=up(last||from),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
+const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
   if(!s){shots=[{v:{n:T.n,a:T.t.toLocaleUpperCase('lt'),b:''},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
-  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(last)shots.splice(1,0,{v:{n:T.n,a:up(from)+' –',b:s.flip?to:last},sc:s.flip?{l2:['b7w','b7','p7']}:{}});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
+  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
 const BW2=1950;const ratio=()=>{if(!T.s)return BW2/BH;const q=VID.geo(by(T.s));return q.w/q.h};
 const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
 const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();mark=''};
@@ -2182,32 +2182,31 @@ function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   const L=VID.lay(T.s,shots[q].v,shots[q].sc),k=L.rolls.length&&!still.matches?Math.floor(Math.max(0,t-due+(shots[si].ms||4000)-700)/45):0,key=[q,k,fx?Math.floor(p):'',W].join('|');if(key===mark)return;mark=key;
   const c=VID.paint(T.s,L,W,{fx,k,col:TCOL.T,slot:'pl',bare:1});pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.drawImage(c,0,0,W,H)}
 
-/* the bars. The panel has the shape of the Winamp analyzer, five times as wide as it is high, and its peak dots. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
-const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],P=[],Q=[],top0=.6,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700,rt=ratio(),br=wide?5:2.3; // both panels share one width, and the pair always fits the window
-  const r=Math.floor(Math.min(innerWidth-2*(wide?Math.max(24,innerWidth*.04):16),1760,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
+/* the bars. One low, wide panel. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
+const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=.6,bass=0,dust=[];
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700,rt=ratio(),br=wide?4.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
+  const r=Math.floor(Math.min(wide?Math.max(innerWidth*.6,Math.min(innerWidth-64,640)):innerWidth-32,1120,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
   sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
-  const N=Math.max(48,Math.min(112,Math.round(r/13))),cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
+  const N=wide?72:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
   const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c},m=p*.75;
   const col=(rows,led)=>{const c=cv(p*2+2*m,rows*p+2*m),g=c.getContext('2d');
     if(!s){g.fillStyle=led;g.fillRect(m,m,p*2,rows*p);g.globalCompositeOperation='destination-out';for(let i=0;i<rows*2;i++){const a=Math.abs(Math.sin(i*91.7)*24634.6)%1,b=Math.abs(Math.sin(i*37.3+1)*9634.1)%1;g.globalAlpha=.2+a*.45;g.fillRect(m+a*p*2,m+b*rows*p,(.1+b*.5)*p,(.06+a*.16)*p)}return c}
     const dotAt=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();s.flip?g.rect(x-r,y-r,2*r,2*r):g.arc(x,y,r,0,7);g.fill()};
     for(let y=0;y<rows;y++)for(let x=0;x<2;x++){const X=m+(x+.5)*p,Y=m+(y+.5)*p;if(!s.flip){const q=g.createRadialGradient(X,Y,p*.3,X,Y,p*1.1);q.addColorStop(0,led+'50');q.addColorStop(1,led+'00');g.fillStyle=q;g.fillRect(X-p*1.1,Y-p*1.1,p*2.2,p*2.2)}dotAt(X,Y,p*(s.flip?.43:.42),led);if(s.led)dotAt(X,Y,p*.16,s.led)}return c};
-  const led=s?s.num?TCOL.T:s.col:PAINT;G={N,p,R,m,s,strip:col(R,led),cap:col(1,s?s.col:PAINT)};if(V.length!==N){V=new Float32Array(N);P=new Float32Array(N);Q=new Float32Array(N)}
+  const led=s?s.num?TCOL.T:s.col:PAINT;G={N,p,R,m,s,strip:col(R,led)};if(V.length!==N)V=new Float32Array(N)
   d.style.setProperty('--led',s?s.col:PAINT);dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
+const hash=q=>{const v=Math.sin(q*127.1+11.7)*43758.5453;return v-Math.floor(v)},murmur=(i,t)=>{const a=t/170+hash(i)*9,k=Math.floor(a),u=a-k,v=hash(i*31+k)*(1-u)+hash(i*31+k+1)*u;return .02+.2*v**3*(1-.6*i/G.N)}; // while the music is written the bars stir a little, each by itself
 const spread=(o,k,g)=>{const N=o.length,q=o.slice();let a=0;for(let i=0;i<N;i++){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}a=0;for(let i=N-1;i>=0;i--){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}return q}; // a tall bar lifts its neighbours, less with every step
 function levels(dt,t){const{N,R}=G,bin=an?ac.sampleRate/an.fftSize:1,on=!!src,wait=!buf&&want;let o=new Float32Array(N);
   if(on){FQ||=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(FQ);
     for(let i=0;i<N;i++){const f=45*2**(i/N*8),a=f/bin,z=45*2**((i+1)/N*8)/bin;let e=0;if(z-a<1.5){const c=(a+z)/2,j=Math.floor(c),k=c-j;e=FQ[j]*(1-k)+FQ[j+1]*k}else{let n=0;for(let j=Math.floor(a);j<z;j++){e+=10**(FQ[j]/10);n++}e=10*Math.log10(e/n+1e-12)}o[i]=Math.max(0,(e+5.6*Math.log2(f/40)+66)/62)}
     let mx=0;for(const v of o)if(v>mx)mx=v;top0=Math.max(.35,mx,top0-dt*.05);o=o.map(v=>(v/top0)**1.7);o=spread(spread(o,1.22,1),1.035,.42)}
-  for(let i=0;i<N;i++){const u=on?.04+.96*Math.min(1,o[i]):wait?.05+.05*Math.sin(t/160-i*.22):0;
-    V[i]=u>V[i]?V[i]+(u-V[i])*(1-Math.exp(-dt*38)):Math.max(u,V[i]-dt*1.7);
-    if(V[i]>=P[i]){P[i]=V[i];Q[i]=-.28}else{Q[i]+=dt;if(Q[i]>0)P[i]=Math.max(V[i],P[i]-Q[i]*dt*1.5)}} // a peak waits, then falls faster and faster
+  for(let i=0;i<N;i++){const u=on?.04+.96*Math.min(1,o[i]):wait?murmur(i,t):0;
+    V[i]=u>V[i]?V[i]+(u-V[i])*(1-Math.exp(-dt*38)):Math.max(u,V[i]-dt*1.7);}
   bass=on?V.slice(1,12).reduce((a,v)=>a+v,0)/11:bass*.94}
-function drawBars(){const{N,p,R,m,strip,cap,s}=G,w=bc.width,h=bc.height,lo=s&&!s.flip?m*.6:0,H=R*p+2*m;bg.clearRect(0,0,w,h);
+function drawBars(){const{N,p,R,m,strip,s}=G,w=bc.width,h=bc.height,lo=s&&!s.flip?m*.6:0,H=R*p+2*m;bg.clearRect(0,0,w,h);
   for(let i=0;i<N;i++){const x=i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
-    if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}
-    const c=s?Math.floor(2+P[i]*(R-3)):2+P[i]*(R-3);if(c>n+1){bg.globalAlpha=1;bg.drawImage(cap,x,h-(c+1)*p-m)}}
+    if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}}
   bg.globalAlpha=1}
 function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
 let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);if(src||turn)run2+=dt*1000;drawSign(run2);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
@@ -2228,7 +2227,8 @@ addEventListener('hashchange',()=>route());
 d.addEventListener('close',()=>{close();if(/^#tracks\//.test(location.hash)){if(fromList)history.back();else history.replaceState(null,'','#tracks')}$(`#tl a[href="#tracks/t${T.n}"]`)?.focus({preventScroll:true})});
 $('#pX').onclick=()=>d.close();$('#pP').onclick=()=>{if(!buf){audio();want=!want;face()}else src?stop():play()};$('#pB').onclick=()=>pos()>3?seek(0):open(near(T,-1),1);$('#pN').onclick=()=>open(near(T,1),1);$('#pR').oninput=e=>seek(+e.target.value);
 for(const q of['#pB','#pN'])$(q).addEventListener('click',e=>e.detail&&$('#pP').focus({focusVisible:false})); // after a click, Space pauses again
-d.addEventListener('pointermove',wake);d.addEventListener('pointerdown',wake);d.addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;const b=e.target.closest?.('button'),r=e.target.id==='pR';if((e.key===' '||e.key==='k')&&!(b&&e.key===' ')){e.preventDefault();$('#pP').click()}else if(!r&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();seek(pos()+(e.key==='ArrowLeft'?-5:5))}});
+d.addEventListener('pointermove',wake);d.addEventListener('pointerdown',wake);d.addEventListener('keydown',e=>{wake();if((e.metaKey||e.ctrlKey)&&!e.altKey){const k=/^(ArrowRight|[>.])$/.test(e.key)?'#pN':/^(ArrowLeft|[<,])$/.test(e.key)?'#pB':'';if(k){e.preventDefault();if(!e.repeat)$(k).click();return}} // Cmd or Ctrl with > or an arrow: a whole track
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const b=e.target.closest?.('button'),r=e.target.id==='pR';if((e.key===' '||e.key==='k')&&!(b&&e.key===' ')){e.preventDefault();$('#pP').click()}else if(!r&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();seek(pos()+(e.key==='ArrowLeft'?-5:5))}});
 new ResizeObserver(()=>size()).observe(d);fonts.finally(()=>{mark=''});route(1)}
 
 /* the tabs above the signs */
