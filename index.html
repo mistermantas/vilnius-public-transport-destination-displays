@@ -117,7 +117,12 @@ footer{padding:64px 0 48px;color:var(--mut);font-size:14px}
 /* the player: bars of dots over the sign of the trolleybus, both as wide as the window allows */
 #pl{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#060607;color:#fff;color-scheme:dark;transform:none;overflow:hidden auto;scrollbar-width:none}#pl[open]{display:grid;place-items:center}
 #pDust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.pl{position:relative;display:grid;gap:clamp(12px,2.2svh,22px);width:var(--w,calc(100vw - 32px));padding:24px 0}.pl canvas{display:block}.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#pBars,#pSign{width:100%}
+.pl{position:relative;display:grid;gap:clamp(12px,2.2svh,22px);width:var(--w,calc(100vw - 32px));padding:24px 0}.pl canvas{display:block}.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#pBars,#pSign,#pBack{width:100%}
+/* the painted board is a solid: two faces and four edges, seen in 3D while it turns over */
+#pSlab{position:relative;transform-style:preserve-3d}#pSlab>:nth-child(n+2),#pSlab b{position:absolute;inset:0;display:none}#pSlab.spin{z-index:1;will-change:transform}#pSlab.spin>*,#pSlab.spin b{display:block;backface-visibility:hidden}#pSlab.spin>div:first-child{position:relative}
+#pSlab.spin>div:nth-child(1){transform:translateZ(calc(var(--d)/2))}#pSlab.spin>div:nth-child(2){transform:rotateX(180deg) translateZ(calc(var(--d)/2))}
+#pSlab>i{background:linear-gradient(#cbbd9b 0 22%,#a8976f 22% 34%,#d6c9a8 34% 64%,#a8976f 64% 76%,#cbbd9b 76%)}#pSlab.spin>i{inset:calc(50% - var(--d)/2) 0;height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}#pSlab.spin>i:nth-of-type(2){transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+#pSlab.spin>i:nth-of-type(n+3){inset:0 auto 0 calc(50% - var(--d)/2);width:var(--d);height:auto;background:#b3a37d;transform:rotateY(-90deg) translateZ(calc(var(--ww)/2))}#pSlab.spin>i:nth-of-type(4){transform:rotateY(90deg) translateZ(calc(var(--ww)/2))}
 .deck{display:flex;align-items:center;gap:4px 20px;color:var(--led)}.deck .row{gap:4px;margin-left:-10px}
 #pl .btn{background:none;color:inherit;box-shadow:none}#pl .ico{width:48px;height:48px;padding:0;border-radius:6px}#pl .btn svg{width:24px;height:24px}#pl .btn .f{fill:currentColor}#pl [aria-disabled=true]{opacity:.45}#pl :focus-visible{outline-color:#fff}
 #pS.bad{position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin:0;color:#fff}
@@ -214,7 +219,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <button type="button" class="btn ico hush" id="pX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="pl">
     <canvas id="pBars" aria-hidden="true"></canvas>
-    <canvas id="pSign" role="img"></canvas>
+    <div id="pSlab"><div><canvas id="pSign" role="img"></canvas><b></b></div><div><canvas id="pBack"></canvas><b></b></div><i></i><i></i><i></i><i></i></div>
     <h2 id="pT" class="vh" lang="lt"></h2><p id="pS" class="vh" role="status"></p>
     <div class="deck hush">
       <div class="row"><button type="button" class="btn ico" id="pB" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M18 6v12l-9-6z"/><path d="M6 6v12"/></svg></button><button type="button" class="btn ico" id="pP" aria-label="Play"><span class="play2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></span></button><button type="button" class="btn ico" id="pN" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 6v12l9-6z"/><path d="M18 6v12"/></svg></button></div>
@@ -852,7 +857,7 @@ const wear=(()=>{const r=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-M
   return o})();
 const chip=(()=>{const r=i=>{const v=Math.sin(i*91.7+1.3)*24634.6345;return v-Math.floor(v)},o=[];for(let i=0;i<210;i++){const l=1.5+r(i+300)*(i%7?6:26);o.push(`M${(r(i)*1000).toFixed(1)} ${(30+r(i+500)*190).toFixed(1)}l${l.toFixed(1)} ${((r(i+900)-.6)*l).toFixed(1)}`)}return o.join('')})();
 /* pen(path, {x, y, s}, width, colour, opacity) draws one line; the page draws SVG, the models draw on a canvas */
-const board=(v,pen,W=BW)=>{const all=(q,...z)=>{for(let x=0;x<W;x+=1000)pen(q,{x,y:0,s:1},...z)}; // W = width of the board; on the wide one of the player the text is in the middle
+const board=(v,pen,W=BW,off=0)=>{const all=(q,...z)=>{for(let x=-off;x<W;x+=1000)pen(q,{x,y:0,s:1},...z)}; // W = width of the board; on the wide one of the player the text is in the middle; off moves the marks, so that two sides are worn in different places
   for(const q of wear)all(q.d,q.w,q.c,q.a);pen(`M0 ${BH-3}H${W}`,{x:0,y:0,s:1},6,'#7b776a',.2);
   const put=(t,x,y,h,o,a=.94)=>{const l=din(t,x,y,h,o);for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,a);return l};
   const mid=W>BW,X=mid?64:46,n=put(v.n,X,209,168,{room:v.n.length>2?250:220,w:2.15,gap:4.6}),l=X+n.W+42,x=mid?W/2:Math.max(196,l),room=mid?W-2*l:958-x,o={room,mid};
@@ -2163,7 +2168,7 @@ const near=(T,k)=>TRACKS[(TRACKS.indexOf(T)+k+TRACKS.length)%TRACKS.length],pos=
 const audio=()=>{if(!ac){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;an.connect(ac.destination)}return ac.resume()};
 let want=0;const face=()=>{const on=!!src||!buf&&!!want;$('#pP').classList.toggle('on',on);$('#pP').setAttribute('aria-label',on?'Pause':'Play')}; // while the music is being written the button shows what will happen
 const stop=()=>{if(!src)return;held=pos();const s=src,v=vol;src=null;s.onended=null;v.gain.setTargetAtTime(0,ac.currentTime,.012);s.stop(ac.currentTime+.08);face();wake()};
-const play=async()=>{if(!buf||src)return;const me=job;audio();if(held>buf.b.duration-.2)held=0;if(me!==job||src)return;src=ac.createBufferSource();src.buffer=buf.b;vol=ac.createGain();vol.gain.value=buf.g;src.connect(vol);vol.connect(an);t0=ac.currentTime+.03-held;src.start(ac.currentTime+.03,held);src.onended=()=>{src=null;open(near(T,1),1)};face();wake();const n=near(T,1);setTimeout(()=>{if(me===job&&src)get(n).catch(()=>{})},4000)};
+const play=async()=>{if(!buf||src)return;const me=job;audio();if(held>buf.b.duration-.2)held=0;if(me!==job||src)return;src=ac.createBufferSource();src.buffer=buf.b;vol=ac.createGain();vol.gain.value=buf.g;src.connect(vol);vol.connect(an);t0=ac.currentTime+.03-held;src.start(ac.currentTime+.03,held);src.onended=()=>{src=null;open(near(T,1),1)};face();wake();const n=near(T,1);setTimeout(()=>{if(me===job&&src)get(n).catch(()=>{})},2500)};
 const seek=q=>{const on=!!src;if(!buf)return;stop();held=Math.max(0,Math.min(buf.b.duration-.05,q));if(on)play();clockface()};
 /* the clock is written in the dots of the sign */
 const digits=(c,t)=>{const key=t+T.n;if(c.key===key)return;c.key=key;c.textContent=t;const f=F.sol7,q=run(f,t,0,0),m=new M(q.w,7).clip(),p=6,g=(c.width=m.c*p,c.height=7*p,c.getContext('2d')),s=by(T.s);m.text(q,0,0);g.fillStyle=s?s.col:PAINT;for(let y=0;y<7;y++)for(let x=0;x<m.c;x++)if(m.d[y*m.c+x]){if(s?.flip)g.fillRect(x*p+.5,y*p+.5,p-1,p-1);else{g.beginPath();g.arc((x+.5)*p,(y+.5)*p,p*.43,0,7);g.fill()}}};
@@ -2179,11 +2184,33 @@ const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split(
   if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
 let BW2=2500,sf=.57;const ratio=()=>{if(!T.s)return BW2/BH;const q=VID.geo(by(T.s));return q.w/q.h/sf}; // sf = part of the panel that the sign fills: the rest is empty, half on each side
 const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
-const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();mark=''};
+const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();if(T.s)mark=''};
 let mark='';
+/* the painted board is lifted out of its holder, turned over by hand and dropped back. Everything follows from the time u since it started, so the turn can stop and go on at any moment */
+const slab=$('#pSlab'),back=$('#pBack'),[lightF,lightB]=slab.querySelectorAll('b'),edges=slab.querySelectorAll('i'),TURN=1.6;
+const paintSide=(c,q)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#f4f3ec';g.fillRect(0,0,c.width,c.height);g.setTransform(c.width/BW2,0,0,c.height/BH,0,0);board(shots[q].v,(d,p,w,col,a)=>{g.save();g.translate(p.x,p.y);g.scale(p.s,p.s);g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=w/p.s;g.lineJoin='round';g.stroke(new Path2D(d));g.restore()},BW2,q%2*430)};
+const hump=(u,a,b)=>u<=a||u>=b?0:Math.sin((u-a)/(b-a)*Math.PI)**2, // up and down again, slow at both ends
+  heavy=u=>u<=0?0:1-Math.exp(-5.3*u)*(Math.cos(5.4*u)+5.3/5.4*Math.sin(5.4*u)); // a heavy spring that starts from rest and swings a little too far
+const flat=()=>{slab.className='';slab.style.transform=''};
+function turnBoard(t,W,H){let u=turn?(t-turn.t)/1350:9; // the whole turn takes about two seconds
+  if(u>TURN)turn=null;
+  /* each side is painted while the board is at rest, so that no frame of the turn is late */
+  const side=(c,q)=>{const key=[T.n,q,W,H].join('|');if(c.side===key)return;if(c!==sg&&(c.width!==W||c.height!==H)){c.width=W;c.height=H}
+    if(c===sg&&back.side===key)pen.setTransform(1,0,0,1,0,0),pen.drawImage(back,0,0);else paintSide(c,q);c.side=key};
+  if(!mark){mark='board';sg.side=''}
+  if(!turn){side(sg,si);if(slab.className)flat();if(t>due-1500)side(back,(si+1)%shots.length);return}
+  if(!turn.box)turn.box=slab.getBoundingClientRect();side(sg,turn.old);side(back,si);
+  const h=turn.box.height,d=Math.max(5,h*.09),end=hump(Math.max(u,TURN-.4),TURN-.8,TURN),near=turn.box.width>innerWidth*.88?.4:1; // near = a full-width board comes less close; the last movement dies away completely
+  const a=180+(180*heavy(u-.12)-180)*end-9*hump(u,0,.34),up=hump(u,.02,.95),knock=u<.86?0:Math.exp(-7*(u-.86))*Math.sin(26*(u-.86))*end,x=Math.min(1,Math.max(0,u/.95));
+  if(!slab.className){slab.className='spin';for(const[k,v]of[['--d',d],['--h',h],['--ww',turn.box.width]])slab.style.setProperty(k,v+'px')}
+  slab.style.transform=`perspective(${Math.max(760,h*8)}px) translate3d(0,${(-.16*up+.025*knock)*h}px,${.95*near*up*h-d/2}px) rotateZ(${Math.sin(2*Math.PI*x)*Math.sin(Math.PI*x)*.8+knock*.22}deg) rotateY(${-4.5*near*hump(u,.05,.9)}deg) rotateX(${-a}deg)`;
+  /* light from above and in front: a side that looks down is dark, a side that looks up shines */
+  const q=a*Math.PI/180,sn=Math.sin(q),cs=Math.cos(q),lit=(e,b,shine,x)=>e.style.background=`linear-gradient(102deg,transparent ${x-22}%,rgb(255 255 255/${shine.toFixed(3)}) ${x}%,transparent ${x+22}%),rgb(6 6 7/${Math.min(.86,Math.max(0,1-b)*.8).toFixed(3)})`;
+  lit(lightF,cs-.58*sn,0,0);lit(lightB,-cs+.58*sn,.5*hump(a,100,184),(a-100)/80*150-25);
+  edges[0].style.filter=`brightness(${Math.max(.12,.5*cs+.9*sn)})`;edges[1].style.filter=`brightness(${Math.max(.12,-.5*cs)})`;
+  if(!turn.puff&&u>.24){turn.puff=1;const b=turn.box,cy=b.top+h/2;for(const q of dust){const X=q.x*innerWidth,Y=q.y*innerHeight,k=Math.exp(-(((Y-cy)/(h*2.2))**2))*(X>b.left-60&&X<b.right+60?1:0);if(k>.02){q.vy=(Y<cy?-1:1)*k*(.1+.25*q.z);q.vx=(X/innerWidth-.5)*k*.16}}}} // the board pushes the air
 function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
-  if(!s){let q=si,k=1;if(turn){const u=(t-turn.t)/620;if(u>=1)turn=null;else{q=u<.5?turn.old:si;k=Math.abs(Math.cos(u*Math.PI))}}const key=q+'|'+k.toFixed(3)+W;if(key===mark)return;mark=key;pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.setTransform(W/BW2,0,0,H/BH*Math.max(.02,k),0,H/2*(1-k)); // the board is turned over by hand
-    pen.fillStyle=`rgb(${[244,243,236].map(c=>Math.round(c*(.55+.45*k)))})`;pen.fillRect(0,0,BW2,BH);board(shots[q].v,(d,p,w,c,a)=>{pen.save();pen.translate(p.x,p.y);pen.scale(p.s,p.s);pen.globalAlpha=a;pen.strokeStyle=c;pen.lineWidth=w/p.s;pen.lineJoin='round';pen.stroke(new Path2D(d));pen.restore()},BW2);return}
+  if(!s)return turnBoard(t,W,H);if(slab.className)flat();
   let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(x<L.x0||(ph?x<e:x>=e))?1:0}}} // flip-dots clear and write from left to right; the number stays
   const L=VID.lay(T.s,shots[q].v,shots[q].sc),k=L.rolls.length&&!still.matches?Math.floor(Math.max(0,t-due+(shots[si].ms||4000)-700)/45):0,key=[q,k,fx?Math.floor(p):'',W].join('|');if(key===mark)return;mark=key;
   const w=Math.round(W*sf),c=VID.paint(T.s,L,w,{fx,k,col:TCOL.T,slot:'pl',bare:1});pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);
@@ -2220,7 +2247,7 @@ function drawBars(){const{N,p,R,m,strip,s}=G,w=bc.width,h=bc.height,lo=s&&!s.fli
   for(let i=0;i<N;i++){const x=i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
     if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}}
   bg.globalAlpha=1}
-function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
+function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.vy){q.x+=q.vx*dt;q.y+=q.vy*dt;const f=Math.exp(-2.4*dt);q.vx*=f;q.vy=Math.abs(q.vy)<.002?0:q.vy*f}if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
 let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);if(src||turn)run2+=dt*1000;drawSign(run2);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
 const wake=()=>{since=performance.now();d.classList.remove('idle')};
 
