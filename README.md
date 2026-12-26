@@ -1,15 +1,30 @@
 # Vilnius ant ratų: destination displays and trolleybuses
 
-The destination signs of Vilnius buses and trolleybuses on one web page, with seven trolleybuses in 3D. Type any text and the signs show it.
+An album website about Vilnius buses and trolleybuses. Write on their destination signs, turn seven trolleybuses in 3D, visit the museum and play 16 tracks by oft joy.
 
 Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` and open it in a browser. It works offline.
+
+## The rooms
+
+The site is one file with six rooms. The line of stops at the top takes you between them.
+
+| Room | What is there |
+| --- | --- |
+| Home | A trolleybus drives in for each track. Below it, one block for every other room. |
+| [Signs](https://vilnius.oftjoy.com/#signs) | Every sign and inside screen |
+| [Models](https://vilnius.oftjoy.com/#models) | Seven trolleybuses in 3D or as line drawings |
+| [Museum](https://vilnius.oftjoy.com/#museum) | What Vilnius runs and what it paid, shown on the signs themselves, with the inside screens and dashboards |
+| [Tracks](https://vilnius.oftjoy.com/#tracks) | The tracklist and its player |
+| [oft joy](https://vilnius.oftjoy.com/#oftjoy) | The artist. More to come. |
+
+The sources are behind the "Sources" button at the bottom of the page.
 
 ## What you can do
 
 - Search for a route by number or stop, or type a number and a destination. Every sign shows it, on the page and on the 3D trolleybuses.
 - Send the vehicle back to the depot. Pick one of the 176 trips from the timetable, such as Karoliniškės → Viršuliškių TD. Each sign shows its own depot text, and the inside screens show every stop.
 - Turn a trolleybus, raise or lower its poles, or switch to a line drawing.
-- Switch on the headlights, the turn signals, the hazard lights, the brake lights or the lights inside.
+- Switch on the headlights, the turn signals, the hazard lights, the brake lights or the lights inside. At night the orange lamps along the sides are lit too.
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
 - Edit one sign at a time: front, side, rear and inside. The older signs are there too.
 - Make a one-minute music video of any route.
