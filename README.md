@@ -62,6 +62,40 @@ To change a track, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, 
 
 The author of this project names Mobitec, a Luminator brand, as the maker of all the Vilnius signs. VVT, the city's bus and trolleybus company, confirms the Mobitec system in its [2022 trolleybus tender](https://www.vilniausviesasistransportas.lt/uploads/pirkimai/Technin%C4%97%20specifikacija_troleibusai%20su%20autonomine%20eiga.pdf): the new signs and screens must work with it. The [2018 tender draft](https://www.vilniausviesasistransportas.lt/viesiejiPirkimai/specifikaciju_projektai/20180831_Nauji%20%C5%BEemagrind%C5%BEiai%20elektra%20varomi%20miesto%20tipo%20autobusai%20%285%20vnt%29__TS%20PROJEKTAS_VIE%C5%A0INTI.pdf) covers electric buses. The [2025 tender for articulated electric buses](https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=3956421) names the Mobitec system again, together with the LCD screens in the vehicles bought in 2018–2020. That it is the tender for the MAN buses is our reading of the dates and the vehicle type. We found no public document that names the maker of the older signs, the Transrevis signs or the newest colour signs.
 
+## Prices and makers
+
+All prices are without VAT.
+
+| Vehicle | Maker | Bought | Price each | Contract |
+| --- | --- | --- | --- | --- |
+| Škoda 32Tr SOR | Škoda Electric, body by SOR, Czech Republic | 91 | €574,990 | [€52,324,090, 2023](https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=26596670) |
+| Solaris Trollino IV 18 | Solaris, Poland; motor drive by [Medcom, Poland](https://magyarbusz.info/en/2026/08/28/the-first-trollino-18-is-complete-with-vilniuss-full-trolleybus-fleet-renewal-in-the-home-stretch/) | 81 | €768,668 | [€62,262,122, 2025](https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId=39653007) |
+| Solaris Trollino IV 12 | Solaris, Poland; motor drive by Škoda | 41 | €386,000 | [€15,826,000, announced 2018](https://ted.europa.eu/en/notice/-/detail/35954-2018) |
+| MAN Lion's City 12 E | MAN, Germany | 84 | €580,456 | [€48,758,304, 2026](https://ted.europa.eu/en/notice/-/detail/266651-2026) |
+| MAN Lion's City 18 E | MAN, Germany | 28 | €750,697 | [€21,019,516, 2026](https://ted.europa.eu/en/notice/-/detail/268947-2026) |
+| Solaris Urbino IV 12 and 18 | Solaris, Poland | 100 + 50 | €269,911 on average | [€40,486,715, announced 2018](https://ted.europa.eu/en/notice/-/detail/42888-2018) |
+| MAN Lion's City G CNG | MAN, Germany | 50 | €319,980 | [€15,999,000, 2019](https://ted.europa.eu/en/notice/-/detail/338514-2019) |
+| Karsan Jest Electric | Karsan, Turkey | 5 | €284,745 | [€1,423,725, 2019](https://ted.europa.eu/en/notice/-/detail/135099-2019) |
+| Isuzu Novo Citi Life | Anadolu Isuzu, Turkey | 10 | €163,300 | [€1,633,000, 2019](https://ted.europa.eu/en/notice/-/detail/142576-2019) |
+| Isuzu Citibus | Anadolu Isuzu, Turkey | 52 | about €130,800 | [€6.8 million](https://www.emta.com/news/news-about-public-transport-in-vilnius/) |
+| Scania Citywide LF | Scania, Sweden | 50 | over €200,000 | [over €10 million](https://www.emta.com/news/news-about-public-transport-in-vilnius/) |
+
+The MAN prices leave out €5,005,000 and €2,200,000 that the notices add on top of the contract prices. We read those sums as a reserve for repairs outside the warranty. The 18 E and 12 E prices include five years of maintenance.
+
+We found no price for the Trollino II 15 AC, the Škoda 9Tr, 14Tr and 15Tr, or the buses bought used.
+
+| Part | Maker | Price each | Source |
+| --- | --- | --- | --- |
+| Front sign, 160 × 19, used | Mobitec, Sweden, [owned by Luminator, USA](https://www.busnews.com.au/luminator-acquires-mobitec/) | €119–181 | [Autoline](https://autoline.info/-/sale/other-cabin-parts/bus/Mobitec--25051016525752829900) |
+| Front sign with controller, new, for Varėna's buses | Hanover Displays, UK | €1,410 | [Contract, 2026](https://viespirkiai.org/sutartis/2007941599) |
+| Inside screen, 18.5 inches, Trollino IV 12 | sold by Solaris | €3,200 | [Price list, 2026](https://viespirkiai.org/sutartis/2008109798) |
+| Dashboard screen, Trollino IV 12 | Continental, Germany | €1,341 | [Price list, 2026](https://viespirkiai.org/sutartis/2008109798) |
+| Dashboard screen, Trollino II 15 AC | Continental, Germany | €1,460.70 | [Price list, 2025](https://viespirkiai.org/sutartis/2007673957) |
+| Dashboard, older MAN Lion's City | MAN, Germany | €1,940.51 | [Price list, 2026](https://viespirkiai.org/sutartis/2008185468) |
+| Dashboard, Castrosua | Iveco, Italy | €3,846.90 | [Price list, 2024](https://viespirkiai.org/sutartis/2007374334) |
+
+VVT's price lists do not name Continental. The 15 AC part, 1501-201-020, is [sold as a Continental D-MUX32M](https://autoline.info/-/sale/dashboards/bus/SOLARIS-CONTINENTAL-Urbino-01-99---24110414195168149700), and the Trollino IV 12 part is listed as a D-MUX, the name of the same Continental display. That the 18.5-inch monitor is the passenger screen is our reading of its size. The signs, inside screens and dashboards of the Škoda 32Tr, Trollino IV 18 and electric MAN have no separate public price: each is part of the vehicle price.
+
 ## How accurate it is
 
 The rows and columns of dots were counted on photos, and many letters are copied dot for dot. Letters that no photo showed are drawn to match. Press "Notes" under a sign to see what is measured and what is a guess.

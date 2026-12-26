@@ -102,7 +102,7 @@ section.part{padding-top:clamp(52px,7vw,92px)}
 .fold.open{grid-template-rows:1fr}.fold.open>div{visibility:visible;transition-delay:0s}.fold p{padding:14px 0 4px;max-width:70ch;color:var(--mut)}
 .ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:16px 0 4px}.ex{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
 /* fleet and sources */
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:13px;color:var(--mut)}th:nth-child(3),td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:32px}td:first-child{font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:13px;color:var(--mut)}td:first-child{font-weight:600}td small{display:block;font-size:13px;font-weight:400;color:var(--mut)}.money{min-width:940px}.money .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:32px}
 .src{columns:2;column-gap:48px;list-style:none;margin:20px 0 0;padding:0;font-size:15px}.src li{break-inside:avoid;padding:6px 0}
 footer{padding:64px 0 48px;color:var(--mut);font-size:14px}
 /* tracklist */
@@ -187,9 +187,15 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
 </section>
 
 <section class="part wide" aria-labelledby="hf">
-  <div class="lead"><h2 id="hf">What runs in Vilnius</h2><p class="mut">Late 2026. VVT is the city’s own company.</p></div>
-  <div class="wrap" tabindex="0" role="region" aria-labelledby="hf"><table>
-  <thead><tr><th scope="col">Vehicle</th><th scope="col">Operator</th><th scope="col">Count</th><th scope="col">Front sign</th></tr></thead><tbody id="fleet"></tbody></table></div>
+  <div class="lead"><h2 id="hf">What runs in Vilnius</h2><p class="mut">Late 2026. Prices from public contracts, without VAT unless noted. VVT is the city’s own company, Transrevis is a private one.</p></div>
+  <div class="wrap" tabindex="0" role="region" aria-labelledby="hf"><table class="money">
+  <thead><tr><th scope="col">Vehicle</th><th scope="col">Price each</th><th scope="col">Runs for</th><th scope="col">Count</th><th scope="col">Contract</th><th scope="col">Front sign</th></tr></thead><tbody id="fleet"></tbody></table></div>
+</section>
+
+<section class="part wide" aria-labelledby="hp">
+  <div class="lead"><h2 id="hp">What the screens cost</h2><p class="mut">Without VAT. Mostly new spare parts from VVT’s supply contracts.</p></div>
+  <div class="wrap" tabindex="0" role="region" aria-labelledby="hp"><table class="money">
+  <thead><tr><th scope="col">Part</th><th scope="col">Price each</th><th scope="col">Fitted to</th><th scope="col">Maker</th><th scope="col">Where the price comes from</th></tr></thead><tbody id="parts"></tbody></table></div>
 </section>
 
 <section class="part wide" aria-labelledby="ho">
@@ -197,6 +203,8 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <ul class="src">
   <li><a href="https://www.stops.lt/vilnius/">stops.lt</a>: routes, stops, timetables</li>
   <li>VVT tenders: <a href="https://www.vilniausviesasistransportas.lt/uploads/pirkimai/Technin%C4%97%20specifikacija_troleibusai%20su%20autonomine%20eiga.pdf">trolleybuses, 2022</a> and <a href="https://www.vilniausviesasistransportas.lt/viesiejiPirkimai/specifikaciju_projektai/20180831_Nauji%20%C5%BEemagrind%C5%BEiai%20elektra%20varomi%20miesto%20tipo%20autobusai%20%285%20vnt%29__TS%20PROJEKTAS_VIE%C5%A0INTI.pdf">electric buses, 2018</a> and <a href="https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=3956421">articulated electric buses, 2025</a>, with the requirements for signs and screens</li>
+  <li>Contracts and price lists: <a href="https://viespirkiai.org/">Viešpirkiai</a>, <a href="https://ted.europa.eu/">TED</a> and <a href="https://ecepp.ebrd.com/">EBRD</a></li>
+  <li>Dashboard maker: <a href="https://continental-automotive.com/en/components/kibes-onboard-electronic-system.html">Continental</a> and the <a href="https://autoline.info/-/sale/dashboards/bus/SOLARIS-CONTINENTAL-Urbino-01-99---24110414195168149700">matching Solaris part number</a></li>
   <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Trolleybuses_in_Vilnius">trolleybuses</a> and <a href="https://en.wikipedia.org/wiki/Buses_in_Vilnius">buses</a> in Vilnius</li>
   <li>Magyarbusz: <a href="https://magyarbusz.info/en/2026/10/31/vilnius-s-new-articulated-solaris-trollino-18-trolleybuses-enter-service-complete-fleet-replacement-could-be-concluded-by-the-end-of-the-year/">Trollino 18</a> and <a href="https://magyarbusz.info/en/2026/12/17/vilnius-s-first-man-electric-buses-enter-service/">electric MAN</a></li>
   <li><a href="https://www.instagram.com/p/DgePxBNiFyA/">transpotting2.0</a>: Trollino 18 front sign</li>
@@ -2287,19 +2295,40 @@ UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses',
 document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+p.id.slice(2))});
 
 /* fleet */
-$('#fleet').innerHTML=[
-['Škoda 32Tr SOR trolleybus','VVT','91','White LED, 160 × 19'],
-['Solaris Trollino IV 18 Medcom trolleybus','VVT','81 ordered','Colour number + white text'],
-['Solaris Trollino II 15 AC trolleybus','VVT','42–43','Yellow flip-dot with LED; red dots inside'],
-['Solaris Trollino IV 12 Škoda trolleybus','VVT','40','White LED, 160 × 19'],
-['MAN Lion’s City 12 E and 18 E, electric','VVT','112 ordered (84 + 28)','Colour number + white text'],
-['Solaris Urbino IV 12 and 18','VVT','150 (100 + 50)','White LED, 160 × 19'],
-['MAN Lion’s City G CNG','VVT','50','White LED, 160 × 19'],
-['Older MAN, Neoplan, Castrosua, Solaris CNG','VVT','about 105','Yellow flip-dot or orange LED'],
-['Isuzu Novo Citi Life, Karsan Jest, Fiat Ducato, Mercedes Sprinter','VVT','24','White or orange LED'],
-['Isuzu Citibus','Transrevis','62–70','Orange LED, 144 × 16'],
-['Scania Citywide LF','Transrevis','50','Orange LED, 128 × 16'],
-].map(r=>`<tr>${r.map((c,i)=>`<td${i===2?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('');
+const link=(u,t)=>`<a href="${u}">${t}</a>`,ebrd=(n,t)=>link('https://ecepp.ebrd.com/delta/viewNotice.html?displayNoticeId='+n,t),ted=(n,t)=>link('https://ted.europa.eu/en/notice/-/detail/'+n,t),vp=(n,t)=>link('https://viespirkiai.org/sutartis/'+n,t),none='<span class="mut">Not published</span>',incl='<span class="mut">Not priced separately</span>';
+const fillRows=(el,r,num)=>{const t=$(el);t.previousElementSibling.querySelectorAll('th').forEach((h,i)=>h.classList.toggle('n',num.includes(i)));t.innerHTML=r.map(r=>`<tr>${r.map((c,i)=>`<td${num.includes(i)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')};
+fillRows('#fleet',[
+['Škoda 32Tr SOR trolleybus<small>Škoda Electric, Czech Republic. Body by SOR, Czech Republic</small>','€574,990','VVT','91',ebrd('26596670','€52.3 million, 2023'),'White LED, 160 × 19 dots'],
+['Solaris Trollino IV 18 Medcom trolleybus<small>Solaris, Poland. Motor drive by Medcom, Poland</small>','€768,668','VVT','81 ordered',ebrd('39653007','€62.3 million, 2025'),'Colour number + white text'],
+['Solaris Trollino II 15 AC trolleybus<small>Solaris, Poland</small>',none,'VVT','42–43','Leased, 2004–2006','Yellow flip-dot with LED; red dots inside'],
+['Solaris Trollino IV 12 Škoda trolleybus<small>Solaris, Poland. Motor drive by Škoda, Czech Republic</small>','€386,000','VVT','40',ted('35954-2018','€15.8 million for 41, announced 2018'),'White LED, 160 × 19 dots'],
+['MAN Lion’s City 12 E, electric<small>MAN, Germany</small>','€580,456','VVT','84 ordered',ted('266651-2026','€48.8 million, 2026')+'<small>With 5 years of maintenance</small>','Colour number + white text'],
+['MAN Lion’s City 18 E, electric<small>MAN, Germany</small>','€750,697','VVT','28 ordered',ted('268947-2026','€21.0 million, 2026')+'<small>With 5 years of maintenance</small>','Colour number + white text'],
+['Solaris Urbino IV 12 and 18<small>Solaris, Poland</small>','€269,900 on average','VVT','100 and 50',ted('42888-2018','€40.5 million, announced 2018'),'White LED, 160 × 19 dots'],
+['MAN Lion’s City G CNG<small>MAN, Germany</small>','€319,980','VVT','50',ted('338514-2019','€16.0 million, 2019')+'<small>With 2 years of service</small>','White LED, 160 × 19 dots'],
+['Castrosua, CNG<small>Castrosua, Spain</small>','about €279,000','VVT','21 bought',link('https://www.15min.lt/verslas/naujiena/transportas/astuoniu-lietuvos-miestu-gatvese-nauji-ispaniski-castrosua-autobusai-tarp-ju-ir-hibridiniai-667-422914','93 buses for eight cities, 2014')+'<small>Average, VAT not stated</small>','Yellow flip-dot or orange LED'],
+['Older MAN, Neoplan and Solaris CNG<small>Germany and Poland</small>',none,'VVT','about 85','Mostly bought used','Yellow flip-dot or orange LED'],
+['Karsan Jest Electric<small>Karsan, Turkey</small>','€284,745','VVT','5',ted('135099-2019','€1.4 million, 2019')+'<small>With 2 years of service</small>','White or orange LED'],
+['Isuzu Novo Citi Life<small>Anadolu Isuzu, Turkey</small>','€163,300','VVT','10',ted('142576-2019','€1.6 million, 2019'),'White or orange LED'],
+['Fiat Ducato, Mercedes Sprinter<small>Italy and Germany</small>',none,'VVT','about 9','','White or orange LED'],
+['Isuzu Citibus<small>Anadolu Isuzu, Turkey</small>','about €130,800','Transrevis','62–70',link('https://www.emta.com/news/news-about-public-transport-in-vilnius/','€6.8 million for 52'),'Orange LED, 144 × 16'],
+['Scania Citywide LF<small>Scania, Sweden</small>','over €200,000','Transrevis','50',link('https://www.emta.com/news/news-about-public-transport-in-vilnius/','over €10 million'),'Orange LED, 128 × 16'],
+['Škoda 9Tr, 14Tr and 15Tr trolleybuses<small>Škoda, Czechoslovakia</small>',none,'VVT','retired','','White route boards'],
+],[1,3]);
+fillRows('#parts',[
+['Front sign, white LED, 160 × 19 dots','€119–181 used','Škoda 32Tr, Trollino IV 12, Urbino IV','Mobitec, Sweden<small>Owned by Luminator, USA</small>',link('https://autoline.info/-/sale/other-cabin-parts/bus/Mobitec--25051016525752829900','Used Mobitec signs of this size')],
+['Front sign with its controller, new','€1,410','Town buses in Varėna, for comparison','Hanover Displays, UK',vp('2007941599','Varėna contract, 2026, with installation')],
+['Front sign with a colour number',incl,'Trollino IV 18, electric MAN','Not named',link('https://psta.net/wp-content/uploads/2025/11/byd-price-proposal.pdf','A Luminator colour sign costs $5,500 in the US')],
+['Flip-dot signs and red inside sign',none,'Trollino II 15 AC','Mobitec, Sweden',''],
+['Inside screen, 18.5 inches','€3,200','Trollino IV 12','Sold by Solaris',vp('2008109798','VVT price list, 2026')],
+['Inside screens, 28–29 inches',incl,'Škoda 32Tr, Trollino IV 18, electric MAN','Not named',''],
+['Dashboard screen','€1,341','Trollino IV 12','Continental, Germany',vp('2008109798','VVT price list, 2026')],
+['Dashboard screen','€1,461','Trollino II 15 AC','Continental, Germany',vp('2007673957','VVT price list, 2025')],
+['Dashboard','€1,941','Older MAN Lion’s City','MAN, Germany',vp('2008185468','VVT price list, 2026')],
+['Dashboard','€3,847','Castrosua','Iveco, Italy',vp('2007374334','VVT price list, 2024')],
+['Speedometer','€297','Škoda 14Tr','Škoda',vp('2007673929','VVT price list, 2025')],
+['Dashboards',incl,'Škoda 32Tr, Trollino IV 18, electric MAN','Not named',''],
+],[1]);
 </script>
 </body>
 </html>
