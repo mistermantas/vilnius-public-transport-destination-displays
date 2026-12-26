@@ -11,7 +11,7 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 - Turn a trolleybus, raise or lower its poles, or switch to a line drawing.
 - Switch on the headlights, the turn signals, the hazard lights, the brake lights or the lights inside.
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
-- Edit one sign at a time: front, side, rear and inside. The older signs and one Prague tram are there too.
+- Edit one sign at a time: front, side, rear and inside. The older signs are there too.
 - Make a one-minute music video of any route.
 
 ## Trolleybuses
@@ -49,7 +49,6 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 | Transrevis Scania Citywide | Orange LED, 128 × 16 |
 | Inside screens, 2018 | LCD. A 2018 tender draft asks for at least 18 inches. |
 | Inside screens, 2022 | Two LCD screens. The tender asks for at least 28 inches, 1900 × 500 pixels and 600 nits. |
-| Prague tram | Flip-dots with green lights, BUSE BS 210 |
 
 The author of this project names Mobitec, a Luminator brand, as the maker of all the Vilnius signs. VVT, the city's bus and trolleybus company, confirms the Mobitec system in its [2022 trolleybus tender](https://www.vilniausviesasistransportas.lt/uploads/pirkimai/Technin%C4%97%20specifikacija_troleibusai%20su%20autonomine%20eiga.pdf): the new signs and screens must work with it. The [2018 tender draft](https://www.vilniausviesasistransportas.lt/viesiejiPirkimai/specifikaciju_projektai/20180831_Nauji%20%C5%BEemagrind%C5%BEiai%20elektra%20varomi%20miesto%20tipo%20autobusai%20%285%20vnt%29__TS%20PROJEKTAS_VIE%C5%A0INTI.pdf) covers electric buses. We found no public document that names the maker of the older signs, the Transrevis signs or the newest colour signs.
 

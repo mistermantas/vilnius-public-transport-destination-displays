@@ -97,7 +97,6 @@ section.part{padding-top:clamp(52px,7vw,92px)}
 .sign{margin:0 0 44px}.glass{background:#070808;border-radius:14px;padding:clamp(8px,1.5vw,20px)}.glass svg,.lcd svg{display:block;width:100%;height:auto}
 .lcd svg{border-radius:14px;box-shadow:0 0 0 1px var(--line)}.sign:has(.small){max-width:820px}.slim{max-width:900px}.rim svg{box-sizing:border-box;border:clamp(3px,.55vw,7px) solid #aeb2b0;border-radius:4px}
 .board svg{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 18px rgba(0,0,0,.08)}
-.duo{display:grid;grid-template-columns:1fr 17%;gap:14px;align-items:center}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px}.cap p{font-size:14px;color:var(--mut)}.cap .row{flex:none;flex-wrap:nowrap;gap:8px}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows 260ms var(--out)}.fold>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s 260ms;margin:0 -4px;padding:0 4px}
 .fold.open{grid-template-rows:1fr}.fold.open>div{visibility:visible;transition-delay:0s}.fold p{padding:14px 0 4px;max-width:70ch;color:var(--mut)}
@@ -118,7 +117,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
  .stage{height:auto;max-height:none;min-height:0;padding:26px 0 18px;display:grid;gap:4px}.title,.dock,#view{position:relative;left:auto;right:auto;top:auto;bottom:auto;inset:auto}.title,.dock{margin:0 20px}.wide{padding-left:20px;padding-right:20px}#view{height:min(38svh,84vw)}#draw{inset:4% 5%}
  .dock{display:grid;grid-template-columns:minmax(0,1fr)}.dock>div:last-child .row{justify-content:flex-start}.dock>div:last-child{margin-left:0}.keys{width:100%}#lights{flex:1 1 264px}.cap{align-items:start}.lead{margin-bottom:22px}}
 @media(min-width:901px) and (max-width:1160px){.bar form{flex-wrap:wrap}.bar .mid{flex:1 1 34%}.stage{height:calc(100svh - 171px)}html{scroll-padding-top:170px}}
-@media(max-width:480px){.cap{display:grid}.duo{grid-template-columns:1fr}.duo svg+svg{width:40%}}
+@media(max-width:480px){.cap{display:grid}}
 @media(prefers-reduced-motion:reduce){*,::after,::backdrop{transition-duration:1ms!important;animation-duration:1ms!important}}
 
 .title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px}.title p{margin:0;font-size:17px;line-height:1.4;max-width:34ch;text-wrap:balance}@media(min-width:901px){.title p{text-align:right}}
@@ -168,7 +167,6 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <li>Magyarbusz: <a href="https://magyarbusz.info/en/2026/10/31/vilnius-s-new-articulated-solaris-trollino-18-trolleybuses-enter-service-complete-fleet-replacement-could-be-concluded-by-the-end-of-the-year/">Trollino 18</a> and <a href="https://magyarbusz.info/en/2026/12/17/vilnius-s-first-man-electric-buses-enter-service/">electric MAN</a></li>
   <li><a href="https://www.instagram.com/p/DgePxBNiFyA/">transpotting2.0</a>: Trollino 18 front sign</li>
   <li><a href="https://upload.wikimedia.org/wikipedia/commons/c/cd/Solaris_Trollino_15AC_%28II%29%2C_VVT%2C_2713%2C_route_3%2C_Vilnius%2C_Arsenalo_gatv%C4%97.jpg">Wikimedia Commons</a>: photos of 1726, 2713, 4164 and 4590, the Transrevis <a href="https://commons.wikimedia.org/wiki/File:Transrevis_Isuzu_Citibus_V7016_at_Vilnius_Airport_Vilnius_10_July_2019.jpg">Isuzu</a> and <a href="https://commons.wikimedia.org/wiki/File:Scania_Citywide_LF_bus_in_Vilnius.jpg">Scania</a></li>
-  <li><a href="https://metro-v-praze4.webnode.cz/vozy-dpp/tramvaje/">Prague trams</a> and the <a href="https://www.buse.cz/en/destination-signs/flip-dot-led-bs-210">BUSE BS 210</a> sign</li>
   <li><a href="https://github.com/JulietaUla/Montserrat">Montserrat</a>: the font of the inside screens</li>
   </ul>
 </section>
@@ -190,7 +188,7 @@ class G{
   s(x,y,v=1){const r=this.d[y+PT];if(r&&x>=0&&x<this.w)r[x]=v}
   r(x0,y0,x1,y1,v=1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)this.s(x,y,v);return this}
   ring(x0,y0,x1,y1,k,t,u,lim){ // k = corner cuts tl,tr,br,bl
-    const ok=(i,j,n)=>i+j>=(n===3.5&&!j?4:Math.floor(n)); // 3.5 = the rounder BUSE corner
+    const ok=(i,j,n)=>i+j>=(n===3.5&&!j?4:Math.floor(n)); // 3.5 = a rounder corner
     const cut=(x,y,a,b,c,d,q)=>x>=a&&x<=c&&y>=b&&y<=d&&ok(x-a,y-b,q[0])&&ok(c-x,y-b,q[1])&&ok(c-x,d-y,q[2])&&ok(x-a,d-y,q[3]);
     const i=k.map(v=>v>1?1:0);
     for(let y=y0;y<=y1;y++){if(lim&&(y<lim[0]||y>lim[1]))continue;
@@ -392,7 +390,6 @@ const F={
  sk7:{h:7,w:7,t:2,u:1,c:1,gap:1,sp:4},                        // STOTIS, two-line
  sk8:{h:8,w:6,t:1,u:1,c:2,gap:2,sp:5,lw:5},                   // per Olandų g.
  b19:{h:19,w:12,t:3,u:3,c:3,gap:2,sp:7,si:2,vs:.4},           // 2 STOTIS
- b16:{h:16,w:7,t:2,u:2,c:1,gap:2,sp:6,jb:1,vs:.72},           // SPOJOVACÍ
  b16s:{h:16,w:8,t:3,u:2,c:1,gap:1,sp:5,si:1,jb:1,vs:.72},     // PAŠILAIČIAI
  b7:{h:7,w:6,t:2,u:1,c:1,gap:2,sp:4,si:1,                     // ŠIAURĖS, dot for dot
   mk:{'\u030c':['#.#','.#.'],'\u0307':['##','..']},x:{M:['##...##','###.###','#######','##.#.##','##...##','##...##','##...##'],R:['#####.','##..##','##..##','#####.','##..##','##..##','##..##']}},
@@ -498,9 +495,6 @@ const signs=[
 {id:'t412',g:'trolley',nn:1,name:'Solaris Trollino IV 12, front, first letters',year:'since replaced',n:'16',a:'PAŠILAIČIAI',two:1,ex:[['16','PAŠILAIČIAI'],['53','STOTIS'],['3G','ORO UOSTAS']],
  c:160,r:19,px:7,py:9.4,nf:N.sk,one:['sol16','sol9'],l1:['sol7'],l2:['sol7'],y1:1,y2:10,col:'#f4f7ff',glow:'#cfdcff',off:'#26292a',bg:'#121414',rr:.4,icons:['traino','plane','detour'],air:'plane',stn:'traino',ap:['sol16','sol9'],inv:1,
  facts:'The 160 × 19 panel with its earlier, narrower letters. The two-line layout is a guess.'},
-{id:'prg',g:'other',name:'Prague ČKD Tatra T3R.P',year:'tram 8309, front and rear',n:'11',a:'SPOJOVACÍ',
- c:112,r:19,px:9,py:9,nf:N.bp,one:['b16','b7'],pk:{f:['p7']},reg:[18,108],col:'#3f8f12',led:'#b9ff72',glow:'#4fae1a',off:'#33291a',bg:'#0d0b07',rr:.36,ledr:.2,rear:{c:28,r:19},
- facts:'Flip-dots with green lights, made by BUSE. The grid size is estimated.'},
 {...FRONT,id:'man',g:'other',name:'MAN Lion’s City 12 E and 18 E, front',year:'December 2026, electric',n:'3G',a:'ORO UOSTAS',ex:[['3G','ORO UOSTAS'],['3G','ORO UOSTAS','Išvyksta už 6 min'],['N1','SAULĖTEKIS','',0],['N1','SAULĖTEKIS','',1],['','VILNIUS NAUJIEJI ELEKTRINIAI AUTOBUSAI']],
  num:{...FRONT.num,bg:'#0d84c4'},
  facts:'The same sign as on the Trollino IV 18. The number is blue on normal routes, green on G routes and yellow on black at night. The night colours are not checked on a photo of this sign. ORO UOSTAS takes turns with AIRPORT; the size of that word is a guess.'},
@@ -642,7 +636,7 @@ function frame(s,k){const m=compose(s,s.lay,k);
   const p=Math.min(s.px,s.py),f=s.flip?sq:dot,el=s.el;
   if(el.glow)el.glow.setAttribute('d',path(m,s.px,s.py,+(p*.5).toFixed(2)));
   el.lit.setAttribute('d',path(m,s.px,s.py,+(p*s.rr).toFixed(2),f));
-  if(el.led)el.led.setAttribute('d',s.flip&&!s.v.led?'':path(m,s.px,s.py,+(p*(s.ledr||.17)).toFixed(2)));s.ver=(s.ver||0)+1}
+  if(el.led)el.led.setAttribute('d',s.flip&&!s.v.led?'':path(m,s.px,s.py,+(p*.17).toFixed(2)));s.ver=(s.ver||0)+1}
 function show(s,old){s.lay=layout(s,s.scr[s.si]);s.k=0;s.tr=old&&(s.wipe||s.blank)&&!still.matches?{old,p:0,ph:0,t:performance.now()}:null; // wipe = columns per second, blank = milliseconds of black
   s.due=performance.now()+Math.max(s.scr[s.si].ms||(s.lap?s.lap/s.scr.length:HOLD),... // lap = time for all places together
     s.lay.rolls.map(({r})=>(r.w+(s.lay.x1-s.lay.x0)*.35)*46));frame(s,0)}
@@ -652,8 +646,6 @@ function draw(s){s.scr=screens(s);s.si=0;show(s);
     if(s.v.n&&col!=='none')for(let y=0;y<m.r;y++)for(let x=0;x<m.c;x++){let near=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<m.c&&Y<m.r&&m.d[Y*m.c+X])near=1}if(!near)b.d[y*m.c+x]=1}
     s.el.nb.setAttribute('d',path(b,n.px,n.py,r));s.el.nb.setAttribute('fill',col);
     s.el.nl.setAttribute('d',path(m,n.px,n.py,r));s.el.nl.setAttribute('fill',crest?'#ff6a4d':col===TCOL.N?NYEL:n.fg)}
-  if(s.el.rear){const m=new M(s.rear.c,s.rear.r).clip(),r=numRun(s.nf,s.v.n,1,s.v.sup);m.text(r,Math.max(0,Math.floor((s.rear.c-r.w)/2)),0);
-    s.el.rear.forEach((e,i)=>e.setAttribute('d',path(m,s.px,s.py,+(9*[.5,s.rr,s.ledr][i]).toFixed(2))))}
   s.ver++;s.el.svg.setAttribute('aria-label',[s.name,s.v.n,s.v.a,s.v.b].filter(Boolean).join(' '))}
 
 const ICN={train:'Train',traino:'Station',stn:'Station',stnf:'Station',plane:'Plane',jet:'Plane',detour:'Detour'};
@@ -667,14 +659,13 @@ function build(s){
   const svg=`<svg data-e="svg" role="img" viewBox="0 0 ${+TW.toFixed(1)} ${+TH.toFixed(1)}" xmlns="http://www.w3.org/2000/svg"><defs>${grid(s.id+'g',s.px,s.py,+(p*s.rr*(s.flip?1:.9)).toFixed(2),f,s.off)}${n?grid(s.id+'n',n.px,n.py,+(Math.min(n.px,n.py)*.33).toFixed(2),dot,s.off):''}</defs>`
    +(n?`<g transform="translate(${+nx.toFixed(2)} ${+((TH-n.r*n.py)/2).toFixed(2)})"><rect width="${n.c*n.px}" height="${n.r*n.py}" fill="${s.bg}"/><rect width="${n.c*n.px}" height="${n.r*n.py}" fill="url(#${s.id}n)"/><path data-e="nb"/><path data-e="nl"/></g>`:'')
    +`<g transform="translate(${ox} ${+oy.toFixed(2)})"><rect width="${W}" height="${H}" fill="${s.bg}"/><rect width="${W}" height="${H}" fill="url(#${s.id}g)"/>${glow}<path data-e="lit" fill="${s.col}"/>${led}</g></svg>`;
-  const rear=s.rear?`<svg role="img" aria-label="Rear sign" viewBox="0 0 ${s.rear.c*s.px} ${s.rear.r*s.py}"><rect width="100%" height="100%" fill="${s.bg}"/><rect width="100%" height="100%" fill="url(#${s.id}g)"/><path class="re" fill="${s.glow}" opacity=".32"/><path class="re" fill="${s.col}"/><path class="re" fill="#c9f08a"/></svg>`:'';
   const e=document.createElement('article');
-  UI.card(e,s,`<div class="glass${s.rear?' duo':''}${s.rim?' rim':''}">${svg}${rear}</div>`,UI.field('n','Number',{c:'num',max:4,sup:!s.nf?.full})+UI.field('a',s.via==='a'?VIA:'Text')
+  UI.card(e,s,`<div class="glass${s.rim?' rim':''}">${svg}</div>`,UI.field('n','Number',{c:'num',max:4,sup:!s.nf?.full})+UI.field('a',s.via==='a'?VIA:'Text')
   +(s.two||s.stop?UI.field('b',s.stop?'Stop':s.via==='b'?VIA:'Second line'):'')+(s.icons?UI.pick('icon','Icon',[['none','None'],...s.icons.map(k=>[k,ICN[k]])]):'')
   +(s.colors?UI.dots('col','Number colour',[['#e5202b','Red'],['#0d84c4','Blue'],['#0fa644','Green'],['#e88a00','Orange'],['#24262a','Night'],['none','Off','#111']]):'')
   +(s.inv?UI.sw('inv','Inverted'):'')+(s.flip&&s.led?UI.sw('led','Lights on'):'')+((s.uf||s.en||s.ap||s.via)&&!s.stop?UI.sw('cyc','Cycle messages',1):''),
   UI.chips((s.ex||[]).map(x=>esc((s.via==='a'?[x[0],x[2]||x[1]]:s.via?x.slice(0,2):[x[3]?'N¹':x[0],x[1],x[2]]).filter(Boolean).join(' ')))));
-  if(s.slim)e.classList.add('slim');$('#g-'+s.g).append(e);s.form=$('form',e);s.el={};e.querySelectorAll('[data-e]').forEach(x=>s.el[x.dataset.e]=x);if(s.rear)s.el.rear=[...e.querySelectorAll('.re')];if(s.num)s.form.elements.col.value=s.num.bg;
+  if(s.slim)e.classList.add('slim');$('#g-'+s.g).append(e);s.form=$('form',e);s.el={};e.querySelectorAll('[data-e]').forEach(x=>s.el[x.dataset.e]=x);if(s.num)s.form.elements.col.value=s.num.bg;
   s.form.addEventListener('input',e=>{const q=s.form.elements;if(e.target.name==='n')auto(s,q.n.value);if(e.target.name==='n'||e.target.name==='a')autoIcon(s,q.n.value,q.a.value);read(s);draw(s)});
   e.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>set(s,...s.ex[b.dataset.x])));
 }
@@ -2029,7 +2020,7 @@ save.onclick=async()=>{if(save.dataset.on)return void job++;stop();const me=++jo
   delete save.dataset.on;save.textContent='Download MP4';sel.disabled=false;$('#vK').inert=false;play.disabled=!P;at(0);if(P)poster()};}
 
 /* the tabs above the signs */
-UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses','g-trolley'],['inner','Inside screens','g-inner'],['other','MAN and Prague','g-other'],['extra','Older signs','g-extra']],value:'trolley',on:v=>{document.querySelectorAll('.panel').forEach(p=>{const y=p.id==='g-'+v;p.hidden=!y;if(y)p.animate(still.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})})}});
+UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses','g-trolley'],['inner','Inside screens','g-inner'],['other','Electric MAN','g-other'],['extra','Older signs','g-extra']],value:'trolley',on:v=>{document.querySelectorAll('.panel').forEach(p=>{const y=p.id==='g-'+v;p.hidden=!y;if(y)p.animate(still.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})})}});
 document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+p.id.slice(2))});
 
 /* fleet */
