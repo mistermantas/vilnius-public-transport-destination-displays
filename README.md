@@ -13,6 +13,7 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
 - Edit one sign at a time: front, side, rear and inside. The older signs are there too.
 - Make a one-minute music video of any route.
+- Play the tracklist: 16 tracks named after trolleybus routes, each with its own trolleybus and sign.
 
 ## Trolleybuses
 
@@ -37,20 +38,27 @@ The page writes the music from the route. The route number sets the tempo and th
 
 To make your own, press "Make a video", then "Download MP4". It needs a current version of Chrome, Edge or Safari.
 
+## Tracklist
+
+[Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 16 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars are made of the same dots as the sign of the trolleybus, and the sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
+
+To change a track, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, chords, drums and tune are written there as text.
+
 ## Display technology
 
 | Sign or screen | Technology |
 | --- | --- |
 | Škoda 32Tr SOR, Solaris Trollino IV 12, many regular buses | White LED, 160 × 19 on the front and side. The tender asks for one SMD LED per dot and a rear sign of at least 32 × 19. |
-| Solaris Trollino IV 18, electric MAN | Colour LED block for the number, white LED block for the text |
+| Solaris Trollino IV 18, electric MAN | Colour LED block for the number, white LED block for the text. The 2025 tender asks for at least 32 × 19 and 144 × 24 dots. |
 | Solaris Trollino II 15 AC | Yellow flip-dots with lights outside, 128 × 8 red dots inside |
 | Older VVT buses | Orange LED or yellow flip-dots |
 | Transrevis Isuzu Citibus | Orange LED, 144 × 16 |
 | Transrevis Scania Citywide | Orange LED, 128 × 16 |
 | Inside screens, 2018 | LCD. A 2018 tender draft asks for at least 18 inches. |
 | Inside screens, 2022 | Two LCD screens. The tender asks for at least 28 inches, 1900 × 500 pixels and 600 nits. |
+| Inside screens, 2026 | LCD. The 2025 tender asks for five screens of at least 29 inches, 1920 × 610 pixels and 500 nits. |
 
-The author of this project names Mobitec, a Luminator brand, as the maker of all the Vilnius signs. VVT, the city's bus and trolleybus company, confirms the Mobitec system in its [2022 trolleybus tender](https://www.vilniausviesasistransportas.lt/uploads/pirkimai/Technin%C4%97%20specifikacija_troleibusai%20su%20autonomine%20eiga.pdf): the new signs and screens must work with it. The [2018 tender draft](https://www.vilniausviesasistransportas.lt/viesiejiPirkimai/specifikaciju_projektai/20180831_Nauji%20%C5%BEemagrind%C5%BEiai%20elektra%20varomi%20miesto%20tipo%20autobusai%20%285%20vnt%29__TS%20PROJEKTAS_VIE%C5%A0INTI.pdf) covers electric buses. We found no public document that names the maker of the older signs, the Transrevis signs or the newest colour signs.
+The author of this project names Mobitec, a Luminator brand, as the maker of all the Vilnius signs. VVT, the city's bus and trolleybus company, confirms the Mobitec system in its [2022 trolleybus tender](https://www.vilniausviesasistransportas.lt/uploads/pirkimai/Technin%C4%97%20specifikacija_troleibusai%20su%20autonomine%20eiga.pdf): the new signs and screens must work with it. The [2018 tender draft](https://www.vilniausviesasistransportas.lt/viesiejiPirkimai/specifikaciju_projektai/20180831_Nauji%20%C5%BEemagrind%C5%BEiai%20elektra%20varomi%20miesto%20tipo%20autobusai%20%285%20vnt%29__TS%20PROJEKTAS_VIE%C5%A0INTI.pdf) covers electric buses. The [2025 tender for articulated electric buses](https://viesiejipirkimai.lt/epps/cft/prepareViewCfTWS.do?resourceId=3956421) names the Mobitec system again, together with the LCD screens in the vehicles bought in 2018–2020. That it is the tender for the MAN buses is our reading of the dates and the vehicle type. We found no public document that names the maker of the older signs, the Transrevis signs or the newest colour signs.
 
 ## How accurate it is
 
