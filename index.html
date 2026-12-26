@@ -2212,7 +2212,7 @@ async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0
   if(go2)audio();try{const b=await get(T);if(me!==job)return;buf=b;s.textContent=about;busy(false);face();if(!document.activeElement||document.activeElement===document.body||document.activeElement===d)$('#pP').focus({focusVisible:false});if(want)play()}catch(e){if(me===job)s.textContent='This browser could not write the music. Try a current Chrome, Edge, Firefox or Safari.'}}
 const close=()=>{job++;want=0;stop();face();cancelAnimationFrame(raf);document.title=NAME2};
 const NAME=document.title,NAME2='Vilnius ant ratų: tracklist by oft joy';
-const route=first=>{const m=/^#tracks(?:\/t(\d+))?$/.exec(location.hash),was=!page.hidden;if(!m){if(d.open)d.close();if(was){page.hidden=true;home.hidden=false;document.title=NAME;$('.skip').hidden=false;const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));e?e.scrollIntoView():scrollTo(0,scr0)}return}
+const route=first=>{if(first&&/^\/tracks\/?$/.test(location.pathname))history.replaceState(null,'','/#tracks');const m=/^#tracks(?:\/t(\d+))?$/.exec(location.hash),was=!page.hidden;if(!m){if(d.open)d.close();if(was){page.hidden=true;home.hidden=false;document.title=NAME;$('.skip').hidden=false;const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));e?e.scrollIntoView():scrollTo(0,scr0)}return}
   if(!was){scr0=scrollY;build2();page.hidden=false;home.hidden=true;$('.skip').hidden=true;document.title=NAME2;scrollTo(0,0)}
   const N=m[1]&&TRACKS.find(q=>q.n===m[1]);if(N){if(d.open&&T===N)return;fromList=!first;open(N,!!navigator.userActivation?.hasBeenActive)}else if(d.open)d.close()};
 addEventListener('hashchange',()=>route());
