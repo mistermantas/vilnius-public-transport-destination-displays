@@ -114,22 +114,21 @@ footer{padding:64px 0 48px;color:var(--mut);font-size:14px}
 .tl i{display:grid;place-items:center;height:44px;border-radius:10px;background:var(--red);color:#fff;font:700 19px/1 Mont,Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .tl b{display:block;font:700 19px/1.25 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.015em;text-wrap:balance}.tl small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--mut)}.tl img{display:block;height:auto;margin-left:auto}.tl time{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:var(--mut)}
 @media(hover:hover) and (pointer:fine){.tl a:hover{background:var(--soft)}.tl img{transition:transform 260ms var(--out)}.tl a:hover img{transform:translateX(8px)}}
-/* the player: bars of dots, and the sign of the trolleybus in the place of the title */
+/* the player: bars of dots over the sign of the trolleybus, both as wide as the window allows */
 #pl{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#060607;color:#fff;color-scheme:dark;transform:none;overflow:hidden auto;scrollbar-width:none}#pl[open]{display:grid;place-items:center}
 #pDust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.pl{position:relative;display:grid;gap:clamp(18px,2.6vh,28px);width:min(1080px,100vw - 48px);padding:64px 0 28px}
-#pBars{display:block;width:100%;height:clamp(150px,39svh,400px)}
-.now{display:flex;gap:20px;align-items:stretch;height:var(--sh)}.now img{flex:none;height:var(--sh);width:var(--sh);border-radius:4px;background:var(--red)}#pSign{display:block;height:var(--sh);width:auto;border-radius:4px}
-.ptx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}.ptx h2{font-size:clamp(22px,2.7vw,34px);line-height:1.12}.ptx p{margin-top:6px;color:#a7abbb;min-height:24px}
-#pl .btn{background:rgb(255 255 255/.12);color:#fff;box-shadow:none}#pl .btn.main{background:#fff;color:#0b0c10}#pl .ico{width:48px;height:48px;padding:0;border-radius:50%}#pl .ico.main{width:60px;height:60px}#pl .btn svg{width:20px;height:20px}#pl .btn.main svg{width:24px;height:24px}#pl .btn .f{fill:currentColor}#pl [aria-disabled=true]{opacity:.45}#pl :focus-visible{outline-color:#fff}
+.pl{position:relative;display:grid;gap:clamp(12px,2.2svh,22px);width:var(--w,calc(100vw - 32px));padding:24px 0}.pl canvas{display:block}.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#pBars,#pSign{width:100%}
+.deck{display:flex;align-items:center;gap:4px 20px;color:var(--led)}.deck .row{gap:4px;margin-left:-10px}
+#pl .btn{background:none;color:inherit;box-shadow:none}#pl .ico{width:48px;height:48px;padding:0;border-radius:6px}#pl .btn svg{width:24px;height:24px}#pl .btn .f{fill:currentColor}#pl [aria-disabled=true]{opacity:.45}#pl :focus-visible{outline-color:#fff}
+#pS.bad{position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin:0;color:#fff}
 #pX{position:fixed;z-index:2;right:max(16px,env(safe-area-inset-right));top:16px}
 .play2{position:relative;display:block;width:24px;height:24px}.play2 svg{position:absolute;inset:0;transition:opacity 160ms ease,transform 200ms var(--out)}.play2 svg:last-child,.on .play2 svg:first-child{opacity:0;transform:scale(.6)}.on .play2 svg:last-child{opacity:1;transform:none}
-.seek{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-size:14px;font-variant-numeric:tabular-nums;color:#a7abbb}
-.seek input{appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;touch-action:manipulation}.seek input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),rgb(255 255 255/.22) var(--p,0%))}.seek input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),rgb(255 255 255/.22) var(--p,0%))}
-.seek input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-6px;border:0;border-radius:50%;background:#fff}.seek input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+.seek{flex:1;display:flex;align-items:center;gap:20px}.seek canvas{flex:none;height:21px;width:auto}
+.seek input{--dots:radial-gradient(circle,#000 38%,transparent 46%) 0 0/5px 5px;--fill:linear-gradient(90deg,var(--led) var(--p,0%),rgb(255 255 255/.2) var(--p,0%));appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;touch-action:manipulation}.seek input::-webkit-slider-runnable-track{height:10px;background:var(--fill);-webkit-mask:var(--dots);mask:var(--dots)}.seek input::-moz-range-track{height:10px;background:var(--fill);mask:var(--dots)}
+.seek input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border:0;background:var(--led)}.seek input::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:0;background:var(--led)}
 .hush{transition:opacity 260ms ease}.idle{cursor:none}.idle .hush{opacity:0;pointer-events:none}
-@media(hover:hover) and (pointer:fine){#pl .btn:hover:enabled{background:rgb(255 255 255/.22)}#pl .btn.main:hover:enabled{background:#dfe2ec}}
-@media(max-width:700px){.tl a{grid-template-columns:48px minmax(0,1fr) 44px;gap:14px}.tl img{display:none}.tl b{font-size:17px}.pl{width:calc(100vw - 32px)}.now img{display:none}.now{height:auto}#pSign{width:100%;height:auto}.ptx .row{width:100%;justify-content:center;order:2}}
+@media(hover:hover) and (pointer:fine){#pl .btn:hover:enabled{background:rgb(255 255 255/.12)}}
+@media(max-width:700px){.tl a{grid-template-columns:48px minmax(0,1fr) 44px;gap:14px}.tl img{display:none}.tl b{font-size:17px}.deck{flex-wrap:wrap;justify-content:center}.deck .row{margin:0}.seek{flex:0 0 100%;order:-1;gap:14px}.seek canvas{height:16px}}
 @media(max-width:900px){#songs .wide{padding-left:16px;padding-right:16px}}
 /* video window */
 dialog{width:min(1080px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;padding:16px;background:#fff;color:var(--ink);opacity:0;transform:scale(.97);transition:opacity 200ms var(--out),transform 200ms var(--out),overlay 200ms allow-discrete,display 200ms allow-discrete}
@@ -215,10 +214,11 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <button type="button" class="btn ico hush" id="pX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="pl">
     <canvas id="pBars" aria-hidden="true"></canvas>
-    <div class="now"><img id="pArt" alt=""><canvas id="pSign" role="img"></canvas></div>
-    <div class="ptx"><div><h2 id="pT" lang="lt"></h2><p id="pS" role="status"></p></div>
-      <div class="row hush"><button type="button" class="btn ico" id="pB" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M18 6v12l-9-6z"/><path d="M6 6v12"/></svg></button><button type="button" class="btn main ico" id="pP" aria-label="Play"><span class="play2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></span></button><button type="button" class="btn ico" id="pN" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 6v12l9-6z"/><path d="M18 6v12"/></svg></button></div></div>
-    <div class="seek hush"><span id="pA">0:00</span><input type="range" id="pR" min="0" max="1" step="0.1" value="0" aria-label="Position in the track"><span id="pD">0:00</span></div>
+    <canvas id="pSign" role="img"></canvas>
+    <h2 id="pT" class="vh" lang="lt"></h2><p id="pS" class="vh" role="status"></p>
+    <div class="deck hush">
+      <div class="row"><button type="button" class="btn ico" id="pB" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M18 6v12l-9-6z"/><path d="M6 6v12"/></svg></button><button type="button" class="btn ico" id="pP" aria-label="Play"><span class="play2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></span></button><button type="button" class="btn ico" id="pN" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 6v12l9-6z"/><path d="M18 6v12"/></svg></button></div>
+      <div class="seek"><canvas id="pA" aria-hidden="true">0:00</canvas><input type="range" id="pR" min="0" max="1" step="0.1" value="0" aria-label="Position in the track"><canvas id="pD" aria-hidden="true">0:00</canvas></div></div>
   </div></dialog>
 
 <script>
@@ -649,7 +649,7 @@ function layout(s,sc={}){ // -> {m, num, roll}
   if(s.num){num=new M(s.num.c,s.num.r).clip();
     if(v.n){let r=numRun(s.num.f,v.n,1,v.sup);if(r.w>s.num.c-2)r=run({...s.num.f,w:8,gap:1},v.n.toUpperCase(),0,0);num.text(r,Math.max(0,Math.floor((s.num.c-r.w)/2)),0)}
     else if(s.num.crest)num.bmp(CREST,0,0)}
-  else if(v.n){let r=numRun(s.nf,v.n,1,v.sup);if(s.nfs&&r.w>16)r=numRun(s.nfs,v.n,1,v.sup);const nx=s.nc?Math.max(1,s.nc-(r.w>>1)):1;m.text(r,nx,s.ya||0);x0=nx+r.w+2}
+  else if(v.n){let r=numRun(s.nf,v.n,1,v.sup);if(s.nfs&&r.w>16)r=numRun(s.nfs,v.n,1,v.sup);const nc=sc.nc??s.nc,nx=nc?Math.max(1,nc-(r.w>>1)):1;m.text(r,nx,s.ya||0);x0=nx+r.w+2}
   const ic=ICON[v.icon];if(ic){const jet=v.icon==='jet',X=s.c-ic[0].length-(s.im??(jet?0:1));m.bmp(ic,X,Math.max(0,(s.r-ic.length)>>1));x1=X-(jet?1:v.icon==='stn'?2:3)}
   let c0=x0,c1=x1;if(s.reg&&!sc.full){c0=Math.max(x0-3,s.reg[0]);c1=s.reg[1]}
   room=x1-x0+1;const rolls=[];let keep=null,above=0; // rows already used by the first line
@@ -850,9 +850,10 @@ const wear=(()=>{const r=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-M
   o.push({d:'M0 306H1000',c:'#7b776a',a:.2,w:7},{d:'M0 3H1000',c:'#7b776a',a:.1,w:4});return o})();
 const chip=(()=>{const r=i=>{const v=Math.sin(i*91.7+1.3)*24634.6345;return v-Math.floor(v)},o=[];for(let i=0;i<210;i++){const l=1.5+r(i+300)*(i%7?6:26);if(Math.abs(r(i)*1000-798)<24&&Math.abs(r(i+500)*230-178)<26)continue;o.push(`M${(r(i)*1000).toFixed(1)} ${(40+r(i+500)*230).toFixed(1)}l${l.toFixed(1)} ${((r(i+900)-.6)*l).toFixed(1)}`)}return o.join('')})();
 /* pen(path, {x, y, s}, width, colour, opacity) draws one line; the page draws SVG, the models draw on a canvas */
-const board=(v,pen)=>{const at={x:0,y:0,s:1};for(const q of wear)pen(q.d,at,q.w,q.c,q.a);const put=(...a)=>{const l=din(...a);for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,.92)};
+const board=(v,pen,W=BW)=>{const X=W-BW,wide=X>0; // the player has a wider board with larger letters
+  const at={x:0,y:0,s:1};for(const q of wear)pen(q.d,at,q.w,q.c,q.a);const put=(...a)=>{const l=din(...a);for(const q of l.g)pen(q.d,{x:q.x,y:l.y,s:l.s},l.w*l.s,RED2,.92)};
   let a=v.a,b=v.b;if(!b){const p=a.split(/\s*[–—]\s*|\s+-\s+/);if(p.length>1){b=p.pop();a=p.join(' – ')+' –'}}
-  put(v.n,34,240,172,{room:138,w:1.75});put(a,592,146,56,{room:782,mid:1,w:1.5});if(b)put(b,592,227,48,{room:760,mid:1,w:1.5});pen(chip,at,1.7,'#f4f3ec',.8)};
+  put(v.n,34,240,172,{room:138+X*.2,w:1.75});if(wide){put(a,592+X*.52,b?140:192,b?82:84,{room:W-330,mid:1,w:1.5});if(b)put(b,592+X*.52,252,74,{room:W-330,mid:1,w:1.5})}else{put(a,592,146,56,{room:782,mid:1,w:1.5});if(b)put(b,592,227,48,{room:760,mid:1,w:1.5})}pen(chip,at,1.7,'#f4f3ec',.8)};
 {const s=BOARD,e=document.createElement('article');UI.card(e,s,'<div class="board"><svg role="img" viewBox="0 0 1000 310"></svg></div>',UI.field('n','Number',{c:'num',max:4})+UI.field('a','Ends of the route')+UI.field('b','Places'),UI.chips(s.ex.map(x=>esc(x[0]+' '+x[1]))));
  $('#g-trolley').append(e);s.svg=$('svg',e);s.form=$('form',e);s.draw=()=>{const q=s.form.elements;s.v={n:q.n.value.trim(),a:q.a.value.trim(),b:q.b.value.trim()};let o=rc(0,0,BW,BH,'#f4f3ec');board(s.v,(d,q,w,c,a)=>o+=`<path d="${d}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(3)})" stroke="${c}" stroke-width="${(w/q.s).toFixed(2)}" stroke-opacity="${a}" stroke-linejoin="round" fill="none"/>`);s.svg.innerHTML=o;s.svg.setAttribute('aria-label',[s.name,...Object.values(s.v)].join(' '));s.ver++};
  s.set=(n,a,b)=>{const q=s.form.elements;q.n.value=n;q.a.value=a;q.b.value=b||'';s.draw()};s.form.addEventListener('input',s.draw);e.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>s.set(...s.ex[b.dataset.x]));fonts.finally(s.draw)}
@@ -1825,8 +1826,8 @@ function base(id,w){const key=id+w;if(bases[key])return bases[key];const s=sign(
 function lay(id,v,sc){const key=id+JSON.stringify([v,sc]);if(lays[key])return lays[key];const s=Object.create(sign(id));s.v={n:'',a:'',b:'',icon:'none',cyc:true,...v};const L=layout(s,sc||{});
   if(L.num&&s.v.n){const m=L.num,b=new Uint8Array(m.d.length);for(let y=0;y<m.r;y++)for(let x=0;x<m.c;x++){let near=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<m.c&&Y<m.r&&m.d[Y*m.c+X])near=1}if(!near)b[y*m.c+x]=1}L.nb=b}
   L.s=s;return lays[key]=L}
-function paint(id,L,w,{fx,nfx,inv,col,k=0,slot=''}={}){
-  const s=sign(id),q=geo(s),z=w/q.w,key=id+w+slot,b=base(id,w),c=pool[key]||=cv(b.width,b.height),g=c.getContext('2d');g.globalAlpha=1;g.drawImage(b,0,0);
+function paint(id,L,w,{fx,nfx,inv,col,k=0,slot='',bare}={}){ // bare = only the lit dots, nothing behind them
+  const s=sign(id),q=geo(s),z=w/q.w,key=id+w+slot,b=base(id,w),c=pool[key]||=cv(b.width,b.height),g=c.getContext('2d');g.globalAlpha=1;if(bare)g.clearRect(0,0,c.width,c.height);else g.drawImage(b,0,0);
   let m=L.m;if(L.rolls.length){m=new M(s.c,s.r);m.d.set(L.m.d);m.clip(L.x0,L.x1);for(const{r,Y}of L.rolls){const span=r.w+30,o=Math.floor(k)%span;m.text(r,L.x0+2-o,Y);m.text(r,L.x0+2-o+span,Y)}}
   const p=Math.min(s.px,s.py)*z,sp=spr(s.col,s.led,p,s.flip,!s.flip),h=sp.width/2;
   for(let y=0,i=0;y<s.r;y++)for(let x=0;x<s.c;x++,i++){const on=m.d[i]^(inv?1:0);let a=fx?fx(x,y,on,s.c,s.r):on;
@@ -2077,7 +2078,7 @@ const TRACKS=[
  {n:'2',t:'Stotis–Saulėtekis',m:'trollino15',s:'t215',bpm:128,root:50,sc:'maj',pr:[0,4,5,3],form:'iaaabddddrrbddddo',k:'x...x...x...x...',c:'....x.......x...',h:'..x...x...x...x.',o:'..x...x...x...x.',b:'.111.111.111.118',bt:'saw',ch:'super',cr:'x..x..x.x..x..x.',ar:'0213',tune:'4-5-7-4-8-6-4---9-7-5-7-5---4-2-',ld:'saw'},
  {n:'3',t:'Karoliniškės–Valakampiai',m:'32tr',s:'s32',bpm:106,root:53,sc:'maj',pr:[3,4,5,2],form:'iaabdddrrbdddo',k:'x...x...x...x...',c:'....x.......x...',p:'x..x..x...x.x...',h:'..x...x...x...x.',b:'1..1..1...1.8...',bt:'sub',ch:'keys',cr:'x..x..x...x..x..',tune:'7.5.3.5.6.4.4-6.7.5-.7.98-6-4---',ld:'flute'},
  {n:'4',t:'Antakalnis–Gerosios Vilties st.',m:'trollino15',s:'t215',bpm:132,root:43,sc:'min',pr:[0,3,5,4],form:'iaabddddrrbddddo',sw:.055,k:'x.........x.....x......x..x.....',c:'....x.......x...',cl:'rim',h:'..x..xx...x..xx.',p:'.......x.x....x.',b:'1.....1...8..1..1..1......5.8...',bt:'reese',ch:'keys',cr:'..x...x......x..',tune:'7..6..4.5..4..3...5.4.2-4-----..',ld:'pluck'},
- {n:'6',t:'Žirmūnai–Žemieji Paneriai',x:'Apylanka be Reformatų st.',m:'32tr',s:'s32',bpm:134,root:40,sc:'phr',pr:[0,0,0,1],per:2,form:'iiaabddddrrbdddddo',k:'x...x...x...x...',c:'....x.......x...',cl:'rim',o:'..x...x...x...x.',h:'x.xxx.xxx.xxx.xx',b:'.111.111.111.111',bt:'sub',ch:'stab',cr:'...x.......x..x.',ac:'0070103000701850',tune:'0-......1---0...........3..1..0-',ld:'square'},
+ {n:'6',t:'Žirmūnai–Žemieji Paneriai',x:'Apylanka be Reformatų st.',via:1,m:'32tr',s:'s32',bpm:134,root:40,sc:'phr',pr:[0,0,0,1],per:2,form:'iiaabddddrrbdddddo',k:'x...x...x...x...',c:'....x.......x...',cl:'rim',o:'..x...x...x...x.',h:'x.xxx.xxx.xxx.xx',b:'.111.111.111.111',bt:'sub',ch:'stab',cr:'...x.......x..x.',ac:'0070103000701850',tune:'0-......1---0...........3..1..0-',ld:'square'},
  {n:'7',t:'Pašilaičiai–Stotis',m:'trollino18',s:'t418',bpm:150,root:46,sc:'maj',pr:[3,4,2,5],form:'iaaabddddrrbdddddo',k:'x.........x.....x.....x.........',c:'........x.......',cl:'snare',h:'x.x.x.x.x.xxx.x.x.x.x.x.xxxxx.x.',b:'1.........1.....1.....1.....8...',bt:'sub',ch:'super',cr:'x..x..x.....x.x.',ar:'0246',tune:'4-6.7-4.8-6.4---6-4.6-9.7-5.4-2-',ld:'saw'},
  {n:'9',t:'Žirmūnai–Karoliniškės',m:'trollino18',s:'t418',bpm:120,root:48,sc:'min',pr:[0,3,5,4],form:'iaabdddrrbddddo',sw:.03,k:'x...x...x...x...',c:'....x.......x...',h:'..x..xx...x..xx.',o:'..x...x...x...x.',b:'1..1..8..1.1..5.',bt:'organ',ch:'organ',cr:'...x..x....x..x.',tune:'4.4..2.03-..5.3.2.2..4.54---....',ld:'bell'},
  {n:'10',t:'Saulėtekis–Naujininkai',x:'feat. TBA',m:'trollino12',s:'s32',bpm:174,root:42,sc:'min',pr:[0,5,2,4],per:2,form:'iiaaabbddddddrrrbbddddddoo',k:'x.........x.....',c:'....x.......x...',cl:'snare',g:'.......x.x.....x',h:'x.x.x.x.x.x.x.x.',b:'1.....1...1.....1.......8..5....',bt:'reese',ch:'pad',ar:'0321',tune:'4-----2-5---4---2-----1-4-------',ld:'bell'},
@@ -2144,7 +2145,7 @@ function song(T){
   return render()}
 
 /* the page of the tracklist and its player */
-{const d=$('#pl'),home=$('#home'),page=$('#songs'),mmss=q=>`${Math.floor(q/60)}:${String(Math.floor(q%60)).padStart(2,'0')}`,car=T=>MODELS.find(m=>m.id===T.m),art={},sideArt={},by=id=>signs.find(s=>s.id===id);
+{const PAINT='#d42a45', d=$('#pl'),home=$('#home'),page=$('#songs'),mmss=q=>`${Math.floor(q/60)}:${String(Math.floor(q%60)).padStart(2,'0')}`,car=T=>MODELS.find(m=>m.id===T.m),sideArt={},by=id=>signs.find(s=>s.id===id);
 const svg=(t,k)=>URL.createObjectURL(new Blob([t.replace(/stroke-width="([\d.]+)"/g,(_,w)=>`stroke-width="${w*k}"`)],{type:'image/svg+xml'})); // small pictures need heavier lines
 const side=T=>sideArt[T.m]||=(t=>[svg(t,2.4),/viewBox="0 0 ([\d.]+)/.exec(t)[1]/20240*100])(BUS.outline(car(T),'R',0,{ink:'#171d3f',wires:0}));
 let built=0;const build2=()=>{if(built)return;built=1;$('#tl').innerHTML=TRACKS.map(T=>`<li><a href="#tracks/t${T.n}"><i>T${T.n}</i><span><b lang="lt">${T.t}</b><small>${T.x?`<span lang="lt">${T.x}</span> · `:''}${car(T).name}</small></span><img alt="" src="${side(T)[0]}" style="width:${side(T)[1].toFixed(1)}%"><time>${mmss(songLen(T))}</time></a></li>`).join('')};
@@ -2158,58 +2159,64 @@ let want=0;const face=()=>{const on=!!src||!buf&&!!want;$('#pP').classList.toggl
 const stop=()=>{if(!src)return;held=pos();const s=src,v=vol;src=null;s.onended=null;v.gain.setTargetAtTime(0,ac.currentTime,.012);s.stop(ac.currentTime+.08);face();wake()};
 const play=async()=>{if(!buf||src)return;const me=job;audio();if(held>buf.b.duration-.2)held=0;if(me!==job||src)return;src=ac.createBufferSource();src.buffer=buf.b;vol=ac.createGain();vol.gain.value=buf.g;src.connect(vol);vol.connect(an);t0=ac.currentTime+.03-held;src.start(ac.currentTime+.03,held);src.onended=()=>{src=null;open(near(T,1),1)};face();wake();const n=near(T,1);setTimeout(()=>{if(me===job&&src)get(n).catch(()=>{})},4000)};
 const seek=q=>{const on=!!src;if(!buf)return;stop();held=Math.max(0,Math.min(buf.b.duration-.05,q));if(on)play();clockface()};
-const clockface=()=>{const q=pos(),l=songLen(T),r=$('#pR');r.value=q;r.style.setProperty('--p',(q/l*100).toFixed(2)+'%');$('#pA').textContent=mmss(q);r.setAttribute('aria-valuetext',`${mmss(q)} of ${mmss(l)}`)};
+/* the clock is written in the dots of the sign */
+const digits=(c,t)=>{const key=t+T.n;if(c.key===key)return;c.key=key;c.textContent=t;const f=F.sol7,q=run(f,t,0,0),m=new M(q.w,7).clip(),p=6,g=(c.width=m.c*p,c.height=7*p,c.getContext('2d')),s=by(T.s);m.text(q,0,0);g.fillStyle=s?s.col:PAINT;for(let y=0;y<7;y++)for(let x=0;x<m.c;x++)if(m.d[y*m.c+x]){if(s?.flip)g.fillRect(x*p+.5,y*p+.5,p-1,p-1);else{g.beginPath();g.arc((x+.5)*p,(y+.5)*p,p*.43,0,7);g.fill()}}};
+const clockface=()=>{const q=pos(),l=songLen(T),r=$('#pR');r.value=q;r.style.setProperty('--p',(q/l*100).toFixed(2)+'%');digits($('#pA'),mmss(q));r.setAttribute('aria-valuetext',`${mmss(q)} of ${mmss(l)}`)};
 
 /* the sign: the route, CENTRAL STATION and Vilnius ♥ Ukrainą where the real sign has them, then the name of the album on two lines */
 let shots=[],si=0,due=0,turn=null;const sg=$('#pSign'),pen=sg.getContext('2d');
-const plan=()=>{const s=by(T.s),to=T.t.split('–').pop().toLocaleUpperCase('lt'),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'},sc:s?.flip?{y2:10}:{},ms:5000};
+const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),[from,last]=T.t.split('–'),to=up(last||from),nc=s?.nc?{nc:1}:{},o={v:{n:T.n,a:to,b:''},sc:nc},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via?' '+T.x:'')},sc:{...nc,...(s?.flip?{y2:10,...(T.x?{l2:['p7l']}:{})}:{})},ms:5000};
   if(!s){shots=[{v:{n:T.n,a:T.t.toLocaleUpperCase('lt'),b:''},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
-  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});shots.push(end)};
-const ratio=()=>{if(!T.s)return BW/BH;const q=VID.geo(by(T.s));return q.w/q.h};
+  if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(last)shots.splice(1,0,{v:{n:T.n,a:up(from)+' –',b:s.flip?to:last},sc:s.flip?{...nc,l2:['b7w','b7','p7']}:nc});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:nc});shots.push(end)};
+const BW2=1950;const ratio=()=>{if(!T.s)return BW2/BH;const q=VID.geo(by(T.s));return q.w/q.h};
 const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
 const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();mark=''};
 let mark='';
 function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
-  if(!s){let q=si,k=1;if(turn){const u=(t-turn.t)/620;if(u>=1)turn=null;else{q=u<.5?turn.old:si;k=Math.abs(Math.cos(u*Math.PI))}}const key=q+'|'+k.toFixed(3)+W;if(key===mark)return;mark=key;pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.setTransform(W/BW,0,0,H/BH*Math.max(.02,k),0,H/2*(1-k)); // the board is turned over by hand
-    pen.fillStyle=`rgb(${[244,243,236].map(c=>Math.round(c*(.55+.45*k)))})`;pen.fillRect(0,0,BW,BH);board(shots[q].v,(d,p,w,c,a)=>{pen.save();pen.translate(p.x,p.y);pen.scale(p.s,p.s);pen.globalAlpha=a;pen.strokeStyle=c;pen.lineWidth=w/p.s;pen.lineJoin='round';pen.stroke(new Path2D(d));pen.restore()});return}
+  if(!s){let q=si,k=1;if(turn){const u=(t-turn.t)/620;if(u>=1)turn=null;else{q=u<.5?turn.old:si;k=Math.abs(Math.cos(u*Math.PI))}}const key=q+'|'+k.toFixed(3)+W;if(key===mark)return;mark=key;pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.setTransform(W/BW2,0,0,H/BH*Math.max(.02,k),0,H/2*(1-k)); // the board is turned over by hand
+    pen.fillStyle=`rgb(${[244,243,236].map(c=>Math.round(c*(.55+.45*k)))})`;pen.fillRect(0,0,BW2,BH);board(shots[q].v,(d,p,w,c,a)=>{pen.save();if(!p.x&&!p.y)pen.scale(BW2/BW,1);pen.translate(p.x,p.y);pen.scale(p.s,p.s);pen.globalAlpha=a;pen.strokeStyle=c;pen.lineWidth=w/p.s;pen.lineJoin='round';pen.stroke(new Path2D(d));pen.restore()},BW2);return}
   let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(ph?x<e:x>=e)?1:0}}} // flip-dots clear and write from left to right
   const L=VID.lay(T.s,shots[q].v,shots[q].sc),k=L.rolls.length&&!still.matches?Math.floor(Math.max(0,t-due+(shots[si].ms||4000)-700)/45):0,key=[q,k,fx?Math.floor(p):'',W].join('|');if(key===mark)return;mark=key;
-  const c=VID.paint(T.s,L,W,{fx,k,col:TCOL.T,slot:'pl'});pen.setTransform(1,0,0,1,0,0);pen.drawImage(c,0,0,W,H)}
+  const c=VID.paint(T.s,L,W,{fx,k,col:TCOL.T,slot:'pl',bare:1});pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H);pen.drawImage(c,0,0,W,H)}
 
-/* the bars: a wide panel of the same dots as on the sign. Old Škodas have a painted board, so their bars are paint */
-const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,F=null,V=[],top0=.6,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),r=bc.parentNode.clientWidth,wide=innerWidth>700,h=bc.clientHeight,rt=ratio(),sh=wide?Math.min(132,Math.floor((r-20)/(1+1152/163.4))):r/rt;
-  d.style.setProperty('--sh',Math.round(sh)+'px');sg.width=Math.round(sh*rt*dpr);sg.height=Math.round(sh*dpr);sg.style.aspectRatio=`${sg.width}/${sg.height}`;mark='';
-  const N=wide?62:Math.max(24,Math.floor(r/11.5)),cols=N*3-1,p=r*dpr/cols,R=Math.floor(h*dpr/p),s=by(T.s);bc.width=Math.round(r*dpr);bc.height=Math.round(h*dpr);
-  const led=s&&(s.num?TCOL.T:s.col),cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c},m=p*.75,strip=cv(p*2+2*m,R*p+2*m),g=strip.getContext('2d'),off=cv(bc.width,bc.height),o=off.getContext('2d');
-  if(!s){g.fillStyle=RED2;g.fillRect(m,m,p*2,R*p);g.fillStyle='#060607';for(let i=0;i<R*2;i++){const a=Math.abs(Math.sin(i*91.7)*24634.6)%1,b=Math.abs(Math.sin(i*37.3+1)*9634.1)%1;g.globalAlpha=.25+a*.5;g.fillRect(m+a*p*2,m+b*R*p,(.1+b*.5)*p,(.06+a*.16)*p)}g.globalAlpha=1}
-  else{const dotAt=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();s.flip?g.rect(x-r,y-r,2*r,2*r):g.arc(x,y,r,0,7);g.fill()};
-    for(let y=0;y<R;y++)for(let x=0;x<2;x++){const X=m+(x+.5)*p,Y=m+(y+.5)*p;if(!s.flip){const q=g.createRadialGradient(X,Y,p*.3,X,Y,p*1.1);q.addColorStop(0,led+'50');q.addColorStop(1,led+'00');g.fillStyle=q;g.fillRect(X-p*1.1,Y-p*1.1,p*2.2,p*2.2)}dotAt(g,X,Y,p*(s.flip?.43:.42),led);if(s.led)dotAt(g,X,Y,p*.16,s.led)}
-    for(let y=0;y<R;y++)for(let x=0;x<cols;x++)dotAt(o,(x+.5)*p,bc.height-(y+.5)*p,p*.36,'#fff');
-    o.globalCompositeOperation='source-in';const q=o.createLinearGradient(0,bc.height,0,0);q.addColorStop(0,'rgb(255 255 255/.12)');q.addColorStop(1,'rgb(255 255 255/0)');o.fillStyle=q;o.fillRect(0,0,off.width,off.height)}
-  G={N,p,R,m,strip,off,s,cols};V=new Float32Array(N);
-  dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
-function levels(dt){const{N}=G,bin=an?ac.sampleRate/an.fftSize:1,on=!!src,o=new Float32Array(N);
-  if(on){F||=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(F);
-    for(let i=0;i<N;i++){const f=40*2**(i/N*8.2),a=f/bin,z=40*2**((i+1)/N*8.2)/bin;let e=0;if(z-a<1.5){const c=(a+z)/2,j=Math.floor(c),k=c-j;e=F[j]*(1-k)+F[j+1]*k}else{let n=0;for(let j=Math.floor(a);j<z;j++){e+=10**(F[j]/10);n++}e=10*Math.log10(e/n+1e-12)}o[i]=Math.max(0,(e+5.6*Math.log2(f/40)+66)/62)}
-    let mx=0;for(const v of o)if(v>mx)mx=v;top0=Math.max(.35,mx,top0-dt*.05)}
-  for(let i=0;i<N;i++){const v=((o[i-1]??o[i])*.22+o[i]*.56+(o[i+1]??o[i])*.22)/top0,u=on?Math.min(1,v**1.55):0;V[i]+=(u-V[i])*(1-Math.exp(-dt*(u>V[i]?34:9)))}
-  bass=on?V.slice(1,8).reduce((a,v)=>a+v,0)/7:bass*.94}
-function drawBars(){const{N,p,R,m,strip,off,s}=G,w=bc.width,h=bc.height;bg.clearRect(0,0,w,h);if(s)bg.drawImage(off,0,0);
-  for(let i=0;i<N;i++){const x=i*3*p,y=1+V[i]*(R-1),n=s?Math.floor(y):y,f=y-n;const cut=(k,a)=>{const sh=k*p+m;bg.globalAlpha=a;bg.drawImage(strip,0,strip.height-m-k*p-(s&&!s.flip?m*.6:0),strip.width,sh+(s&&!s.flip?m*.6:0),x-m,h-k*p-(s&&!s.flip?m*.6:0),strip.width,sh+(s&&!s.flip?m*.6:0))};
-    cut(n,1);if(f>.12&&n<R){bg.globalAlpha=s.flip?+(f>.5):f;bg.drawImage(strip,0,strip.height-m-p,strip.width,p,x-m,h-(n+1)*p,strip.width,p)}}
-  bg.globalAlpha=1;if(s){for(let i=0;i<N-1;i++)bg.drawImage(strip,m,strip.height-m-p,p,p,(i*3+2)*p,h-p,p,p)}else{bg.fillStyle=RED2;bg.fillRect(0,h-p*.8,w,p*.8)}}
+/* the bars. The panel has the shape of the Winamp analyzer, five times as wide as it is high, and its peak dots. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
+const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],P=[],Q=[],top0=.6,bass=0,dust=[];
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700,rt=ratio(),br=wide?5:2.3; // both panels share one width, and the pair always fits the window
+  const r=Math.floor(Math.min(innerWidth-2*(wide?Math.max(24,innerWidth*.04):16),1760,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
+  sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
+  const N=Math.max(48,Math.min(112,Math.round(r/13))),cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
+  const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c},m=p*.75;
+  const col=(rows,led)=>{const c=cv(p*2+2*m,rows*p+2*m),g=c.getContext('2d');
+    if(!s){g.fillStyle=led;g.fillRect(m,m,p*2,rows*p);g.globalCompositeOperation='destination-out';for(let i=0;i<rows*2;i++){const a=Math.abs(Math.sin(i*91.7)*24634.6)%1,b=Math.abs(Math.sin(i*37.3+1)*9634.1)%1;g.globalAlpha=.2+a*.45;g.fillRect(m+a*p*2,m+b*rows*p,(.1+b*.5)*p,(.06+a*.16)*p)}return c}
+    const dotAt=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();s.flip?g.rect(x-r,y-r,2*r,2*r):g.arc(x,y,r,0,7);g.fill()};
+    for(let y=0;y<rows;y++)for(let x=0;x<2;x++){const X=m+(x+.5)*p,Y=m+(y+.5)*p;if(!s.flip){const q=g.createRadialGradient(X,Y,p*.3,X,Y,p*1.1);q.addColorStop(0,led+'50');q.addColorStop(1,led+'00');g.fillStyle=q;g.fillRect(X-p*1.1,Y-p*1.1,p*2.2,p*2.2)}dotAt(X,Y,p*(s.flip?.43:.42),led);if(s.led)dotAt(X,Y,p*.16,s.led)}return c};
+  const led=s?s.num?TCOL.T:s.col:PAINT;G={N,p,R,m,s,strip:col(R,led),cap:col(1,s?s.col:PAINT)};if(V.length!==N){V=new Float32Array(N);P=new Float32Array(N);Q=new Float32Array(N)}
+  d.style.setProperty('--led',s?s.col:PAINT);dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
+const spread=(o,k,g)=>{const N=o.length,q=o.slice();let a=0;for(let i=0;i<N;i++){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}a=0;for(let i=N-1;i>=0;i--){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}return q}; // a tall bar lifts its neighbours, less with every step
+function levels(dt,t){const{N,R}=G,bin=an?ac.sampleRate/an.fftSize:1,on=!!src,wait=!buf&&want;let o=new Float32Array(N);
+  if(on){FQ||=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(FQ);
+    for(let i=0;i<N;i++){const f=45*2**(i/N*8),a=f/bin,z=45*2**((i+1)/N*8)/bin;let e=0;if(z-a<1.5){const c=(a+z)/2,j=Math.floor(c),k=c-j;e=FQ[j]*(1-k)+FQ[j+1]*k}else{let n=0;for(let j=Math.floor(a);j<z;j++){e+=10**(FQ[j]/10);n++}e=10*Math.log10(e/n+1e-12)}o[i]=Math.max(0,(e+5.6*Math.log2(f/40)+66)/62)}
+    let mx=0;for(const v of o)if(v>mx)mx=v;top0=Math.max(.35,mx,top0-dt*.05);o=o.map(v=>(v/top0)**1.7);o=spread(spread(o,1.22,1),1.035,.42)}
+  for(let i=0;i<N;i++){const u=on?.04+.96*Math.min(1,o[i]):wait?.05+.05*Math.sin(t/160-i*.22):0;
+    V[i]=u>V[i]?V[i]+(u-V[i])*(1-Math.exp(-dt*38)):Math.max(u,V[i]-dt*1.7);
+    if(V[i]>=P[i]){P[i]=V[i];Q[i]=-.28}else{Q[i]+=dt;if(Q[i]>0)P[i]=Math.max(V[i],P[i]-Q[i]*dt*1.5)}} // a peak waits, then falls faster and faster
+  bass=on?V.slice(1,12).reduce((a,v)=>a+v,0)/11:bass*.94}
+function drawBars(){const{N,p,R,m,strip,cap,s}=G,w=bc.width,h=bc.height,lo=s&&!s.flip?m*.6:0,H=R*p+2*m;bg.clearRect(0,0,w,h);
+  for(let i=0;i<N;i++){const x=i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
+    if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}
+    const c=s?Math.floor(2+P[i]*(R-3)):2+P[i]*(R-3);if(c>n+1){bg.globalAlpha=1;bg.drawImage(cap,x,h-(c+1)*p-m)}}
+  bg.globalAlpha=1}
 function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
-let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt);drawBars();drawDust(dt);drawSign(t);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
+let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);drawSign(t);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
 const wake=()=>{since=performance.now();d.classList.remove('idle')};
 
 const busy=q=>{$('#pP').setAttribute('aria-disabled',q);$('#pR').disabled=q};
 async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0;mark='';turn=null;due=performance.now()+(shots[0].ms||4000);say();
-  $('#pT').textContent=`T${T.n} ${T.t}`;const about=`oft joy${T.x?(/^feat/.test(T.x)?' ':' · ')+T.x:''} · ${car(T).name}`,s=$('#pS');s.textContent='Writing the music…';$('#pArt').src=art[T.m]||=svg(BUS.outline(car(T),'F',0,{ink:'#fff',paper:'#cf1720',wires:0}),1.7);
-  $('#pD').textContent=mmss(songLen(T));$('#pR').max=songLen(T);clockface();busy(true);want=go2;face();const h='#tracks/t'+T.n;if(location.hash!==h)history.replaceState(null,'',h);document.title=`T${T.n} ${T.t}, oft joy`;
+  $('#pT').textContent=`T${T.n} ${T.t}`;const about=`oft joy${T.x?(/^feat/.test(T.x)?' ':' · ')+T.x:''} · ${car(T).name}`,s=$('#pS');s.classList.remove('bad');s.textContent='Writing the music…';
+  digits($('#pD'),mmss(songLen(T)));$('#pR').max=songLen(T);clockface();busy(true);want=go2;face();const h='#tracks/t'+T.n;if(location.hash!==h)history.replaceState(null,'',h);document.title=`T${T.n} ${T.t}, oft joy`;
   if(!d.open){d.showModal();$('#pP').focus({focusVisible:false});cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}size();wake();
-  if(go2)audio();try{const b=await get(T);if(me!==job)return;buf=b;s.textContent=about;busy(false);face();if(!document.activeElement||document.activeElement===document.body||document.activeElement===d)$('#pP').focus({focusVisible:false});if(want)play()}catch(e){if(me===job)s.textContent='This browser could not write the music. Try a current Chrome, Edge, Firefox or Safari.'}}
+  if(go2)audio();try{const b=await get(T);if(me!==job)return;buf=b;s.textContent=about;busy(false);face();if(!document.activeElement||document.activeElement===document.body||document.activeElement===d)$('#pP').focus({focusVisible:false});if(want)play()}catch(e){if(me===job)s.classList.add('bad'),s.textContent='This browser could not write the music. Try a current Chrome, Edge, Firefox or Safari.'}}
 const close=()=>{job++;want=0;stop();face();cancelAnimationFrame(raf);document.title=NAME2};
 const NAME=document.title,NAME2='Vilnius ant ratų: tracklist by oft joy';
 const route=first=>{if(first&&/^\/tracks\/?$/.test(location.pathname))history.replaceState(null,'','/#tracks');const m=/^#tracks(?:\/t(\d+))?$/.exec(location.hash),was=!page.hidden;if(!m){if(d.open)d.close();if(was){page.hidden=true;home.hidden=false;document.title=NAME;$('.skip').hidden=false;const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));e?e.scrollIntoView():scrollTo(0,scr0)}return}

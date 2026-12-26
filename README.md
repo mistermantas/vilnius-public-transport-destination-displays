@@ -40,7 +40,7 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 ## Tracklist
 
-[Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 16 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars are made of the same dots as the sign of the trolleybus, and the sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
+[Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 16 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars and the sign share the full width of the window, and the bars use the same dots as the sign of that trolleybus. The shape of the panel and the falling peak dots come from the Winamp spectrum analyzer. The sign takes turns between the destination, the title of the track, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
 
 To change a track, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, chords, drums and tune are written there as text.
 
