@@ -129,11 +129,15 @@ footer{padding:64px 0 48px;color:var(--mut);font-size:14px}
 #pX{position:fixed;z-index:2;right:max(16px,env(safe-area-inset-right));top:16px}
 .play2{position:relative;display:block;width:24px;height:24px}.play2 svg{position:absolute;inset:0;transition:opacity 160ms ease,transform 200ms var(--out)}.play2 svg:last-child,.on .play2 svg:first-child{opacity:0;transform:scale(.6)}.on .play2 svg:last-child{opacity:1;transform:none}
 .seek{flex:1;display:flex;align-items:center;gap:20px}.seek canvas{flex:none;height:21px;width:auto}
-.seek input{--dots:radial-gradient(circle,#000 38%,transparent 46%) 0 0/5px 5px;--fill:linear-gradient(90deg,var(--led) var(--p,0%),rgb(255 255 255/.2) var(--p,0%));appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;touch-action:manipulation}.seek input::-webkit-slider-runnable-track{height:10px;background:var(--fill);-webkit-mask:var(--dots);mask:var(--dots)}.seek input::-moz-range-track{height:10px;background:var(--fill);mask:var(--dots)}
-.seek input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border:0;background:var(--led)}.seek input::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:0;background:var(--led)}
+#pl [type=range]{--dots:radial-gradient(circle,#000 38%,transparent 46%) 0 0/5px 5px;--fill:linear-gradient(90deg,var(--led) var(--p,0%),rgb(255 255 255/.2) var(--p,0%));appearance:none;min-width:0;height:44px;margin:0;background:none;cursor:pointer;touch-action:manipulation}#pl [type=range]::-webkit-slider-runnable-track{height:10px;background:var(--fill);-webkit-mask:var(--dots);mask:var(--dots)}#pl [type=range]::-moz-range-track{height:10px;background:var(--fill);mask:var(--dots)}
+#pl [type=range]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border:0;background:var(--led)}#pl [type=range]::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:0;background:var(--led)}
+.seek input{flex:1}
+/* the volume: the speaker mutes, and its slider comes out when the pointer or the focus is on it */
+.snd{display:flex;align-items:center;margin-right:-12px}.snd input{width:0;opacity:0;transition:width 260ms var(--out),opacity 160ms ease,margin 260ms var(--out)}.snd:focus-within:has(:focus-visible) input,.snd.show input{width:90px;opacity:1;margin-right:12px}
+.snd path{transition:opacity 160ms ease,transform 200ms var(--out);transform-origin:16px 12px}.snd .no,.snd[data-v="0"] .w1,.snd:not([data-v="2"]) .w2{opacity:0;transform:scale(.6)}.snd[data-v="0"] .no{opacity:1;transform:none}
 .hush{transition:opacity 260ms ease}.idle{cursor:none}.idle .hush{opacity:0;pointer-events:none}
-@media(hover:hover) and (pointer:fine){#pl .btn:hover:enabled{background:rgb(255 255 255/.12)}}
-@media(max-width:700px){.tl a{grid-template-columns:48px minmax(0,1fr) 44px;gap:14px}.tl img{display:none}.tl b{font-size:17px}.deck{flex-wrap:wrap;justify-content:center}.deck .row{margin:0}.seek{flex:0 0 100%;order:-1;gap:14px}.seek canvas{height:16px}}
+@media(hover:hover) and (pointer:fine){.snd:hover input{width:90px;opacity:1;margin-right:12px}#pl .btn:hover:enabled{background:rgb(255 255 255/.12)}}
+@media(max-width:700px){.tl a{grid-template-columns:48px minmax(0,1fr) 44px;gap:14px}.tl img{display:none}.tl b{font-size:17px}.deck{position:relative;flex-wrap:wrap;justify-content:center}.snd{position:absolute;right:0;bottom:0}.snd input{display:none}.deck .row{margin:0}.seek{flex:0 0 100%;order:-1;gap:14px}.seek canvas{height:16px}}
 @media(max-width:900px){#songs .wide{padding-left:16px;padding-right:16px}}
 /* video window */
 dialog{width:min(1080px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;padding:16px;background:#fff;color:var(--ink);opacity:0;transform:scale(.97);transition:opacity 200ms var(--out),transform 200ms var(--out),overlay 200ms allow-discrete,display 200ms allow-discrete}
@@ -223,7 +227,8 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
     <h2 id="pT" class="vh" lang="lt"></h2><p id="pS" class="vh" role="status"></p>
     <div class="deck hush">
       <div class="row"><button type="button" class="btn ico" id="pB" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M18 6v12l-9-6z"/><path d="M6 6v12"/></svg></button><button type="button" class="btn ico" id="pP" aria-label="Play"><span class="play2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></span></button><button type="button" class="btn ico" id="pN" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 6v12l9-6z"/><path d="M18 6v12"/></svg></button></div>
-      <div class="seek"><canvas id="pA" aria-hidden="true">0:00</canvas><input type="range" id="pR" min="0" max="1" step="0.1" value="0" aria-label="Position in the track"><canvas id="pD" aria-hidden="true">0:00</canvas></div></div>
+      <div class="seek"><canvas id="pA" aria-hidden="true">0:00</canvas><input type="range" id="pR" min="0" max="1" step="0.1" value="0" aria-label="Position in the track"><canvas id="pD" aria-hidden="true">0:00</canvas></div>
+      <div class="snd" id="pV"><input type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button type="button" class="btn ico" id="pM" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button></div></div>
   </div></dialog>
 
 <script>
@@ -2166,7 +2171,13 @@ let built=0;const build2=()=>{if(built)return;built=1;$('#tl').innerHTML=TRACKS.
 let ac,an,vol,src=null,T=null,buf=null,t0=0,held=0,job=0,raf=0,scr0=0,sat=0,since=0,fromList=0;const kept=new Map;
 const get=T=>{let p=kept.get(T.n);if(!p){p=song(T).then(b=>{const q=b.getChannelData(0);let e=0,n=0;for(let i=0;i<q.length;i+=23){e+=q[i]*q[i];n++}return{b,g:Math.min(1.25,.2/Math.sqrt(e/n))}});p.catch(()=>kept.delete(T.n));kept.set(T.n,p);if(kept.size>3)kept.delete(kept.keys().next().value)}return p};
 const near=(T,k)=>TRACKS[(TRACKS.indexOf(T)+k+TRACKS.length)%TRACKS.length],pos=()=>src?Math.max(0,Math.min(buf.b.duration,ac.currentTime-t0)):held;
-const audio=()=>{if(!ac){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;an.connect(ac.destination)}return ac.resume()};
+const audio=()=>{if(!ac){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;out=ac.createGain();out.gain.value=loud();an.connect(out);out.connect(ac.destination)}return ac.resume()};
+/* the volume is set after the bars are measured, so the bars also move when the sound is off. The browser remembers the volume, not the mute */
+let out=null,level=1,off=false;try{const q=parseFloat(localStorage.getItem('volume'));if(q>0&&q<=1)level=q}catch(e){}
+const loud=()=>off?0:level**2,snd=$('#pV'),knob=$('input',snd);
+const volume=(v,o)=>{level=Math.round(Math.max(0,Math.min(1,v))*20)/20;off=o;const q=off?0:level;out?.gain.setTargetAtTime(loud(),ac.currentTime,.015);snd.dataset.v=q?q>.5?2:1:0;knob.value=q;knob.style.setProperty('--p',q*100+'%');knob.setAttribute('aria-valuetext',Math.round(q*100)+' %');$('#pM').setAttribute('aria-label',q?'Mute':'Unmute');try{if(level)localStorage.setItem('volume',level)}catch(e){}};
+let peek=0;const showVol=()=>{snd.classList.add('show');clearTimeout(peek);peek=setTimeout(()=>snd.classList.remove('show'),1400)}; // after a key the slider comes out for a moment
+volume(level,false);knob.oninput=()=>volume(+knob.value,false);$('#pM').onclick=()=>off||!level?volume(level||.5,false):volume(level,true);
 let want=0;const face=()=>{const on=!!src||!buf&&!!want;$('#pP').classList.toggle('on',on);$('#pP').setAttribute('aria-label',on?'Pause':'Play')}; // while the music is being written the button shows what will happen
 const stop=()=>{if(!src)return;held=pos();const s=src,v=vol;src=null;s.onended=null;v.gain.setTargetAtTime(0,ac.currentTime,.012);s.stop(ac.currentTime+.08);face();wake()};
 const play=async()=>{if(!buf||src)return;const me=job;audio();if(held>buf.b.duration-.2)held=0;if(me!==job||src)return;src=ac.createBufferSource();src.buffer=buf.b;vol=ac.createGain();vol.gain.value=buf.g;src.connect(vol);vol.connect(an);t0=ac.currentTime+.03-held;src.start(ac.currentTime+.03,held);src.onended=()=>{src=null;open(near(T,1),1)};face();wake();const n=near(T,1);setTimeout(()=>{if(me===job&&src)get(n).catch(()=>{})},2500)};
@@ -2268,7 +2279,7 @@ d.addEventListener('close',()=>{close();if(/^#tracks\//.test(location.hash)){if(
 $('#pX').onclick=()=>d.close();$('#pP').onclick=()=>{if(!buf){audio();want=!want;face()}else src?stop():play()};$('#pB').onclick=()=>pos()>3?seek(0):open(near(T,-1),1);$('#pN').onclick=()=>open(near(T,1),1);$('#pR').oninput=e=>seek(+e.target.value);
 for(const q of['#pB','#pN'])$(q).addEventListener('click',e=>e.detail&&$('#pP').focus({focusVisible:false})); // after a click, Space pauses again
 d.addEventListener('pointermove',wake);d.addEventListener('pointerdown',wake);d.addEventListener('keydown',e=>{wake();if((e.metaKey||e.ctrlKey)&&!e.altKey){const k=/^(ArrowRight|[>.])$/.test(e.key)?'#pN':/^(ArrowLeft|[<,])$/.test(e.key)?'#pB':'';if(k){e.preventDefault();if(!e.repeat)$(k).click();return}} // Cmd or Ctrl with > or an arrow: a whole track
-  if(e.ctrlKey||e.metaKey||e.altKey)return;const b=e.target.closest?.('button'),r=e.target.id==='pR';if((e.key===' '||e.key==='k')&&!(b&&e.key===' ')){e.preventDefault();$('#pP').click()}else if(!r&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();seek(pos()+(e.key==='ArrowLeft'?-5:5))}});
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const b=e.target.closest?.('button'),r=e.target.type==='range';if(e.key==='m'||e.key==='M'){if(!e.repeat)$('#pM').click();showVol()}else if(!r&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();volume((off?0:level)+(e.key==='ArrowUp'?.1:-.1),false);showVol()}else if((e.key===' '||e.key==='k')&&!(b&&e.key===' ')){e.preventDefault();$('#pP').click()}else if(!r&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();seek(pos()+(e.key==='ArrowLeft'?-5:5))}});
 new ResizeObserver(()=>size()).observe(d);fonts.finally(()=>{mark=''});route(1)}
 
 /* the tabs above the signs */

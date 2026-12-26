@@ -42,7 +42,7 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 [Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 16 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars use the same dots as the sign of that trolleybus. The sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
 
-Keys: Space pauses, the left and right arrows move 5 seconds, and Cmd or Ctrl with `>` or `<` changes the track.
+Keys: Space pauses, the left and right arrows move 5 seconds, the up and down arrows change the volume, M mutes, and Cmd or Ctrl with `>` or `<` changes the track.
 
 To change a track, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, chords, drums and tune are written there as text.
 
