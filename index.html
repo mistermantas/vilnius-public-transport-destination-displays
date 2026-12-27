@@ -757,7 +757,7 @@ function layout(s,sc={}){ // -> {m, num, roll}
   else if(v.n){let r=numRun(s.nf,v.n,1,v.sup);if(s.nfs&&r.w>16)r=numRun(s.nfs,v.n,1,v.sup);const nx=s.nc?Math.max(s.nl||1,s.nc-(r.w>>1)):1;m.text(r,nx,s.ya||0);x0=nx+r.w+2}
   const ic=ICON[v.icon];if(ic){const jet=v.icon==='jet',X=s.c-ic[0].length-(s.im??(jet?0:1));m.bmp(ic,X,Math.max(0,(s.r-ic.length)>>1));x1=X-(jet?1:v.icon==='stn'?2:3)}
   let c0=x0,c1=x1;if(s.reg&&!sc.full){c0=Math.max(x0-3,s.reg[0]);c1=s.reg[1]}
-  room=x1-x0+1;const rolls=[];let keep=null,above=0; // rows already used by the first line
+  room=x1-x0+1;const rolls=[];let keep=null,above=0,mid=null; // rows already used by the first line
   const line=(names,t,y,h,cen)=>{if(!t)return;
     const pl=/\p{M}/u.test(t.normalize('NFD'))?0:1; // text without accents sits one row higher
     const yy=f=>h!=null?h:sc.full?0:s.ya!=null?s.ya:(s.yo!=null&&f.h>=14?s.yo-(f.id==='sk14'?pl:0):f.h>=16?(s.r===19?(f.id[0]==='b'?19-f.h:2):Math.floor((s.r-f.h)/2)):Math.floor((s.r-f.h)/2));
@@ -765,12 +765,12 @@ function layout(s,sc={}){ // -> {m, num, roll}
     let r=pick(names,t,room,up,down);let Y=yy(r.f);if(h==null&&sc.y!=null&&r.f.id===names[0])Y=sc.y;
     if(h==null&&r.f.tb){const q=Math.min(0,...r.o.map(([g])=>g.top||0));if(Y+q<0)Y=Math.min(-q,s.r-r.f.h)}if(h!=null)above=Y+r.f.h+1;
     if(h===(sc.y1??s.y1)&&h!=null&&r.f.h<=9&&/[\u030c\u0307\u0301\u030a]/.test(t.normalize('NFD').replace(/[a-z]\p{M}+/gu,''))&&Y<3&&s.r>19)Y=3;
-    if(r.w<=room){let X=Math.round(cen!=null?cen-r.w/2:(c0+c1+1-r.w)/2);X=Math.max(x0,Math.min(X,x1+1-r.w));m.text(r,X,Y)}
+    if(r.w<=room){let X=Math.round(cen!=null?cen-r.w/2:(c0+c1+1-r.w)/2);X=Math.max(x0,Math.min(X,x1+1-r.w));mid=X+r.w/2;m.text(r,X,Y)}
     else if(s.fix){m.text(r,x0,Y);m.cut=1}else rolls.push({r,Y})};
   let a=v.a,b=v.b;const C=v.n&&s.ctr||[];
   if(s.split&&!b&&!sc.f&&/\s/.test(a)&&pick(s.one.slice(0,-1),a,room,()=>3,()=>0).w>room){ // long name: break at the space nearest the middle
     const sp=[...a.matchAll(/\s+/g)].sort((p,q)=>Math.abs(p.index-a.length/2)-Math.abs(q.index-a.length/2))[0];b=a.slice(sp.index).trim();a=a.slice(0,sp.index)}
-  if((s.two||s.fix)&&b){line(sc.l1||s.l1,a,0,sc.y1??s.y1,C[1]);const d=m.d.slice();line(sc.l2||(s.l2s&&b.length<7?s.l2s:s.l2),b,0,sc.y2??s.y2,C[2]??(s.air&&ic?s.c/2:null));if(s.via==='a')keep=m.d.map((q,i)=>q&!d[i])}else line(sc.f||(ic&&s.oneI)||(!v.n&&s.one0)||s.one,a||'',0,null,ic?s.ci:C[0]);
+  if((s.two||s.fix)&&b){line(sc.l1||s.l1,a,0,sc.y1??s.y1,C[1]);const d=m.d.slice();line(sc.l2||(s.l2s&&b.length<7?s.l2s:s.l2),b,0,sc.y2??s.y2,sc.under?mid:C[2]??(s.air&&ic?s.c/2:null));if(s.via==='a')keep=m.d.map((q,i)=>q&!d[i])}else line(sc.f||(ic&&s.oneI)||(!v.n&&s.one0)||s.one,a||'',0,null,ic?s.ci:C[0]);
   return{m,num,rolls,x0,x1,keep}} // keep = the dots of the destination under the places
 
 function compose(s,L0,k){const m=new M(s.c,s.r);m.d.set(L0.m.d);m.clip(L0.x0,L0.x1);
@@ -2365,7 +2365,7 @@ const clockface=()=>{const q=pos(),l=len(T),r=$('#pR');r.value=q;r.style.setProp
 let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
 const sg=$('#pSign'),pen=sg.getContext('2d');
 const way=T=>(ROUTES.find(q=>q[4]==='T'&&q[0]===T.n&&T.t.startsWith(q[3])&&T.t.endsWith(q[1]))||[,,''])[2].split(' – ').filter(q=>!T.t.includes(q)).join(' – '); // the places on the way, for the painted board
-const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{},ms:5000};
+const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{under:1,y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{under:1},ms:5000};
   if(!s){if(T.x)end.v.a+=' '+T.x;shots=[{v:{n:T.n,a:up(T.t),b:T.w||way(T)},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
   if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
@@ -2411,8 +2411,8 @@ function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   const sk=T.n+w;if(fixed.k!==sk){fixed={k:sk};for(const[n,l]of[['no',all[0]],['ic',I]])if(l){const f=VID.paint(T.s,l,w,{col:TCOL.T,slot:'pl'+n,bare:1});fixed[n]=f}}
   const put=(im,b,x,y)=>pen.drawImage(im,b.x*z-glow,b.y*z-glow,b.w*z+2*glow,b.h*z+2*glow,Math.round(x)-glow,Math.round(y)-glow,b.w*z+2*glow,b.h*z+2*glow);
   const e=text(L),tb=e&&{x:g.ox+e[0]*s.px,y:g.oy+t0*s.py,w:(e[2]-e[0])*s.px,h:th},mid=(H-g.h*z)/2;
-  /* the number stands at the left end of the bars. The icon stands at the right end, with the text halfway between the two. Without an icon, the text itself ends at the right end */
-  const tw=(tb?tb.w:0)*z,tx=ic?(no.w*z+W-ic.w*z-tw)/2:W-tw;
+  /* the number stands at the left end of the bars. The icon stands at the right end, with the text halfway between the two. Without an icon, the text stands in the middle of the bars. Where the widest text does not fit there, as on phones, long texts fill the row up to the right end and shorter ones stand halfway between the number and that end */
+  const tw=(tb?tb.w:0)*z,fits=(W-plate.tw*z)/2>=(no.w+GAP)*z,tx=ic?(no.w*z+W-ic.w*z-tw)/2:fits?(W-tw)/2:(W-no.w*z-tw)/2>=GAP*z?(no.w*z+W-tw)/2:W-tw;
   put(fixed.no,no,0,mid+no.y*z);if(ic)put(fixed.ic,ic,W-ic.w*z,mid+ic.y*z);if(tb)put(c,tb,tx,mid+tb.y*z)}
 let fixed={};
 
