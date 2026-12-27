@@ -2335,13 +2335,13 @@ let built=0;const build2=()=>{if(built)return;built=1;$('#tl').innerHTML=TRACKS.
 const MIME=/\.(mp3|wav|m4a|aac|flac|ogg|oga|opus|aiff?|webm|mp4)$/i;let tape=null,tapeOut=null,pausing=0;
 const probe=url=>new Promise((ok,no)=>{const a=new Audio;a.preload='metadata';a.onerror=()=>no(Error('format'));a.onloadedmetadata=()=>{if(isFinite(a.duration))return ok(a.duration);a.ondurationchange=()=>isFinite(a.duration)&&ok(a.duration);a.currentTime=1e7};a.src=url}); // some recordings know their length only at the end
 const fetched=async T=>{const q=await fetch(T.file);if(!q.ok||/text\/html/.test(q.headers.get('content-type')))throw Error(T.file+' is missing');return URL.createObjectURL(await q.blob())};
-const song2=async T=>{const url=T.mine||await fetched(T);return{url,len:T.len=await probe(url),g:.8}};
+const song2=async T=>{const url=T.mine||await fetched(T),q={url,len:T.len=await probe(url),g:.8};if(q.len<1200)fetch(url).then(r=>r.arrayBuffer()).then(a=>new OfflineAudioContext(1,1,8000).decodeAudioData(a)).then(b=>q.top=gauge(b,q.g)).catch(()=>{});return q}; // the music starts at once, its loudness is known a moment later
 let ac,an,vol,src=null,T=null,buf=null,t0=0,held=0,job=0,raf=0,sat=0,since=0,fromList=0;const kept=new Map;
-const demo=T=>song(T).then(b=>{const q=b.getChannelData(0);let e=0,n=0;for(let i=0;i<q.length;i+=23){e+=q[i]*q[i];n++}T.len=0;return{b,len:b.duration,g:Math.min(1.25,.2/Math.sqrt(e/n))}});
+const demo=T=>song(T).then(b=>{const q=b.getChannelData(0);let e=0,n=0;for(let i=0;i<q.length;i+=23){e+=q[i]*q[i];n++}if(!T.mine)T.len=0;const g=Math.min(1.25,.2/Math.sqrt(e/n));return{b,len:b.duration,g,top:gauge(b,g)}});
 const get=T=>{let p=kept.get(T.n);if(!p){p=T.mine?song2(T):T.file?song2(T).catch(e=>{console.warn(e.message+', so the demo plays');return demo(T)}):demo(T);p.catch(()=>kept.delete(T.n));kept.set(T.n,p);if(kept.size>3){const[k,old]=kept.entries().next().value;kept.delete(k);old.then(q=>{if(q.url&&q!==buf&&!TRACKS.some(t=>t.mine===q.url))URL.revokeObjectURL(q.url)},()=>{})}}return p};
 const len=T=>T.len||songLen(T);
 const near=(T,k)=>TRACKS[(TRACKS.indexOf(T)+k+TRACKS.length)%TRACKS.length],pos=()=>!src?held:src===tape?Math.min(buf.len,tape.currentTime):Math.max(0,Math.min(buf.len,ac.currentTime-t0));
-const audio=()=>{if(!ac){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;out=ac.createGain();out.gain.value=loud();an.connect(out);out.connect(ac.destination);
+const audio=()=>{if(!ac){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;out=ac.createGain();out.gain.value=loud();const late=ac.createDelay();late.delayTime.value=.05;an.connect(late);late.connect(out);out.connect(ac.destination);
   tape=new Audio('data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQIAAAAAAA==');tapeOut=ac.createGain();ac.createMediaElementSource(tape).connect(tapeOut);tapeOut.connect(an);tape.play().catch(()=>{}); // one silent sample: phones let an element play later only if a tap has started it once
   tape.onended=()=>{if(src===tape){src=null;open(near(T,1),1)}};tape.onplay=()=>{if(!src&&buf?.url&&tape.src===buf.url)play()};tape.onpause=()=>{if(src===tape&&!tape.ended){held=tape.currentTime;src=null;face();wake()}}}return ac.resume()}; // the system can pause it too, such as when the headphones come off
 /* the volume is set after the bars are measured, so the bars also move when the sound is off. The browser remembers the volume, not the mute */
@@ -2417,11 +2417,11 @@ function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
 let fixed={};
 
 /* the bars. One low, wide panel. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
-const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=.6,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:1;BW2=wide?2000:1300;if(T.s)measure();const rt=ratio(),br=wide?5.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
+const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=-33,bass=0,dust=[];
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:1;BW2=wide?2000:1300;if(T.s)measure();const rt=ratio(),br=wide?4.7:2.3; // both panels share one width with wide margins, and the pair always fits the window
   const r=Math.floor(Math.min(wide?Math.max(innerWidth*.76,Math.min(innerWidth-64,680)):innerWidth-32,1520,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
   sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
-  const N=wide?72:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
+  const N=wide?63:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
   const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c},m=p*.75;
   const col=(rows,led)=>{const c=cv(p*2+2*m,rows*p+2*m),g=c.getContext('2d');
     if(!s){g.fillStyle=led;g.fillRect(m,m,p*2,rows*p);g.globalCompositeOperation='destination-out';for(let i=0;i<rows*2;i++){const a=Math.abs(Math.sin(i*91.7)*24634.6)%1,b=Math.abs(Math.sin(i*37.3+1)*9634.1)%1;g.globalAlpha=.2+a*.45;g.fillRect(m+a*p*2,m+b*rows*p,(.1+b*.5)*p,(.06+a*.16)*p)}return c}
@@ -2430,14 +2430,22 @@ function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide
   const led=s?s.num?TCOL.T:s.col:PAINT;G={N,p,R,m,s,strip:col(R,led)};if(V.length!==N)V=new Float32Array(N)
   d.style.setProperty('--led',s?s.col:PAINT);dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
 const hash=q=>{const v=Math.sin(q*127.1+11.7)*43758.5453;return v-Math.floor(v)},murmur=(i,t)=>{const a=t/170+hash(i)*9,k=Math.floor(a),u=a-k,v=hash(i*31+k)*(1-u)+hash(i*31+k+1)*u;return .02+.2*v**3*(1-.6*i/G.N)}; // while the music is written the bars stir a little, each by itself
-const spread=(o,k,g)=>{const N=o.length,q=o.slice();let a=0;for(let i=0;i<N;i++){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}a=0;for(let i=N-1;i>=0;i--){a=Math.max(o[i],a/k);q[i]=Math.max(q[i],a*g)}return q}; // a tall bar lifts its neighbours, less with every step
-function levels(dt,t){const{N,R}=G,bin=an?ac.sampleRate/an.fftSize:1,on=!!src,wait=!buf&&want;let o=new Float32Array(N);
-  if(on){FQ||=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(FQ);
-    for(let i=0;i<N;i++){const f=45*2**(i/N*8),a=f/bin,z=45*2**((i+1)/N*8)/bin;let e=0;if(z-a<1.5){const c=(a+z)/2,j=Math.floor(c),k=c-j;e=FQ[j]*(1-k)+FQ[j+1]*k}else{let n=0;for(let j=Math.floor(a);j<z;j++){e+=10**(FQ[j]/10);n++}e=10*Math.log10(e/n+1e-12)}o[i]=Math.max(0,(e+5.6*Math.log2(f/40)+66)/62)}
-    let mx=0;for(const v of o)if(v>mx)mx=v;top0=Math.max(.35,mx,top0-dt*.05);o=o.map(v=>(v/top0)**1.7);o=spread(spread(o,1.22,1),1.035,.42)}
-  for(let i=0;i<N;i++){const u=on?.04+.96*Math.min(1,o[i]):wait?murmur(i,t):0;
-    V[i]=u>V[i]?V[i]+(u-V[i])*(1-Math.exp(-dt*38)):Math.max(u,V[i]-dt*1.7);}
-  bass=on?V.slice(1,12).reduce((a,v)=>a+v,0)/11:bass*.94}
+/* the bars: 20 Hz to 20 kHz with the same width for every octave, so a kick drum is a whole hill with a foot on both sides.
+   7 dB more is twice as high, so a verse stays low and a drop stands out. High notes get a small lift for each octave, as they are quieter in all music */
+const LIFT=2.6,TWICE=7,NORMAL=-33; // NORMAL = the loud parts of a modern master, until the track itself is measured
+const hills=(q,hz,N,top)=>{let o=new Float32Array(N);for(let i=0;i<N;i++){const a=20*1000**(i/N)/hz,z=20*1000**((i+1)/N)/hz;let e=0;
+    if(z-a<1.5){const c=(a+z)/2,j=Math.floor(c),k=c-j;e=q[j]*(1-k)+q[j+1]*k}else{let n=0,m=-120;for(let j=Math.floor(a);j<z&&j<q.length;j++){e+=10**(q[j]/10);m=Math.max(m,q[j]);n++}e=7.5*Math.log10(e/n+1e-12)+m/4}
+    const v=2**((e+LIFT*Math.log2((a+z)/2*hz/632)-top)/TWICE);o[i]=v<.7?v:.7+.6*Math.tanh((v-.7)/.6)}
+  for(let i=Math.floor(N*.17);i--;)o[i]=Math.max(o[i],o[i+1]*.74**(63/N)); // the foot on the left
+  for(let k=N>50?3:2;k--;)o=o.map((v,i)=>i>N*.27&&!k?v:(o[i?i-1:0]+2*v+o[i<N-1?i+1:i])/4);return o};
+/* how loud the loud parts of a track are: 120 short pieces of it, 14 notes from 40 Hz to 3.6 kHz */
+const gauge=(b,g)=>{const x=b.getChannelData(0),S=b.sampleRate,n=Math.round(S*.17),W=Float32Array.from({length:n},(_,i)=>.42-.5*Math.cos(2*Math.PI*i/n)+.08*Math.cos(4*Math.PI*i/n)),P=[];
+  for(let k=0;k<120;k++){const o=Math.floor((x.length-n)*k/119);let m=-99;if(o<0)break;for(let f=40;f<3600;f*=2**.5){const c=2*Math.cos(2*Math.PI*f/S);let u=0,v=0;for(let i=0;i<n;i++){const w=x[o+i]*W[i]+c*u-v;v=u;u=w}m=Math.max(m,10*Math.log10((u*u+v*v-c*u*v)/n/n+1e-12)+LIFT*Math.log2(f/632))}P.push(m)}
+  return P.length?P.sort((a,b)=>a-b)[Math.floor(P.length*.92)]-2.5+20*Math.log10(g):NORMAL};
+function levels(dt,t){const{N}=G,on=!!src,wait=!buf&&want;let o=null;
+  if(on){FQ||=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(FQ);const q=buf?.top??NORMAL;top0+=(q-top0)*(1-Math.exp(-dt*(run2<500?60:1.5)));o=hills(FQ,ac.sampleRate/an.fftSize,N,top0)}
+  for(let i=0;i<N;i++){const u=on?Math.min(1,Math.max(.03,o[i])):wait?murmur(i,t):0,k=u-V[i];V[i]+=k*(1-Math.exp(-dt/(k>0?.018:.15)))}
+  bass=on?V.slice(Math.floor(N*.1),Math.ceil(N*.28)).reduce((a,v)=>a+v,0)/N/.18:bass*.94}
 function drawBars(){const{N,p,R,m,strip,s}=G,w=bc.width,h=bc.height,lo=s&&!s.flip?m*.6:0,H=R*p+2*m;bg.clearRect(0,0,w,h);
   for(let i=0;i<N;i++){const x=i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
     if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}}
