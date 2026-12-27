@@ -63,7 +63,7 @@ For full screen, use the button in the player, press F or double-click. Safari o
 
 To play your own music, press the note button in the player or drop audio files on it. MP3, WAV, M4A, FLAC and Ogg work in current browsers. The first file replaces the music of the open track, and more files go to the tracks after it. The files stay in your browser and are gone after a reload.
 
-To change a demo, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, chords, drums and tune are written there as text. To replace a demo with a finished song, put the file in `tracks/` and add its name to the track, such as `file:'tracks/7.mp3'`. The page must run from a web server for this. If the file is missing, the demo plays.
+To change a demo, edit `TRACKS` in `index.html`: its title, trolleybus, tempo, chords, drums and tune are written there as text. To replace a demo with a finished song, put the file in `tracks/` and add its name to the track, such as `file:'tracks/7.mp3'`. The page must run from a web server for this. If the file is missing, the demo plays. On Cloudflare Pages, each file must be 25 MB or smaller, so use MP3 or M4A for full songs.
 
 ## Display technology
 
