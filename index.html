@@ -2373,9 +2373,9 @@ const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split(
 const ink=(L,s,a,b)=>{let l=1e9,e=-1,t=1e9,d=-1;for(let x=a;x<=b;x++)for(let y=0;y<s.r;y++)if(L.m.d[y*s.c+x]){if(x<l)l=x;e=Math.max(e,x);if(y<t)t=y;d=Math.max(d,y)}return e<0?null:[l,t,e+1,d+1]};
 let plate=null;const measure=()=>{const s=by(T.s),g=VID.geo(s),box=q=>q&&{x:g.ox+q[0]*s.px,y:g.oy+q[1]*s.py,w:(q[2]-q[0])*s.px,h:(q[3]-q[1])*s.py},text=L=>L.rolls.length?[L.x0,0,L.x1+1,s.r]:ink(L,s,L.x0,L.x1),all=shots.map(q=>VID.lay(T.s,q.v,q.sc)),n=s.num,q=all.map(text).filter(Boolean),I=all.find(L=>ink(L,s,L.x1+1,s.c-1));
   const t0=Math.min(...q.map(e=>e[1])),t1=Math.max(...q.map(e=>e[3]));
-  plate={s,g,all,box,text,t0,t1,I,no:n?{x:g.nx,y:g.ny,w:n.c*n.px,h:n.r*n.py}:box(ink(all[0],s,0,all[0].x0-1)),ic:I&&box(ink(I,s,I.x1+1,s.c-1)),tw:Math.max(...q.map(e=>e[2]-e[0]))*s.px,tn:Math.min(...q.map(e=>e[2]-e[0]))*s.px,th:(t1-t0)*s.py}};
-/* always one row. It shrinks until the widest text fits in the middle, between the number and the icon */
-let BW2=2500,sf=.57,zr=0;const GAP=54;const ratio=()=>{if(!T.s)return BW2/BH;const{g,no,ic,tw}=plate;zr=Math.min(sf/g.w,1/(ic?tw+2*(Math.max(no.w,ic.w)+GAP):no.w+GAP+tw+20));return 1/(zr*g.h)};
+  plate={s,g,all,box,text,t0,t1,I,no:n?{x:g.nx,y:g.ny,w:n.c*n.px,h:n.r*n.py}:box(ink(all[0],s,0,all[0].x0-1)),ic:I&&box(ink(I,s,I.x1+1,s.c-1)),tw:Math.max(...q.map(e=>e[2]-e[0]))*s.px,th:(t1-t0)*s.py}};
+/* always one row, from the left end of the bars to the right end. It shrinks until the widest text fits */
+let BW2=2500,sf=.57,zr=0;const GAP=54;const ratio=()=>{if(!T.s)return BW2/BH;const{g,no,ic,tw}=plate;zr=Math.min(sf/g.w,1/(ic?no.w+tw+ic.w+2*GAP:no.w+GAP+tw));return 1/(zr*g.h)};
 const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
 const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();if(T.s)mark=''};
 let mark='';
@@ -2411,14 +2411,14 @@ function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   const sk=T.n+w;if(fixed.k!==sk){fixed={k:sk};for(const[n,l]of[['no',all[0]],['ic',I]])if(l){const f=VID.paint(T.s,l,w,{col:TCOL.T,slot:'pl'+n,bare:1});fixed[n]=f}}
   const put=(im,b,x,y)=>pen.drawImage(im,b.x*z-glow,b.y*z-glow,b.w*z+2*glow,b.h*z+2*glow,Math.round(x)-glow,Math.round(y)-glow,b.w*z+2*glow,b.h*z+2*glow);
   const e=text(L),tb=e&&{x:g.ox+e[0]*s.px,y:g.oy+t0*s.py,w:(e[2]-e[0])*s.px,h:th},mid=(H-g.h*z)/2;
-  /* with an icon: number and icon at the ends of the bars, text in the middle. Without one: number and text stand together in the middle. A sign with one very short text centres each text on its own, or that text would leave a hole */
-  const tw=(tb?tb.w:0)*z,room=plate.tn<plate.tw*.4&&tb?tw:plate.tw*z,nx=ic?0:(W-(no.w+GAP)*z-room)/2,tx=ic?(W-tw)/2:nx+(no.w+GAP)*z+(room-tw)/2;
-  put(fixed.no,no,nx,mid+no.y*z);if(ic)put(fixed.ic,ic,W-ic.w*z,mid+ic.y*z);if(tb)put(c,tb,tx,mid+tb.y*z)}
+  /* the number stands at the left end of the bars. The icon stands at the right end, with the text halfway between the two. Without an icon, the text itself ends at the right end */
+  const tw=(tb?tb.w:0)*z,tx=ic?(no.w*z+W-ic.w*z-tw)/2:W-tw;
+  put(fixed.no,no,0,mid+no.y*z);if(ic)put(fixed.ic,ic,W-ic.w*z,mid+ic.y*z);if(tb)put(c,tb,tx,mid+tb.y*z)}
 let fixed={};
 
 /* the bars. One low, wide panel. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
 const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=.6,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:.84;BW2=wide?2000:1300;if(T.s)measure();const rt=ratio(),br=wide?5.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:1;BW2=wide?2000:1300;if(T.s)measure();const rt=ratio(),br=wide?5.4:2.3; // both panels share one width with wide margins, and the pair always fits the window
   const r=Math.floor(Math.min(wide?Math.max(innerWidth*.76,Math.min(innerWidth-64,680)):innerWidth-32,1520,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
   sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
   const N=wide?72:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
