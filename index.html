@@ -2220,10 +2220,10 @@ const TRACKS=[
  {n:'19',t:'Pašilaičiai–Saulėtekis',m:'trollino15',s:'t215',bpm:138,root:40,sc:'min',pr:[0,5,2,6],form:'iaaabbddddrrbbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x.x.x.x.x.x.x.x.',b:'.111.111.111.111',bt:'saw',ch:'super',ar:'0241',tune:'7-4-7-9-8-7-5-4-6-4-6-9-8-6-5-4-',ld:'saw'},
  {n:'20',t:'Žirmūnai–Stotis',m:'trollino18',s:'t418',bpm:124,root:43,sc:'maj',pr:[3,4,5,0],form:'iaabddddrrbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x..xx..xx..xx..x',b:'1..1.8..1..1.5.8',bt:'saw',ch:'stab',cr:'x.x..x.x..x.x..x',tune:'4.4.5.4.6.6.7.6.7.7.9.7.4.2.1.0-',ld:'square'},
  {n:'21',t:'Antakalnis–Žirmūnai',m:'14tr',s:'',bpm:138,root:50,sc:'min',pr:[0,0,5,6],form:'iaaabddddrrbddddoo',k:'x.....x...x.....x..x......x.....',c:'....x.......x..x....x.......x...',cl:'snare',g:'.......x.x....x.',h:'x.x.x.x.x.x.x.x.',b:'1..1..1.....8.1.',bt:'reese',ch:'piano',cr:'x..x..x...x.x...',tune:'0--0--4-0--0--6-5--5--4-6--6--8-',ld:'saw'}];
-TRACKS.push({...TRACKS.find(T=>T.n==='19'),n:'egotrip',t:'EGOTRIP',m:'',s:'',as:'19',logo:1}); // no route and no sign: a logo in 3D. Until it has its own song it borrows the music of track 19
+TRACKS.push({...TRACKS.find(T=>T.n==='19'),n:'egotrip',t:'EGOTRIP',song:'Etatinis tinderinis',m:'',s:'',as:'19',logo:1}); // no route and no sign: a logo in 3D. Until it has its own song it borrows the music of track 19
 const TID=T=>T.logo?T.n:'t'+T.n,TNAME=T=>T.logo?T.t:`T${T.n} ${T.t}`;
 /* ---------- EGOTRIP: a logo in place of a sign. The letters are drawn here on a square of 1000: every corner is x, y and how round it is.
-   The word lies on its back under the edge of the window, comes up in chrome like the title of an old American news show, and stands up under the bars. It never crosses them. Every pose follows from the time alone ---------- */
+   The word comes up from the bottom of the window in chrome, nearly as wide as the window, with a light that runs over it. Then it shrinks into its place under the bars. It leaves the same way and fades out. Every pose follows from the time alone ---------- */
 const EGO=(()=>{
 const SLANT=.15,CAPS=[
   [960,[[0,0,100],[960,0,62],[960,262,62],[0,262,62]],[[0,369,62],[900,369,62],[900,631,62],[290,631,45],[290,738,45],[960,738,62],[960,1000,62],[0,1000,150]]],
@@ -2262,33 +2262,41 @@ layout(location=0)in vec3 P;layout(location=1)in vec3 N;layout(location=2)in flo
 void main(){f=F;p=R*P*S+T;n=R*N;float w=(D-p.z)/D;gl_Position=vec4((V.x*w+p.x)*2./V.z-w,w-(V.y*w-p.y)*2./V.w,w-.05,w);}`;
 /* polished steel in a dark studio: stripes of light slide over it as it turns. When the word has landed, its front is lit white */
 const FSH=`#version 300 es
-precision highp float;in vec3 p,n;in float f;out vec4 O;uniform float D,r,white,share,kick,grain;uniform vec4 V,star;
+precision highp float;in vec3 p,n;in float f;out vec4 O;uniform float D,r,white,share,kick,grain,shine,run,fade;uniform vec4 V,star;
 float band(float x,float a,float b){return smoothstep(a,a+.05,x)*smoothstep(b+.05,b,x);}
 vec3 room(vec3 d){float x=d.x*1.7+d.y*.55,s=.55*sin(x*4.3+.6)+.3*sin(x*10.7+1.9)+.2*sin(x*23.+d.y*3.);float c=.05+.95*smoothstep(-.12,.4,s);c*=mix(.5,1.,smoothstep(-.7,.35,d.y));c+=.8*band(d.y,.28,.5)*smoothstep(-.6,.5,d.x);c=mix(c,.03,band(d.y,-.12,.02)*.7);return c*mix(vec3(.80,.87,1.),vec3(1.,.985,.96),clamp(c,0.,1.));}
-void main(){if(star.z>0.){vec2 q=(gl_FragCoord.xy-star.xy)/star.z;float a=length(q),k=exp(-a*a*90.)+.5*exp(-a*9.)+.75*exp(-abs(q.y)*70.-abs(q.x)*3.6)+.4*exp(-abs(q.x)*70.-abs(q.y)*7.);k*=star.w*smoothstep(1.,.55,a);O=vec4(vec3(1.,.99,.97)*k,min(k,1.));return;}
+void main(){if(star.z<0.){vec2 q=(gl_FragCoord.xy-star.xy)/-star.z;float k=(.5*exp(-q.x*q.x*5.-q.y*7.)+.9*exp(-q.x*q.x*9.-q.y*60.))*star.w*smoothstep(1.,.6,length(q));k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;O=vec4(vec3(.93,.96,1.)*k,0.);return;}if(star.z>0.){vec2 q=(gl_FragCoord.xy-star.xy)/star.z;float a=length(q),k=exp(-a*a*90.)+.5*exp(-a*9.)+.75*exp(-abs(q.y)*70.-abs(q.x)*3.6)+.4*exp(-abs(q.x)*70.-abs(q.y)*7.);k*=star.w*smoothstep(1.,.55,a);O=vec4(vec3(1.,.99,.97)*k,min(k,1.));return;}
  vec3 m=normalize(n),v=normalize(vec3(0.,0.,D)-p);if(dot(m,v)<0.)m=-m;vec3 e=reflect(-v,m);vec3 c=room(normalize(e+p*(1.05/r)));c+=pow(max(dot(e,normalize(vec3(.35,.62,.7))),0.),60.)*.9;
- float side=1.-abs(m.z);c*=mix(1.,.36+.5*kick,white*side);c=mix(c,vec3(.965)+.035*c,white*max(f,.9*smoothstep(.45,.95,n.z))*.97);float a=(fract(sin(dot(gl_FragCoord.xy+grain,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;O=vec4(sqrt(min(c,vec3(1.)))*share+a,share+a);}`;
+ float side=1.-abs(m.z);c*=mix(1.,.36+.5*kick,white*side);c=mix(c,vec3(.965)+.035*c,white*max(f,.9*smoothstep(.45,.95,n.z))*.97);float b=(p.x+p.y*.5)/r-run;c+=shine*(1.5*exp(-b*b*90.)+.35*exp(-b*b*9.));float a=(fract(sin(dot(gl_FragCoord.xy+grain,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;O=vec4(sqrt(min(c,vec3(1.)))*share*fade+a*fade,(share+a)*fade);}`;
 const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),calm=p=>p<=0?0:1-Math.exp(-7*p)*(1+7*p),swing=p=>p<=0?0:1-Math.exp(-5.2*p)*(Math.cos(4.6*p)+5.2/4.6*Math.sin(4.6*p));
-/* where EGOTRIP is at u seconds after it started to come in, and v seconds after it started to leave (v<0: it stays). low: 1 is under the edge of the window, 0 is its place */
-const IN=[1.5,1.1],LAND=[.58,.4],OUT=.5,pose=(u,v)=>{const s=1-swing((u-.03)/.82);
-  let low=1-calm(u/.74),zoom=1+.45*low,yaw=.62*s+.17*Math.cos((u-1)*.5)*calm(u/2.4),pitch=-1.2*s+.085+.03*Math.sin(u*.7),roll=-.2*s,white=calm((u-.3)/.55),glint=u<LAND[0]?0:Math.min(1,(u-LAND[0])/.1)*Math.exp(-Math.max(0,u-LAND[0]-.1)*3);
-  if(v>0){const e=(v/OUT)**2.2;low+=e;zoom+=.3*e;yaw-=.4*e;pitch-=.95*e;roll+=.14*e;white*=1-calm(v/OUT*.9);glint=0}
-  return{low,zoom,yaw,pitch,roll,white,glint}};
-/* how bright a flat word is at the same times. "oft joy" fades in while its letters close up */
-const lit=(u,v)=>calm(u/.95)*(1-calm(v/.45)),flat=new Path2D(d.join('')),low=LOW.map(l=>[l[0],new Path2D(l[1])]),tight=u=>{const p=new Path2D,g=46*(1-calm(u/1.25));low.forEach(([x,l],i)=>p.addPath(l,{a:1,b:0,c:0,d:1,e:x+g*(i-2.5),f:0}));return p};
+/* where EGOTRIP is at u seconds after it started to come in, and v seconds after it started to leave (v<0: it stays). big: how large it is near the bottom. low: 1 is under the edge of the window, 0 is its place, and it fades out at end. shine: how strong the light is, run: where it is on the word */
+const IN=[1.9,1.9],LAND=[.78,.6],OUT=[.8,.75],pose=(u,v,big,end)=>{const s=1-swing((u-.1)/1),q=1-calm((u-.16)/.92);
+  let low=1-calm(u/.86),zoom=1+(big-1)*q,yaw=.42*s+.17*Math.cos((u-1)*.5)*calm(u/2.4),pitch=-.7*s+.085+.03*Math.sin(u*.7),roll=-.1*s,white=calm((u-.45)/.6),glint=u<LAND[0]?0:Math.min(1,(u-LAND[0])/.1)*Math.exp(-Math.max(0,u-LAND[0]-.1)*3),shine=1-calm((u-.35)/.7),run=-.75+1.5*cl((u-.12)/.75),fade=1,glow=cl(u/.12)*(1-calm((u-.12)/.75));
+  if(v>0){const p=cl(v/OUT[0]),e=p*p*(3-2*p)*(.45+.55*p);low+=end*e;zoom+=(big-1)*e;yaw-=.3*e;pitch-=.4*e;roll+=.07*e;white*=1-.45*calm(p);glint=0;shine=calm(p*1.3);run=-.75+1.5*cl((p-.2)/.75);fade=(1-cl((p-.55)/.45))**1.6;glow=calm((p-.15)/.7)*(1-calm((p-.55)/.55))}
+  return{low,zoom,yaw,pitch,roll,white,glint,shine,run,fade,glow}};
+/* the second text: "oft joy" stands up letter by letter, slides left, and the title of the song comes out from behind it. Both leave upwards. em: size of the font in pixels, max: the room there is */
+const flat=new Path2D(d.join('')),low=LOW.map(l=>[l[0],new Path2D(l[1])]),lit=(u,v)=>calm(u/.95)*(1-calm(v/.45)),FONT='Helvetica Neue,Helvetica,Arial,sans-serif',
+line=(g,title,u,v,x,y,em,max,still)=>{g.font=`400 100px ${FONT}`;const A=27.05,B=30,part=i=>g.measureText(title.slice(0,i)).width-i*1.2,T=part(title.length),full=A*10+B+T,k=Math.min(em/100,max/full),slide=still?1:calm((u-.5)/.9),left=x-(A*10+(B+T)*slide)*k/2,gone=i=>v>0&&!still?cl((v-i*.011)/.36)**2.2*1.15:0,up=(a,i)=>still?0:(1-swing((u-a)/.62))*1.05-gone(i);
+  g.save();g.globalAlpha=still?1-calm(v/.45):1;g.setTransform(k,0,0,k,left,y+26.6*k);g.beginPath();g.rect(-20,-88,full+60,113);g.clip();
+  low.forEach(([a,p],i)=>{const n=up(i*.055,i);if(Math.abs(n)>=1.05)return;g.save();g.translate(a*.1,n*100);g.rotate(n*.16);g.scale(.1,.1);g.fill(p);g.restore()});
+  if(slide>0){g.beginPath();g.rect(A*10+4,-88,(B+T)*slide+20,113);g.clip();g.globalAlpha*=.72;const from=A*10+B-(B+T)*(1-slide)*.35;[...title].forEach((c,i)=>{const n=up(.55+i*.022,i+6);if(Math.abs(n)<1.05)g.fillText(c,from+part(i),n*100)})}
+  g.restore()};
 class Show{
   constructor(c){const g=this.g=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});if(!g)throw Error('no WebGL');this.c=c;this.most=12;const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,VSH));g.attachShader(p,sh(g.FRAGMENT_SHADER,FSH));g.linkProgram(p);g.useProgram(p);const u={};this.u=n=>u[n]??=g.getUniformLocation(p,n);
     const vao=m=>{const a=g.createVertexArray();g.bindVertexArray(a);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,m,g.STATIC_DRAW);[[0,3,0],[1,3,12],[2,1,24]].forEach(([l,n,o])=>{g.enableVertexAttribArray(l);g.vertexAttribPointer(l,n,g.FLOAT,false,28,o)});return{a,n:m.length/7,w:Math.max(...m.filter((_,i)=>i%7===0))}};
     this.w=vao(solid(word()));this.q=vao(new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1].flatMap((_,i,a)=>i%2?[]:[a[i],a[i+1],0,0,0,1,0])));g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL)}
   clear(){const g=this.g;g.viewport(0,0,this.c.width,this.c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)}
   /* at: x and y of the middle of the word at rest, cap: height of a capital, all in pixels of the canvas. A fast move is drawn as up to 12 moments in one picture, as a film camera sees it */
-  draw(t,v,at,cap,kick=0){const g=this.g,u=this.u,w=this.w,W=this.c.width,H=this.c.height,D=cap*17,far=w.w*cap,drop=(H-at[1])/1.3+cap*1.6;this.clear();if(t<=0||v>=OUT)return;g.uniform1f(u('D'),D);g.uniform1f(u('r'),cap*6.7);g.uniform1f(u('kick'),kick);g.uniform4f(u('star'),0,0,0,0);g.uniform4f(u('V'),at[0],at[1],W,H);g.uniform1f(u('S'),cap);
-    const film=.01,back=x=>pose(t-x,v>0?Math.max(1e-4,v-x):v),o=back(0),b=back(film),step=Math.abs(o.low-b.low)*drop*o.zoom+Math.abs(o.zoom-b.zoom)*far+(Math.abs(o.roll-b.roll)+Math.abs(o.yaw-b.yaw)*.4)*far*o.zoom+Math.abs(o.pitch-b.pitch)*cap,n=t<IN[0]||v>0?Math.max(1,Math.min(Math.round(this.most),Math.ceil(step/(cap*.02)))):1;
-    g.bindVertexArray(w.a);for(let j=0;j<n;j++){const o=back(j*film/n),[a,b,c,d,e,f]=[o.yaw,o.pitch,o.roll].flatMap(x=>[Math.cos(x),Math.sin(x)]);
-      g.uniformMatrix3fv(u('R'),false,[a*e+b*d*f,c*f,-b*e+a*d*f,-a*f+b*d*e,c*e,b*f+a*d*e,b*c,-d,a*c]);g.uniform3f(u('T'),0,-drop*o.low,D*(1-1/o.zoom));g.uniform1f(u('white'),o.white);
-      g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(u('share'),1/n);g.uniform1f(u('grain'),j*7.3);if(n>1){g.disable(g.BLEND);g.colorMask(false,false,false,false);g.drawArrays(g.TRIANGLES,0,w.n);g.colorMask(true,true,true,true);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE)}else g.disable(g.BLEND);g.drawArrays(g.TRIANGLES,0,w.n)}
-    if(o.glint>.01){const x=at[0]+far*.985,y=at[1]-.47*cap,z=cap*2.6;g.uniform4f(u('star'),x,H-y,z,o.glint);g.uniformMatrix3fv(u('R'),false,[1,0,0,0,1,0,0,0,1]);g.uniform4f(u('V'),x,y,W,H);g.uniform3f(u('T'),0,0,0);g.uniform1f(u('S'),z);g.bindVertexArray(this.q.a);g.disable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLES,0,6);g.enable(g.DEPTH_TEST)}}}
-return{svg,Show,IN,LAND,W,lit,flat,tight}})();
+  draw(t,v,at,cap,kick=0){const g=this.g,u=this.u,w=this.w,W=this.c.width,H=this.c.height,D=cap*17,far=w.w*cap,big=Math.max(1.35,W*.46/far),drop=H-at[1]+(big*.5+1)*cap,end=Math.max(big*.75*cap,H-at[1]-big*.7*cap)/drop;this.clear();if(t<=0||v>=OUT[0])return;
+    const film=.01,back=x=>pose(t-x,v>0?Math.max(1e-4,v-x):v,big,end),o=back(0),b=back(film),quad=(x,y,z,S,a)=>{g.uniform4f(u('star'),x,H-y,z,a);g.uniformMatrix3fv(u('R'),false,[1,0,0,0,1,0,0,0,1]);g.uniform4f(u('V'),x,y,W,H);g.uniform3f(u('T'),0,0,0);g.uniform1f(u('S'),S);g.bindVertexArray(this.q.a);g.disable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLES,0,6);g.enable(g.DEPTH_TEST)};
+    const step=Math.abs(o.low-b.low)*drop+Math.abs(o.zoom-b.zoom)*far+(Math.abs(o.roll-b.roll)+Math.abs(o.yaw-b.yaw)*.4)*far*o.zoom+Math.abs(o.pitch-b.pitch)*cap,n=t<IN[0]||v>0?Math.max(1,Math.min(Math.round(this.most),Math.ceil(step/(cap*.02)))):1;
+    g.uniform1f(u('D'),D);g.uniform1f(u('r'),cap*6.7);g.uniform1f(u('kick'),kick);if(o.glow>.004)quad(W/2,H,-W*.6,W*.6,o.glow);
+    g.uniform4f(u('star'),0,0,0,0);g.uniform4f(u('V'),at[0],at[1],W,H);g.uniform1f(u('S'),cap);g.bindVertexArray(w.a);
+    for(let j=0;j<n;j++){const o=back(j*film/n),[a,b,c,d,e,f]=[o.yaw,o.pitch,o.roll].flatMap(x=>[Math.cos(x),Math.sin(x)]);
+      g.uniformMatrix3fv(u('R'),false,[a*e+b*d*f,c*f,-b*e+a*d*f,-a*f+b*d*e,c*e,b*f+a*d*e,b*c,-d,a*c]);g.uniform3f(u('T'),0,-drop*o.low/o.zoom,D*(1-1/o.zoom));for(const q of['white','shine','run','fade'])g.uniform1f(u(q),o[q]);
+      g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(u('share'),1/n);g.uniform1f(u('grain'),j*7.3);g.disable(g.BLEND);g.colorMask(false,false,false,false);g.drawArrays(g.TRIANGLES,0,w.n);g.colorMask(true,true,true,true);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.drawArrays(g.TRIANGLES,0,w.n)}
+    if(o.glint>.01)quad(at[0]+far*.985,at[1]-.47*cap,cap*2.6,cap*2.6,o.glint)}}
+return{svg,Show,IN,LAND,OUT,W,lit,flat,line}})();
 const SCN={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10]};
 const songLen=T=>T.form.length*8*60/T.bpm+2;
 function song(T){
@@ -2438,7 +2446,7 @@ const clockface=()=>{const q=pos(),l=len(T),r=$('#pR');r.value=q;if(!T.logo)r.st
 let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
 const sg=$('#pSign'),pen=sg.getContext('2d');
 const way=T=>(ROUTES.find(q=>q[4]==='T'&&q[0]===T.n&&T.t.startsWith(q[3])&&T.t.endsWith(q[1]))||[,,''])[2].split(' – ').filter(q=>!T.t.includes(q)).join(' – '); // the places on the way, for the painted board
-const plan=()=>{if(T.logo){shots=[{v:{a:'EGOTRIP'},sc:{},ms:7400},{v:{a:'oft joy'},sc:{},ms:5200}];return}const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{under:1,y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{under:1},ms:5000};
+const plan=()=>{if(T.logo){shots=[{v:{a:'EGOTRIP'},sc:{},ms:7400},{v:{a:'oft joy',b:T.song},sc:{},ms:6400}];return}const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{under:1,y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{under:1},ms:5000};
   if(!s){if(T.x)end.v.a+=' '+T.x;shots=[{v:{n:T.n,a:up(T.t),b:T.w||way(T)},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
   if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
@@ -2475,8 +2483,8 @@ function turnBoard(t,W,H){let u=turn?(t-turn.t)/1350:9; // the whole turn takes 
   lit(lightF,cs-.58*sn,0,0);lit(lightB,-cs+.58*sn,.5*hump(a,100,184),(a-100)/80*150-25);
   edges[0].style.filter=`brightness(${Math.max(.12,.5*cs+.9*sn)})`;edges[1].style.filter=`brightness(${Math.max(.12,-.5*cs)})`;
   if(!turn.puff&&u>.24){turn.puff=1;const b=turn.box,cy=b.top+h/2;for(const q of dust){const X=q.x*innerWidth,Y=q.y*innerHeight,k=Math.exp(-(((Y-cy)/(h*2.2))**2))*(X>b.left-60&&X<b.right+60?1:0);if(k>.02){q.vy=(Y<cy?-1:1)*k*(.1+.25*q.z);q.vx=(X/innerWidth-.5)*k*.16}}}} // the board pushes the air
-/* EGOTRIP in 3D comes up from the bottom of the window, in front of everything. "oft joy" is flat, on the canvas of the sign. Each word lands on the first beat of a bar */
-const eg=$('#pEgo'),WAIT=[.12,.3];let show=null,born=[0,0],was3='',was2='';
+/* EGOTRIP in 3D comes up from the bottom of the window, in front of everything. The line with "oft joy" and the title is flat, on the canvas of the sign. Each word lands on the first beat of a bar */
+const eg=$('#pEgo'),WAIT=[.3,.5];let show=null,born=[0,0],was3='',was2='';
 eg.addEventListener('webglcontextlost',e=>{e.preventDefault();show=null});eg.addEventListener('webglcontextrestored',()=>{show=null;was3=''});
 function fly(t,dt){if(t>due){const n=1-si,bar=T.mine||T.file?0:240/T.bpm;if(!bar||!src||(pos()+WAIT[n]+EGO.LAND[n])%bar<.05||t>due+bar*1000){go(n,t);born[n]=t+WAIT[n]*1000}}
   if(turn&&t>born[si]+EGO.IN[si]*1000)turn=null;
@@ -2484,8 +2492,9 @@ function fly(t,dt){if(t>due){const n=1-si,bar=T.mine||T.file?0:240/T.bpm;if(!bar
   const W=eg.width,H=eg.height,k=W/innerWidth,b=slab.getBoundingClientRect(),cap=b.width*(innerWidth>700?.088:.131)*k,at=q=>[(t-born[q])/1000,q===si?-1:turn&&turn.old===q?Math.max(1e-4,(t-turn.t)/1000):9],[u0,v0]=at(0),[u1,v1]=at(1);
   if(show){if(turn&&dt>.024)show.most=Math.max(3,show.most-.25); // a slow device draws fewer moments
     const key=v0>=9?'none':[t,W,H,b.top,Math.round(bass*40)].join();if(key!==was3){was3=key;show.draw(still.matches?5:u0,v0,[(b.left+b.width/2)*k,(b.top+b.height/2)*k],cap,Math.min(1,bass))}}
-  const w=sg.width,h=sg.height,z=cap*w/(b.width*k),f=[show?0:EGO.lit(u0,v0),EGO.lit(u1,v1)],key=[w,h,...f.map(a=>a.toFixed(3)),f[1]?Math.min(u1,EGO.IN[1]):0].join();if(key===was2)return;was2=key;
-  pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,w,h);pen.fillStyle='#fff';f.forEach((a,i)=>{if(a<.002)return;const c=z*(i?.00104:.001);pen.globalAlpha=a;pen.setTransform(c,0,0,c,w/2-(i?1365:EGO.W/2)*c,h/2+(i?266:-500)*c);pen.fill(i?EGO.tight(still.matches?9:u1):EGO.flat,i?'nonzero':'evenodd')});pen.globalAlpha=1;pen.setTransform(1,0,0,1,0,0)}
+  const w=sg.width,h=sg.height,z=cap*w/(b.width*k),a=show?0:EGO.lit(u0,v0),on=u1>0&&v1<EGO.OUT[1],key=[w,h,a.toFixed(3),on&&Math.min(u1,EGO.IN[1]),on&&v1].join();if(key===was2)return;was2=key;
+  pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,w,h);pen.fillStyle='#fff';if(a>.002){const c=z*.001;pen.globalAlpha=a;pen.setTransform(c,0,0,c,w/2-EGO.W/2*c,h/2-500*c);pen.fill(EGO.flat,'evenodd');pen.globalAlpha=1;pen.setTransform(1,0,0,1,0,0)}
+  if(on)EGO.line(pen,T.song,u1,v1,w/2,h/2,z*.68,w*.96,still.matches)}
 function drawSign(t,dt){if(T.logo)return fly(t,dt);if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   if(!s)return turnBoard(t,W,H);if(slab.className)flat();
   let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(x<L.x0||(ph?x<e:x>=e))?1:0}}} // flip-dots clear and write from left to right; the number stays
@@ -2578,7 +2587,7 @@ d.addEventListener('close',()=>{close();if(/^#tracks\//.test(location.hash)){if(
 $('#pX').onclick=()=>d.close();$('#pP').onclick=()=>{if(!buf){audio();want=!want;face()}else src?stop():play()};$('#pB').onclick=()=>pos()>3?seek(0):open(near(T,-1),1);$('#pN').onclick=()=>open(near(T,1),1);$('#pR').oninput=e=>seek(+e.target.value);
 /* your own files, from the button or dropped on the player: the first replaces the music of this track, the others the tracks after it. They stay in this browser tab */
 let hint=0;const take=async list=>{const fs=[...list].filter(f=>/^audio\//.test(f.type)||MIME.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).slice(0,TRACKS.length),bad=[...list].filter(f=>!fs.includes(f)).map(f=>f.name),at=T;let k=0;
-  for(const f of fs){const url=URL.createObjectURL(f);try{const l=await probe(url),N=near(at,k++);if(N.mine)URL.revokeObjectURL(N.mine);N.mine=url;N.len=l;kept.delete(N.n);const li=$('#tl').children[TRACKS.indexOf(N)];if(li)li.querySelector('time').textContent=mmss(l)}catch(e){URL.revokeObjectURL(url);bad.push(f.name)}}
+  for(const f of fs){const url=URL.createObjectURL(f);try{const l=await probe(url),N=near(at,k++);if(N.mine)URL.revokeObjectURL(N.mine);N.mine=url;if(N.logo)N.song=f.name.replace(/\.\w+$/,'').slice(0,48);N.len=l;kept.delete(N.n);const li=$('#tl').children[TRACKS.indexOf(N)];if(li)li.querySelector('time').textContent=mmss(l)}catch(e){URL.revokeObjectURL(url);bad.push(f.name)}}
   if(k&&d.open)await open(at,1);if(bad.length){const s=$('#pS'),was=s.textContent;s.classList.add('bad');s.textContent=`This browser cannot play ${bad.join(', ')}. Try MP3, WAV, M4A or FLAC.`;clearTimeout(hint);hint=setTimeout(()=>{if(s.textContent.startsWith('This browser cannot play')){s.classList.remove('bad');s.textContent=was}},7000)}};
 $('#pO').onclick=()=>{audio();$('#pF').click()};$('#pF').onchange=e=>{const l=[...e.target.files];e.target.value='';if(l.length)take(l)};
 {const has=e=>e.dataTransfer?.types.includes('Files');d.addEventListener('dragover',e=>{if(has(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';d.classList.add('drop')}});d.addEventListener('dragleave',e=>{if(!d.contains(e.relatedTarget))d.classList.remove('drop')});d.addEventListener('drop',e=>{d.classList.remove('drop');if(has(e)){e.preventDefault();audio();take(e.dataTransfer.files)}})}

@@ -57,7 +57,7 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 [Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 17 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars use the same dots as the sign of that trolleybus. The sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
 
-The last track, EGOTRIP, has no route and no sign. Its logo is an SVG outline that the page turns into 3D letters with WebGL. It has solid white bars and a progress line that stays visible. Until it has its own song, it plays the demo of track 19.
+The last track, EGOTRIP, has no route and no sign. Its logo is an SVG outline that the page turns into 3D letters with WebGL. It has solid white bars and a progress line that stays visible. The logo takes turns with a line of text: oft joy and the name of the song, which is `song` in `TRACKS`. Until it has its own song, it plays the demo of track 19.
 
 Keys: Space pauses, the left and right arrows move 5 seconds, the up and down arrows change the volume, M mutes, and Cmd or Ctrl with `>` or `<` changes the track.
 
