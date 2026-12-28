@@ -1,6 +1,6 @@
 # Vilnius ant ratų: destination displays and trolleybuses
 
-An album website about Vilnius buses and trolleybuses. Write on their destination signs, turn seven trolleybuses in 3D, visit the museum and play 16 tracks by oft joy.
+An album website about Vilnius buses and trolleybuses. Write on their destination signs, turn seven trolleybuses in 3D, visit the museum and play 17 tracks by oft joy.
 
 Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` and open it in a browser. It works offline.
 
@@ -28,7 +28,7 @@ The sources are behind the "Sources" button at the bottom of the page.
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
 - Edit one sign at a time: front, side, rear and inside. The older signs are there too.
 - Make a one-minute music video of any route.
-- Play the tracklist: 16 tracks named after trolleybus routes, each with its own trolleybus and sign.
+- Play the tracklist: 16 tracks named after trolleybus routes, each with its own trolleybus and sign, and EGOTRIP with a 3D logo.
 
 ## Trolleybuses
 
@@ -55,7 +55,9 @@ To make your own, press "Make a video", then "Download MP4". It needs a current 
 
 ## Tracklist
 
-[Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 16 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars use the same dots as the sign of that trolleybus. The sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
+[Vilnius ant ratų](https://vilnius.oftjoy.com/#tracks) has 17 tracks, all made by oft joy. The music on the page is a demo that the browser writes itself. The bars use the same dots as the sign of that trolleybus. The sign takes turns between the destination, the texts that the real sign can show, and the name of the album. The old Škodas have a painted board, so their bars are painted too.
+
+The last track, EGOTRIP, has no route and no sign. Its logo is an SVG outline that the page turns into 3D letters with WebGL. It has solid white bars and a progress line that stays visible. Until it has its own song, it plays the demo of track 19.
 
 Keys: Space pauses, the left and right arrows move 5 seconds, the up and down arrows change the volume, M mutes, and Cmd or Ctrl with `>` or `<` changes the track.
 

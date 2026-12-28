@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vilnius ant ratų: destination displays and trolleybuses</title>
-<meta name="description" content="Type any text on the signs of Vilnius buses and trolleybuses, turn seven trolleybuses in 3D, and play 16 tracks named after trolleybus routes.">
+<meta name="description" content="Type any text on the signs of Vilnius buses and trolleybuses, turn seven trolleybuses in 3D, and play 17 tracks by oft joy.">
 <meta name="theme-color" content="#cdd9e6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -149,6 +149,7 @@ section.part{padding-top:clamp(52px,7vw,92px)}
 .block .live{position:relative;z-index:1}.block canvas{display:block;width:100%}.block>canvas.live{width:min(100%,250px)}.block .field{color:inherit}.block .field input[type=text]{background:#26282d;color:#f4f2ea;caret-color:#ffd21f}.block .field input:focus{box-shadow:inset 0 0 0 2px #ffd21f}.block .field input::placeholder{color:#a9acb4}
 @media(hover:hover) and (pointer:fine){.block:has(h2 a:hover) h2 svg{transform:translateX(6px)}}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nums a{display:grid;place-items:center;min-height:52px;border-radius:12px;background:#fff;color:#b9141c;font:700 26px/1 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;box-shadow:0 0 0 1px rgb(90 60 40/.1);touch-action:manipulation;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--out)}.nums a:active{transform:scale(.96)}.nums a:focus-visible{outline-color:#171d3f}
+.nums svg{height:24px;width:auto;max-width:86%}.nums a:has(svg){grid-column:1/-1}
 @media(hover:hover) and (pointer:fine){.nums a:hover{background:#cf1720;color:#fff}}
 .parade{--m:clamp(17px,2.9vw,38px);position:relative;margin:0 -28px -28px;height:calc(6.14*var(--m));overflow:hidden;pointer-events:none}.parade::before,.parade::after,.road::before,.road::after{content:"";position:absolute;left:0;right:0;height:2px;background:#fff;opacity:.85}.parade::before,.road::before{top:calc(.3*var(--m) - 1px)}.parade::after,.road::after{top:calc(6.05*var(--m))}
 .parade div{position:relative;display:flex;width:max-content;animation:drive 80s linear infinite}.parade img{display:block;flex:none;height:calc(6.14*var(--m));width:calc(var(--v)*var(--m));margin-left:calc(-1.72*var(--m));margin-right:calc((var(--L) - var(--v) + 1.72 + 3.6)*var(--m))}@keyframes drive{to{transform:translateX(-50%)}}
@@ -172,7 +173,7 @@ canvas.led{display:block;width:100%;border-radius:8px;background:#070808}.tag>ca
 /* ---------- tracks: lines of a painted route board ---------- */
 .tl{list-style:none;margin:0;padding:0 0 72px}.tl li{border-top:2px solid var(--line)}
 .tl a{display:grid;grid-template-columns:92px minmax(0,1fr) 260px 64px;align-items:center;gap:24px;min-height:98px;padding:12px 16px;margin:0 -16px;border-radius:16px;text-decoration:none;touch-action:manipulation;transition:background-color 160ms ease,transform 140ms var(--out)}.tl a:active{transform:scale(.99)}
-.tl i{font:700 58px/1 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.tl .ego svg{grid-column:1/4;justify-self:start;height:44px;width:auto;max-width:100%}.tl i{font:700 58px/1 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .tl b{display:block;font:700 clamp(20px,2.3vw,30px)/1.15 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}.tl small{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:var(--mut)}.tl img{display:block;height:auto;margin-left:auto;mix-blend-mode:multiply}.tl time{text-align:right;font-variant-numeric:tabular-nums;font-size:16px;color:var(--mut)}
 @media(hover:hover) and (pointer:fine){.tl a:hover{background:#fff}.tl img{transition:transform 420ms var(--spring)}.tl a:hover img{transform:translateX(-14px)}}
 /* ---------- oft joy ---------- */
@@ -180,12 +181,12 @@ canvas.led{display:block;width:100%;border-radius:8px;background:#070808}.tag>ca
 .joy .row{justify-content:space-between;gap:20px 40px}
 @media(max-width:900px){.block{grid-column:1/-1;--hh:300px;padding:22px 20px 22px}.blocks{padding-left:12px;padding-right:12px}.parade{margin:0 -20px -22px}.fronts{margin:0 -8px -22px}.now{left:20px;right:20px;bottom:18px}.hero h1{top:8px;font-size:min(21vw,150px);line-height:.98;white-space:normal}.hero #view{position:absolute;inset:min(37vw,270px) 0 84px;height:auto}.block{min-height:0}.panel{grid-template-columns:minmax(0,1fr);gap:40px}.sheet .wide{grid-template-columns:minmax(0,1fr)}
  .wall>*{grid-column:span 6}.wall>.wide2,.wall>:first-child{grid-column:1/-1}.tag{display:grid;gap:14px}.tag>canvas,.tag>.board{width:100%}.tl a{grid-template-columns:64px minmax(0,1fr) 140px 44px;gap:14px}.tl i{font-size:40px}}
-@media(max-width:700px){.part2{padding-top:44px}.line a{font-size:12px}.line{padding:0 2px}.line::before{left:calc(2px + (100% - 4px)/var(--n)/2);right:calc(2px + (100% - 4px)/var(--n)/2)}.tl a{grid-template-columns:54px minmax(0,1fr) 40px;min-height:78px}.tl i{font-size:34px}.tl img{display:none}.tl time{font-size:14px}.wall>*{grid-column:1/-1}.now{align-items:center}}
+@media(max-width:700px){.part2{padding-top:44px}.line a{font-size:12px}.line{padding:0 2px}.line::before{left:calc(2px + (100% - 4px)/var(--n)/2);right:calc(2px + (100% - 4px)/var(--n)/2)}.tl a{grid-template-columns:54px minmax(0,1fr) 40px;min-height:78px}.tl i{font-size:34px}.tl .ego svg{grid-column:1/3;height:30px}.tl img{display:none}.tl time{font-size:14px}.wall>*{grid-column:1/-1}.now{align-items:center}}
 /* the player: bars of dots over the sign of the trolleybus, both as wide as the window allows */
 #pl{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#060607;color:#fff;color-scheme:dark;transform:none;overflow:hidden auto;scrollbar-width:none}#pl[open]{display:block}#pAll{display:grid;place-items:center;width:100%;min-height:100%;background:#060607;overflow:hidden}
 /* the page behind the player turns black too: iPhones colour the areas around the clock and the address bar from it */
 :root.dark[data-room]{--bg:#060607;--line:#060607}.dark body,.dark .top,.dark .foot{transition:none}.dark .top,.dark .foot{visibility:hidden}
-#pDust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#pDust,#pEgo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .pl{position:relative;display:grid;gap:clamp(12px,2.2svh,22px);width:var(--w,calc(100vw - 32px));padding:24px 0}.pl canvas{display:block}.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#pBars,#pSign,#pBack{width:100%}
 /* the painted board is a solid: two faces and four edges, seen in 3D while it turns over */
 #pSlab{position:relative;transform-style:preserve-3d}#pSlab>:nth-child(n+2),#pSlab b{position:absolute;inset:0;display:none}#pSlab.spin{z-index:1;will-change:transform}#pSlab.spin>*,#pSlab.spin b{display:block;backface-visibility:hidden}#pSlab.spin>div:first-child{position:relative}
@@ -205,6 +206,9 @@ canvas.led{display:block;width:100%;border-radius:8px;background:#070808}.tag>ca
 #pO{margin-right:-16px}#pU{margin:0 -12px 0 -8px}#pU .ex,.full #pU .in{display:none}.full #pU .ex{display:inline}#pU[hidden]{display:none}#pl.drop #pAll::after{content:"";position:fixed;inset:10px;border:3px dotted var(--led);border-radius:14px;pointer-events:none}
 .snd{display:flex;align-items:center;margin-right:-12px}.snd input{width:0;opacity:0;transition:width 260ms var(--out),opacity 160ms ease,margin 260ms var(--out)}.snd:focus-within:has(:focus-visible) input,.snd.show input{width:90px;opacity:1;margin-right:12px}
 .snd path{transition:opacity 160ms ease,transform 200ms var(--out);transform-origin:16px 12px}.snd .no,.snd[data-v="0"] .w1,.snd:not([data-v="2"]) .w2{opacity:0;transform:scale(.6)}.snd[data-v="0"] .no{opacity:1;transform:none}
+/* EGOTRIP: solid white bars, and under them a line for the position that stays when the buttons go away */
+#pl.ego [type=range]::-webkit-slider-runnable-track{height:4px;-webkit-mask:none;mask:none}#pl.ego [type=range]::-moz-range-track{height:4px;mask:none}#pl.ego [type=range]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px;border-radius:50%;transform:scale(0);transition:transform 160ms var(--out)}#pl.ego [type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;transform:scale(0);transition:transform 160ms var(--out)}
+#pl.ego [type=range]:is(:hover,:focus-visible,:active)::-webkit-slider-thumb{transform:none}#pl.ego [type=range]:is(:hover,:focus-visible,:active)::-moz-range-thumb{transform:none}#pl.ego #pR{position:relative;z-index:1;width:100%;margin:calc(-6px - clamp(12px,2.2svh,22px)) 0 calc(-10px - clamp(12px,2.2svh,22px))}.ego .seek{gap:10px}.ego #pD{opacity:.55}@media(max-width:700px){.ego .seek{justify-content:center}}
 .hush{transition:opacity 260ms ease}.idle{cursor:none}.idle .hush{opacity:0;pointer-events:none}
 @media(hover:hover) and (pointer:fine){.snd:hover input{width:90px;opacity:1;margin-right:12px}#pl .btn:hover:enabled{background:rgb(255 255 255/.12)}}
 @media(max-width:700px){.deck{position:relative;flex-wrap:wrap;justify-content:center}.snd{position:absolute;right:0;bottom:0}#pO{position:absolute;left:0;bottom:0;margin:0 0 0 -12px}#pU{position:absolute;right:0;bottom:0;margin:0 -12px 0 0}.fs .snd{right:46px}.snd input{display:none}.deck .row{margin:0}.seek{flex:0 0 100%;order:-1;gap:14px}.seek canvas{height:16px}}
@@ -272,7 +276,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
 </section>
 
 <section class="room" id="rTracks" data-room="tracks" tabindex="-1" aria-labelledby="h1t" hidden>
-  <div class="wide head1"><h1 id="h1t">Tracks</h1><p>16 tracks by oft joy, each named after a trolleybus route. The music is a demo for now.</p></div>
+  <div class="wide head1"><h1 id="h1t">Tracks</h1><p>17 tracks by oft joy, 16 of them named after trolleybus routes. The music is a demo for now.</p></div>
   <div class="wide"><ol class="tl" id="tl"></ol></div>
 </section>
 
@@ -308,7 +312,7 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
   <p class="mut" id="vS" role="status"></p></dialog>
 
 <dialog id="pl" aria-labelledby="pT"><div id="pAll">
-  <canvas id="pDust" aria-hidden="true"></canvas>
+  <canvas id="pDust" aria-hidden="true"></canvas><canvas id="pEgo" aria-hidden="true" hidden></canvas>
   <button type="button" class="btn ico hush" id="pX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="pl">
     <canvas id="pBars" aria-hidden="true"></canvas>
@@ -2195,7 +2199,7 @@ save.onclick=async()=>{if(save.dataset.on)return void job++;stop();const me=++jo
   catch(e){say.textContent=e.message}
   delete save.dataset.on;save.textContent='Download MP4';sel.disabled=false;$('#vK').inert=false;play.disabled=!P;at(0);if(P)poster()};}
 
-/* ---------- the tracklist: 16 demo tracks, written here as text and played by the same instruments ----------
+/* ---------- the tracklist: demo tracks, written here as text and played by the same instruments ----------
    form: one letter = 8 beats. i intro, a first part, b build, d drop, r rest, o end
    pr = chords as steps of the scale, per = bars for each chord. Drum and bass lines: 16 steps for a bar
    bass: 1 root, 5 fifth, 8 octave. tune: 8 steps for a bar, a digit is a step of the scale, - holds, . rests */
@@ -2216,10 +2220,80 @@ const TRACKS=[
  {n:'19',t:'Pašilaičiai–Saulėtekis',m:'trollino15',s:'t215',bpm:138,root:40,sc:'min',pr:[0,5,2,6],form:'iaaabbddddrrbbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x.x.x.x.x.x.x.x.',b:'.111.111.111.111',bt:'saw',ch:'super',ar:'0241',tune:'7-4-7-9-8-7-5-4-6-4-6-9-8-6-5-4-',ld:'saw'},
  {n:'20',t:'Žirmūnai–Stotis',m:'trollino18',s:'t418',bpm:124,root:43,sc:'maj',pr:[3,4,5,0],form:'iaabddddrrbddddo',k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.',h:'x..xx..xx..xx..x',b:'1..1.8..1..1.5.8',bt:'saw',ch:'stab',cr:'x.x..x.x..x.x..x',tune:'4.4.5.4.6.6.7.6.7.7.9.7.4.2.1.0-',ld:'square'},
  {n:'21',t:'Antakalnis–Žirmūnai',m:'14tr',s:'',bpm:138,root:50,sc:'min',pr:[0,0,5,6],form:'iaaabddddrrbddddoo',k:'x.....x...x.....x..x......x.....',c:'....x.......x..x....x.......x...',cl:'snare',g:'.......x.x....x.',h:'x.x.x.x.x.x.x.x.',b:'1..1..1.....8.1.',bt:'reese',ch:'piano',cr:'x..x..x...x.x...',tune:'0--0--4-0--0--6-5--5--4-6--6--8-',ld:'saw'}];
+TRACKS.push({...TRACKS.find(T=>T.n==='19'),n:'egotrip',t:'EGOTRIP',m:'',s:'',as:'19',logo:1}); // no route and no sign: a logo in 3D. Until it has its own song it borrows the music of track 19
+const TID=T=>T.logo?T.n:'t'+T.n,TNAME=T=>T.logo?T.t:`T${T.n} ${T.t}`;
+/* ---------- EGOTRIP: a logo in place of a sign. The letters are drawn here on a square of 1000: every corner is x, y and how round it is.
+   They fly like the title of an old American news show: huge chrome letters glide past, then the camera pulls back until the word stands under the bars and turns slowly. Every pose follows from the time alone ---------- */
+const EGO=(()=>{
+const SLANT=.15,CAPS=[
+  [960,[[0,0,100],[960,0,62],[960,262,62],[0,262,62]],[[0,369,62],[900,369,62],[900,631,62],[290,631,45],[290,738,45],[960,738,62],[960,1000,62],[0,1000,150]]],
+  [970,[[0,0,165],[950,0,62],[950,262,62],[290,262,60],[290,738,60],[680,738,60],[680,440,62],[970,440,62],[970,1000,165],[0,1000,165]]],
+  [980,[[0,0,165],[980,0,165],[980,1000,165],[0,1000,165]],0,[[290,262,75],[690,262,75],[690,738,75],[290,738,75]]],
+  [970,[[0,0,62],[970,0,62],[970,262,62],[630,262,45],[630,1000,62],[340,1000,62],[340,262,45],[0,262,62]]],
+  [1000,[[0,0,62],[980,0,270],[980,632,235],[505,632,20],[1015,1000,34],[596,1000,50],[0,596,80],[0,369,62],[690,369,50],[690,262,50],[0,262,62]]],
+  [290,[[0,0,62],[290,0,62],[290,1000,62],[0,1000,62]]],
+  [980,[[0,0,100],[980,0,270],[980,690,260],[290,690,45],[290,1000,62],[0,1000,62]],0,[[290,262,50],[690,262,60],[690,428,60],[290,428,50]]]],GAPS=[78,78,74,66,70,78];
+/* "oft joy" in Helvetica, set tight: the bars of f and t are one line. x of each letter, then its outline */
+const LOW=[[0,'M180-258Q180-289 186-319Q192-349 207-372Q221-395 245-410Q269-424 305-424Q341-424 366-410Q390-395 405-372Q419-349 425-319Q431-289 431-258Q431-227 425-198Q419-168 405-145Q390-121 366-107Q341-93 305-93Q269-93 245-107Q221-121 207-145Q192-168 186-198Q180-227 180-258ZM38-258Q38-196 57-146Q76-96 111-61Q146-25 195-6Q244 13 305 13Q366 13 416-6Q465-25 500-61Q535-96 554-146Q573-196 573-258Q573-320 554-371Q535-421 500-457Q465-492 416-512Q366-531 305-531Q244-531 195-512Q146-492 111-457Q76-421 57-371Q38-320 38-258Z'],[603,'M85-422L85 0L227 0L227-422L325-422L325-517L227-517L227-548Q227-580 240-594Q252-607 281-607Q308-607 333-604L333-710Q315-711 296-713Q277-714 258-714Q171-714 128-670Q85-626 85-557L85-517L0-517L0-422Z'],[866,'M234-517L234-672L92-672L92-517L6-517L6-422L92-422L92-117Q92-78 105-54Q118-30 141-17Q163-4 193 1Q222 5 255 5Q276 5 298 4Q320 3 338 0L338-110Q328-108 317-107Q306-106 294-106Q258-106 246-118Q234-130 234-166L234-422L338-422L338-517Z'],[1380,'M209-597L209-714L67-714L67-597ZM-18 60L-18 177Q2 181 27 181Q81 181 116 172Q151 162 172 143Q192 123 201 94Q209 65 209 25L209-517L67-517L67 18Q67 47 51 56Q34 64 12 64Q-7 64-18 60Z'],[1596,0],[2168,'M309 64L525-517L378-517L265-163L263-163L146-517L-5-517L176-32Q182-17 182 0Q182 23 169 42Q155 61 127 64Q106 65 85 63Q64 61 44 59L44 176Q66 178 88 180Q109 181 131 181Q204 181 245 154Q286 127 309 64Z']];LOW[4][1]=LOW[0][1];
+/* corners made round: where each arc starts and ends, its centre and its radius */
+const round=P=>P.map(([x,y,r],i)=>{const n=P.length,a=P[(i+n-1)%n],b=P[(i+1)%n],l=Math.hypot(a[0]-x,a[1]-y),m=Math.hypot(b[0]-x,b[1]-y),u=[(a[0]-x)/l,(a[1]-y)/l],v=[(b[0]-x)/m,(b[1]-y)/m],h=Math.acos(u[0]*v[0]+u[1]*v[1])/2,t=Math.min(r/Math.tan(h),l/2,m/2),q=t*Math.tan(h),k=q/Math.sin(h)/Math.hypot(u[0]+v[0],u[1]+v[1]);
+  return{a:[x+u[0]*t,y+u[1]*t],b:[x+v[0]*t,y+v[1]*t],c:[x+(u[0]+v[0])*k,y+(u[1]+v[1])*k],r:q,s:u[0]*v[1]<u[1]*v[0]?1:0}});
+const shapes=[],d=[];let W=0;CAPS.forEach((L,i)=>{const o=L.slice(1).map(P=>P&&round(P.map(([x,y,r])=>[W+x+(1000-y)*SLANT,y,r])));shapes.push(o);W+=L[0]+(GAPS[i]||0);
+  for(const Q of o)if(Q)d.push(Q.map((c,k)=>`${k?'L':'M'}${c.a.map(Math.round)}A${Math.round(c.r)} ${Math.round(c.r)} 0 0 ${c.s} ${c.b.map(Math.round)}`).join('')+'Z')});W+=1000*SLANT;
+const svg=(ink='currentColor')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(W)} 1000" aria-hidden="true"><path fill="${ink}" fill-rule="evenodd" d="${d.join('')}"/></svg>`;
+/* the same letters as points, in the height of a capital, with the middle of the word at 0 and y up */
+const arcs=Q=>Q.flatMap(c=>{const a=Math.atan2(c.a[1]-c.c[1],c.a[0]-c.c[0]);let w=Math.atan2(c.b[1]-c.c[1],c.b[0]-c.c[0])-a;w-=2*Math.PI*Math.round(w/2/Math.PI);const n=Math.max(2,Math.ceil(Math.abs(w)/.13));return Array.from({length:n+1},(_,i)=>[c.c[0]+c.r*Math.cos(a+w*i/n),c.c[1]+c.r*Math.sin(a+w*i/n)])});
+const curve=(t,X)=>t.split('Z').filter(Boolean).map(t=>{const o=[];let p;for(const m of t.matchAll(/([MLQ])([^MLQ]+)/g)){const n=m[2].match(/-?\d+/g).map(Number);if(m[1]!=='Q')o.push(p=[n[0],n[1]]);else{const a=p;for(let i=1;i<=6;i++){const u=i/6,v=1-u;o.push([v*v*a[0]+2*v*u*n[0]+u*u*n[2],v*v*a[1]+2*v*u*n[1]+u*u*n[3]])}p=[n[2],n[3]]}}return o.map(q=>[q[0]+X,q[1]])});
+const area=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0),clean=P=>P.filter((p,i)=>{const q=P[(i+1)%P.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>1e-4});
+const words=()=>[shapes.flatMap((o,i)=>i?[o.filter(Boolean).map(arcs)]:o.map(Q=>Q?[arcs(Q)]:0).filter(Boolean)).map(l=>l.map(P=>P.map(([x,y])=>[(x-W/2)/1000,(500-y)/1000]))),
+  LOW.map(([x,t])=>curve(t,x).map(P=>P.map(([x,y])=>[(x-1365)*.00138,(-266-y)*.00138])))].map(w=>w.flatMap(l=>{l=l.map(clean);const big=l.reduce((a,P)=>Math.abs(area(P))>Math.abs(area(a))?P:a);
+    const inside=(p,P)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if(a[1]>p[1]!==b[1]>p[1]&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c^=1}return c};
+    const outer=l.filter(P=>P===big||!inside(P[0],big)),holes=l.filter(P=>!outer.includes(P));return outer.map(P=>[P,...(P===big?holes:[])].map((P,i)=>area(P)>0===!i?P:P.slice().reverse()))}));
+/* a flat shape with holes cut into triangles */
+const cut=R=>{let P=R[0].slice();const X=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),hit=(a,b,c,d)=>a!==c&&a!==d&&b!==c&&b!==d&&X(a,b,c)*X(a,b,d)<0&&X(c,d,a)*X(c,d,b)<0;
+  for(const H of R.slice(1)){let best=null,s=1e9;H.forEach((h,i)=>P.forEach((p,j)=>{const l=Math.hypot(h[0]-p[0],h[1]-p[1]);if(l>=s)return;for(const Q of[P,...R.slice(1)])for(let k=0;k<Q.length;k++)if(hit(h,p,Q[k],Q[(k+1)%Q.length]))return;s=l;best=[i,j]}));const[i,j]=best;P=[...P.slice(0,j+1),...H.slice(i),...H.slice(0,i+1),...P.slice(j)]}
+  const o=[];let g=0;while(P.length>3&&g++<4000){let k=-1,m=-1;for(let i=0;i<P.length;i++){const a=P[(i+P.length-1)%P.length],b=P[i],c=P[(i+1)%P.length],s=X(a,b,c);if(s<=1e-12){if(s>-1e-12&&k<0){k=i;m=0}continue}if(P.some(p=>p!==a&&p!==b&&p!==c&&X(a,b,p)>=0&&X(b,c,p)>=0&&X(c,a,p)>=0&&!(p[0]===a[0]&&p[1]===a[1])&&!(p[0]===c[0]&&p[1]===c[1])))continue;const q=s/(Math.hypot(a[0]-b[0],a[1]-b[1])**2+Math.hypot(c[0]-b[0],c[1]-b[1])**2+Math.hypot(a[0]-c[0],a[1]-c[1])**2);if(q>m){m=q;k=i}}
+    if(k<0)break;o.push([P[(k+P.length-1)%P.length],P[k],P[(k+1)%P.length]]);P.splice(k,1)}if(P.length===3)o.push(P);return o};
+/* the solid: two faces, a rounded edge and the sides. Numbers for each point: place, normal, 1 on the front */
+const DEEP=.46,EDGE=.032,solid=w=>{const v=[],D=DEEP/2,put=(p,z,n,nz,f=0)=>v.push(p[0],p[1],z,n[0],n[1],nz,f);
+  for(const R of w){const ring=R.map(P=>P.map((p,i)=>{const n=P.length,a=P[(i+n-1)%n],b=P[(i+1)%n],N=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[1]-a[1])/l,(a[0]-b[0])/l]},u=N(a,p),w=N(p,b),c=u[0]*w[0]+u[1]*w[1],m=[u[0]+w[0],u[1]+w[1]],l=Math.hypot(...m),s=[m[0]/l,m[1]/l],k=Math.min(2.5,1/Math.sqrt((1+c)/2));return{p,q:t=>[p[0]-s[0]*k*t,p[1]-s[1]*k*t],a:c>.8?s:u,b:c>.8?s:w}}));
+    const F=ring.map(r=>r.map(e=>e.q(EDGE)));for(const t of cut(F)){for(const p of t)put(p,D,[0,0],1,1);for(const p of[t[0],t[2],t[1]])put(p,-D,[0,0],-1)}
+    const S=[];for(let i=0;i<=4;i++){const a=i/4*Math.PI/2;S.push([EDGE*(1-Math.cos(a)),D-EDGE+EDGE*Math.sin(a),Math.cos(a),Math.sin(a)])}const all=[...S.slice().reverse(),...S.map(([o,z,c,s])=>[o,-z,c,-s])];
+    for(const r of ring)r.forEach((e,i)=>{const f=r[(i+1)%r.length];for(let k=0;k+1<all.length;k++){const A=all[k],B=all[k+1],g=(e,n,S)=>put(e.q(S[0]),S[1],[n[0]*S[2],n[1]*S[2]],S[3]);g(e,e.b,A);g(e,e.b,B);g(f,f.a,A);g(f,f.a,A);g(e,e.b,B);g(f,f.a,B)}})}
+  return new Float32Array(v)};
+const VSH=`#version 300 es
+layout(location=0)in vec3 P;layout(location=1)in vec3 N;layout(location=2)in float F;uniform mat3 R;uniform vec3 T,focus;uniform vec4 V;uniform float D,S;invariant gl_Position;out vec3 p,n;out float f;
+void main(){f=F;p=R*(P-focus)*S+T;n=R*N;float w=(D-p.z)/D;gl_Position=vec4((V.x*w+p.x)*2./V.z-w,w-(V.y*w-p.y)*2./V.w,w-.05,w);}`;
+/* polished steel in a dark studio: stripes of light slide over it as it turns. When the word has landed, its front is lit white */
+const FSH=`#version 300 es
+precision highp float;in vec3 p,n;in float f;out vec4 O;uniform float D,r,white,light,share,kick,grain;uniform vec4 V,star;
+float band(float x,float a,float b){return smoothstep(a,a+.05,x)*smoothstep(b+.05,b,x);}
+vec3 room(vec3 d){float x=d.x*1.7+d.y*.55,s=.55*sin(x*4.3+.6)+.3*sin(x*10.7+1.9)+.2*sin(x*23.+d.y*3.);float c=.05+.95*smoothstep(-.12,.4,s);c*=mix(.5,1.,smoothstep(-.7,.35,d.y));c+=.8*band(d.y,.28,.5)*smoothstep(-.6,.5,d.x);c=mix(c,.03,band(d.y,-.12,.02)*.7);return c*mix(vec3(.80,.87,1.),vec3(1.,.985,.96),clamp(c,0.,1.));}
+void main(){if(star.z>0.){vec2 q=(gl_FragCoord.xy-star.xy)/star.z;float a=length(q),k=exp(-a*a*90.)+.5*exp(-a*9.)+.75*exp(-abs(q.y)*70.-abs(q.x)*3.6)+.4*exp(-abs(q.x)*70.-abs(q.y)*7.);k*=star.w*smoothstep(1.,.55,a);O=vec4(vec3(1.,.99,.97)*k,min(k,1.));return;}
+ vec3 m=normalize(n),v=normalize(vec3(0.,0.,D)-p);if(dot(m,v)<0.)m=-m;vec3 e=reflect(-v,m);vec3 c=room(normalize(e+p*(1.05/r)));c+=pow(max(dot(e,normalize(vec3(.35,.62,.7))),0.),60.)*.9;
+ float side=1.-abs(m.z);c*=mix(1.,.36+.5*kick,white*side);c=mix(c,vec3(.965)+.035*c,white*max(f,.9*smoothstep(.45,.95,n.z))*.97);float a=(fract(sin(dot(gl_FragCoord.xy+grain,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;O=vec4(sqrt(min(c*light,vec3(1.)))*share+a,share*min(1.,light*3.)+a);}`;
+const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),calm=p=>p<=0?0:1-Math.exp(-7*p)*(1+7*p),swing=p=>p<=0?0:1-Math.exp(-5.2*p)*(Math.cos(4.6*p)+5.2/4.6*Math.sin(4.6*p));
+/* where the word is at u seconds after it started to come in, and v seconds after it started to leave (v<0: it stays) */
+const IN=2.3,OUT=.95,pose=(k,u,v)=>{const pull=calm((u-.62)/1.25),turn=swing((u-.55)/1.3),q=1-pull,s=1-turn,w=k?.55:1;
+  let zoom=Math.exp(Math.log(mix(6.4,5.2,Math.min(1,u/1.2)))*q),yaw=.8*s+.2*Math.cos((u-2)*.52)*cl(u-.4),pitch=-.52*s+.085+.035*Math.sin(u*.7),roll=-.5*s,x=mix(0,mix(-1.9,1.1,u/1.5)*w,q),y=.12*q,up=q,light=cl(u/.45)**1.5,white=calm((u-1.35)/.8),glint=u<1.62?0:Math.min(1,(u-1.62)/.12)*Math.exp(-Math.max(0,u-1.74)*2.6);
+  if(v>0){const p=v/OUT,e=p**2.1;zoom*=Math.exp(Math.log(7)*e);yaw-=.95*e;roll+=.42*e;pitch-=.3*e;x+=1.5*w*Math.min(1,e*1.6);up=Math.max(up,e);light*=1-calm((p-.74)/.3);white*=1-calm(p*.8);glint=0}
+  return{zoom,yaw,pitch,roll,x,y,up,light,white,glint}};
+class Show{
+  constructor(c){const g=this.g=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});if(!g)throw Error('no WebGL');this.c=c;this.most=8;const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,VSH));g.attachShader(p,sh(g.FRAGMENT_SHADER,FSH));g.linkProgram(p);g.useProgram(p);const u={};this.u=n=>u[n]??=g.getUniformLocation(p,n);
+    const vao=m=>{const a=g.createVertexArray();g.bindVertexArray(a);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,m,g.STATIC_DRAW);[[0,3,0],[1,3,12],[2,1,24]].forEach(([l,n,o])=>{g.enableVertexAttribArray(l);g.vertexAttribPointer(l,n,g.FLOAT,false,28,o)});return{a,n:m.length/7,w:Math.max(...m.filter((_,i)=>i%7===0))}};
+    this.w=words().map(w=>vao(solid(w)));this.q=vao(new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1].flatMap((_,i,a)=>i%2?[]:[a[i],a[i+1],0,0,0,1,0])));g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL)}
+  clear(){const g=this.g;g.viewport(0,0,this.c.width,this.c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)}
+  /* list: [{k: which word, u, v}]. at: x and y of the middle of the word at rest, cap: height of a capital, all in pixels of the canvas. A fast move is drawn as up to 8 moments in one picture, as a film camera sees it */
+  draw(list,at,cap,kick=0){const g=this.g,u=this.u,W=this.c.width,H=this.c.height,D=cap*17;this.clear();g.uniform1f(u('D'),D);g.uniform1f(u('r'),cap*6.7);g.uniform1f(u('kick'),kick);g.uniform4f(u('star'),0,0,0,0);
+    for(const{k,u:t,v}of list){const film=.017,a0=pose(k,t,v),b0=pose(k,t-film,v>0?Math.max(1e-4,v-film):v),far=this.w[k].w*cap,step=Math.abs(a0.zoom-b0.zoom)*far+(Math.abs(a0.roll-b0.roll)+Math.abs(a0.yaw-b0.yaw)*.5)*far*a0.zoom+Math.abs(a0.x-b0.x)*cap*a0.zoom,n=t<IN||v>0?Math.max(1,Math.min(this.most,Math.ceil(step/(cap*.06)))):1,go=j=>{const o=pose(k,t-j*film/n,v>0?Math.max(1e-4,v-j*film/n):v),[a,b,c,d,e,f]=[o.yaw,o.pitch,o.roll].flatMap(x=>[Math.cos(x),Math.sin(x)]);
+        g.uniformMatrix3fv(u('R'),false,[a*e+b*d*f,c*f,-b*e+a*d*f,-a*f+b*d*e,c*e,b*f+a*d*e,b*c,-d,a*c]);g.uniform4f(u('V'),mix(at[0],W/2,o.up*.8),mix(at[1],H/2,o.up*.55),W,H);g.uniform3f(u('T'),0,0,D*(1-1/o.zoom));g.uniform3f(u('focus'),o.x,o.y,0);g.uniform1f(u('S'),cap);g.uniform1f(u('light'),o.light);g.uniform1f(u('white'),o.white);return o};
+      g.bindVertexArray(this.w[k].a);let o;for(let j=0;j<n;j++){o=go(j);if(o.light<.004)continue;g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(u('share'),1/n);g.uniform1f(u('grain'),j*7.3);if(n>1){g.disable(g.BLEND);g.colorMask(false,false,false,false);g.drawArrays(g.TRIANGLES,0,this.w[k].n);g.colorMask(true,true,true,true);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE)}else g.disable(g.BLEND);g.drawArrays(g.TRIANGLES,0,this.w[k].n)}
+      if(o.glint>.01){const x=at[0]+this.w[k].w*cap*.985,y=at[1]-(k?.12:.47)*cap,z=cap*2.6;g.uniform4f(u('star'),x,H-y,z,o.glint);g.uniformMatrix3fv(u('R'),false,[1,0,0,0,1,0,0,0,1]);g.uniform4f(u('V'),x,y,W,H);g.uniform3f(u('T'),0,0,0);g.uniform3f(u('focus'),0,0,0);g.uniform1f(u('S'),z);g.bindVertexArray(this.q.a);g.disable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLES,0,6);g.enable(g.DEPTH_TEST);g.uniform4f(u('star'),0,0,0,0)}}}}
+return{svg,Show,IN,OUT,LAND:1.62,W,path:d.join('')}})();
 const SCN={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10]};
 const songLen=T=>T.form.length*8*60/T.bpm+2;
 function song(T){
-  const B=60/T.bpm,end=T.form.length*8,{tone,hiss,kick,clap,dry,duck,send,echo,render}=VID.rig(songLen(T),B,+T.n),sc=SCN[T.sc],deg=d=>T.root+sc[(d%7+7)%7]+12*Math.floor(d/7),low=deg(0)>47?-24:-12;
+  const B=60/T.bpm,end=T.form.length*8,{tone,hiss,kick,clap,dry,duck,send,echo,render}=VID.rig(songLen(T),B,+(T.as||T.n)),sc=SCN[T.sc],deg=d=>T.root+sc[(d%7+7)%7]+12*Math.floor(d/7),low=deg(0)>47?-24:-12;
   const part=b=>T.form[Math.floor(b/8)]||'o',chord=bar=>T.pr[Math.floor(bar/(T.per||1))%T.pr.length],fold=(m,lo)=>lo+((m-lo)%12+12)%12; // chords stay in one octave, so they move little
   const when=i=>i/4+(i&1?T.sw||0:0),steps=(p,bar,f)=>{if(p)for(let i=0;i<16;i++){const c=p[(bar*16+i)%p.length];if(c!=='.')f(bar*4+when(i),c,i)}};
   /* one note of each instrument */
@@ -2327,7 +2401,7 @@ const ROOM=(()=>{const LIST=[['home','Home','#cf1720'],['signs','Signs'],['model
 {const PAINT='#d62f36', d=$('#pl'),mmss=q=>`${Math.floor(q/60)}:${String(Math.floor(q%60)).padStart(2,'0')}`,car=T=>MODELS.find(m=>m.id===T.m),sideArt={},by=id=>signs.find(s=>s.id===id);
 const svg=(t,k)=>URL.createObjectURL(new Blob([t.replace(/stroke-width="([\d.]+)"/g,(_,w)=>`stroke-width="${w*k}"`)],{type:'image/svg+xml'})); // small pictures need heavier lines
 const side=T=>sideArt[T.m]||=(t=>[svg(t,2.4),/viewBox="0 0 ([\d.]+)/.exec(t)[1]/20240*100])(BUS.outline(car(T),'R',0,{ink:'#b9141c',paper:'#f4f3ec',wires:0}));
-let built=0;const build2=()=>{if(built)return;built=1;$('#tl').innerHTML=TRACKS.map(T=>`<li><a href="#tracks/t${T.n}"><i>${T.n}</i><span><b lang="lt">${T.t}</b><small>${T.x?`<span lang="lt">${T.x}</span> · `:''}${car(T).name}</small></span><img alt="" loading="lazy" src="${side(T)[0]}" style="width:${side(T)[1].toFixed(1)}%"><time>${mmss(len(T))}</time></a></li>`).join('');TRACKS.forEach((T,i)=>T.file&&!T.len&&probe(T.file).then(l=>{T.len||=l;$('#tl').children[i].querySelector('time').textContent=mmss(l)},()=>{}))};
+let built=0;const build2=()=>{if(built)return;built=1;$('#tl').innerHTML=TRACKS.map(T=>`<li><a href="#tracks/${TID(T)}"${T.logo?` class="ego" aria-label="${T.t}">${EGO.svg()}<time>${mmss(len(T))}</time></a></li>`:`><i>${T.n}</i><span><b lang="lt">${T.t}</b><small>${T.x?`<span lang="lt">${T.x}</span> · `:''}${car(T).name}</small></span><img alt="" loading="lazy" src="${side(T)[0]}" style="width:${side(T)[1].toFixed(1)}%"><time>${mmss(len(T))}</time></a></li>`}`).join('');TRACKS.forEach((T,i)=>T.file&&!T.len&&probe(T.file).then(l=>{T.len||=l;$('#tl').children[i].querySelector('time').textContent=mmss(l)},()=>{}))};
 
 /* sound: a demo is written once and kept; the next one is written ahead.
    A finished song: put the file in the folder tracks/ and add its name to the track above, such as file:'tracks/7.mp3'. Any format the browser knows will do.
@@ -2354,18 +2428,18 @@ let want=0;const face=()=>{const on=!!src||!buf&&!!want;$('#pP').classList.toggl
 const stop=()=>{if(!src)return;held=pos();const s=src,v=vol;src=null;if(s===tape){tapeOut.gain.setTargetAtTime(0,ac.currentTime,.012);pausing=setTimeout(()=>tape.pause(),80);face();wake();return}s.onended=null;v.gain.setTargetAtTime(0,ac.currentTime,.012);s.stop(ac.currentTime+.08);face();wake()};
 const ahead=me=>{const n=near(T,1);setTimeout(()=>{if(me===job&&src)get(n).catch(()=>{})},2500)};
 const play=async()=>{if(!buf||src)return;const me=job;audio();if(held>buf.len-.2)held=0;if(me!==job||src)return;
-  if(buf.url){clearTimeout(pausing);if(tape.src!==buf.url)tape.src=buf.url;tape.currentTime=held;tapeOut.gain.cancelScheduledValues(0);tapeOut.gain.setTargetAtTime(buf.g,ac.currentTime,.008);src=tape;face();wake();const ms=navigator.mediaSession;if(ms){ms.metadata=new MediaMetadata({title:`T${T.n} ${T.t}`,artist:'oft joy',album:'Vilnius ant ratų'});ms.setActionHandler('nexttrack',()=>open(near(T,1),1));ms.setActionHandler('previoustrack',()=>open(near(T,-1),1))}try{await tape.play();if(me===job)ahead(me)}catch(e){if(me===job&&src===tape&&e.name!=='AbortError'){src=null;face()}}return}
+  if(buf.url){clearTimeout(pausing);if(tape.src!==buf.url)tape.src=buf.url;tape.currentTime=held;tapeOut.gain.cancelScheduledValues(0);tapeOut.gain.setTargetAtTime(buf.g,ac.currentTime,.008);src=tape;face();wake();const ms=navigator.mediaSession;if(ms){ms.metadata=new MediaMetadata({title:TNAME(T),artist:'oft joy',album:'Vilnius ant ratų'});ms.setActionHandler('nexttrack',()=>open(near(T,1),1));ms.setActionHandler('previoustrack',()=>open(near(T,-1),1))}try{await tape.play();if(me===job)ahead(me)}catch(e){if(me===job&&src===tape&&e.name!=='AbortError'){src=null;face()}}return}
   src=ac.createBufferSource();src.buffer=buf.b;vol=ac.createGain();vol.gain.value=buf.g;src.connect(vol);vol.connect(an);t0=ac.currentTime+.03-held;src.start(ac.currentTime+.03,held);src.onended=()=>{src=null;open(near(T,1),1)};face();wake();ahead(me)};
 const seek=q=>{const on=!!src;if(!buf)return;stop();held=Math.max(0,Math.min(buf.len-.05,q));if(on)play();clockface()};
 /* the clock is written in the dots of the sign */
-const digits=(c,t)=>{const key=t+T.n;if(c.key===key)return;c.key=key;c.textContent=t;const f=F.sol7,q=run(f,t,0,0),m=new M(q.w,7).clip(),p=6,g=(c.width=m.c*p,c.height=7*p,c.getContext('2d')),s=by(T.s);m.text(q,0,0);g.fillStyle=s?s.col:PAINT;for(let y=0;y<7;y++)for(let x=0;x<m.c;x++)if(m.d[y*m.c+x]){if(s?.flip)g.fillRect(x*p+.5,y*p+.5,p-1,p-1);else{g.beginPath();g.arc((x+.5)*p,(y+.5)*p,p*.43,0,7);g.fill()}}};
+const digits=(c,t)=>{const key=t+T.n;if(c.key===key)return;c.key=key;c.textContent=t;if(T.logo){const g=c.getContext('2d'),f='600 32px Helvetica Neue,Helvetica,Arial,sans-serif',w=[...t].map(q=>q===':'?10:18.5);c.width=Math.ceil(w.reduce((a,b)=>a+b,2));c.height=42;g.font=f;g.fillStyle='#fff';g.textAlign='center';let x=1;[...t].forEach((q,i)=>{g.fillText(q,x+w[i]/2,32);x+=w[i]});return}const f=F.sol7,q=run(f,t,0,0),m=new M(q.w,7).clip(),p=6,g=(c.width=m.c*p,c.height=7*p,c.getContext('2d')),s=by(T.s);m.text(q,0,0);g.fillStyle=s?s.col:PAINT;for(let y=0;y<7;y++)for(let x=0;x<m.c;x++)if(m.d[y*m.c+x]){if(s?.flip)g.fillRect(x*p+.5,y*p+.5,p-1,p-1);else{g.beginPath();g.arc((x+.5)*p,(y+.5)*p,p*.43,0,7);g.fill()}}};
 const clockface=()=>{const q=pos(),l=len(T),r=$('#pR');r.value=q;r.style.setProperty('--p',(q/l*100).toFixed(2)+'%');digits($('#pA'),mmss(q));r.setAttribute('aria-valuetext',`${mmss(q)} of ${mmss(l)}`)};
 
 /* the sign: the route, CENTRAL STATION and Vilnius ♥ Ukrainą where the real sign has them, then the name of the album on two lines */
 let shots=[],si=0,due=0,turn=null,run2=0; // run2 = milliseconds of music heard: the sign stops when the music stops, after it has finished a change of text
 const sg=$('#pSign'),pen=sg.getContext('2d');
 const way=T=>(ROUTES.find(q=>q[4]==='T'&&q[0]===T.n&&T.t.startsWith(q[3])&&T.t.endsWith(q[1]))||[,,''])[2].split(' – ').filter(q=>!T.t.includes(q)).join(' – '); // the places on the way, for the painted board
-const plan=()=>{const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{under:1,y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{under:1},ms:5000};
+const plan=()=>{if(T.logo){shots=[{v:{a:'EGOTRIP'},sc:{},ms:8200},{v:{a:'oft joy'},sc:{},ms:6200}];return}const s=by(T.s),up=q=>q.toLocaleUpperCase('lt'),to=up(T.t.split('–').pop()),o={v:{n:T.n,a:to,b:''},sc:{}},end={v:{n:T.n,a:'VILNIUS ANT RATŲ',b:'oft joy'+(T.x&&!T.via&&T.s?' '+T.x:'')},sc:s?.flip?{under:1,y1:1,y2:10,l1:['b7','p7'],...(T.x?{l2:['p7l']}:{})}:{under:1},ms:5000};
   if(!s){if(T.x)end.v.a+=' '+T.x;shots=[{v:{n:T.n,a:up(T.t),b:T.w||way(T)},ms:6000},end];return}
   const stn=to==='STOTIS'&&s.stn&&(!s.stnR||ENG.test(T.n));if(stn)o.v.icon=s.stn;shots=[o];if(stn&&s.en&&ENG.test(T.n))shots.push({v:o.v,sc:{a:'CENTRAL STATION',f:s.en}});
   if(s.uf)shots.push({v:o.v,sc:{a:UKR,b:'',icon:'none',f:s.uf,y:s.uy},ms:3000});if(T.via)shots.splice(1,0,{v:{n:T.n,a:to,b:T.x},sc:{}});shots.push(end)};
@@ -2376,8 +2450,8 @@ let plate=null;const measure=()=>{const s=by(T.s),g=VID.geo(s),box=q=>q&&{x:g.ox
   plate={s,g,all,box,text,t0,t1,I,no:n?{x:g.nx,y:g.ny,w:n.c*n.px,h:n.r*n.py}:box(ink(all[0],s,0,all[0].x0-1)),ic:I&&box(ink(I,s,I.x1+1,s.c-1)),tw:Math.max(...q.map(e=>e[2]-e[0]))*s.px,th:(t1-t0)*s.py}};
 /* always one row, from the left end of the bars to the right end. It shrinks until the widest text fits */
 let BW2=2500,sf=.57,zr=0;const GAP=54;const ratio=()=>{if(!T.s)return BW2/BH;const{g,no,ic,tw}=plate;zr=Math.min(sf/g.w,1/(ic?no.w+tw+ic.w+2*GAP:no.w+GAP+tw));return 1/(zr*g.h)};
-const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`Sign: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
-const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();if(T.s)mark=''};
+const say=()=>{const v={...shots[si].v,...shots[si].sc};sg.setAttribute('aria-label',`${T.logo?'Logo':'Sign'}: ${[v.n,v.a,v.b].filter(Boolean).join(' ')}`)};
+const go=(i,t)=>{const old=si;si=i%shots.length;due=t+(shots[si].ms||4000);turn=still.matches||old===si?null:{old,t};say();if(T.s||T.logo)mark=''};
 let mark='';
 /* the painted board is lifted out of its holder, turned over by hand and dropped back. Everything follows from the time u since it started, so the turn can stop and go on at any moment */
 const slab=$('#pSlab'),back=$('#pBack'),[lightF,lightB]=slab.querySelectorAll('b'),edges=slab.querySelectorAll('i'),TURN=1.6;
@@ -2402,7 +2476,18 @@ function turnBoard(t,W,H){let u=turn?(t-turn.t)/1350:9; // the whole turn takes 
   lit(lightF,cs-.58*sn,0,0);lit(lightB,-cs+.58*sn,.5*hump(a,100,184),(a-100)/80*150-25);
   edges[0].style.filter=`brightness(${Math.max(.12,.5*cs+.9*sn)})`;edges[1].style.filter=`brightness(${Math.max(.12,-.5*cs)})`;
   if(!turn.puff&&u>.24){turn.puff=1;const b=turn.box,cy=b.top+h/2;for(const q of dust){const X=q.x*innerWidth,Y=q.y*innerHeight,k=Math.exp(-(((Y-cy)/(h*2.2))**2))*(X>b.left-60&&X<b.right+60?1:0);if(k>.02){q.vy=(Y<cy?-1:1)*k*(.1+.25*q.z);q.vx=(X/innerWidth-.5)*k*.16}}}} // the board pushes the air
-function drawSign(t){if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
+/* the logo in 3D fills the window behind the bars and lands where the sign of another track stands. The next word lands on the first beat of a bar */
+const eg=$('#pEgo'),LAG=.62;let show=null,born=[0,0],still2='';
+eg.addEventListener('webglcontextlost',e=>{e.preventDefault();show=null});eg.addEventListener('webglcontextrestored',()=>{show=null;still2=''});
+function fly(t,dt){if(t>due){const bar=T.mine||T.file?0:240/T.bpm;if(!bar||!src||(pos()+LAG+EGO.LAND)%bar<.05||t>due+bar*1000){go(si+1,t);born[si]=t+LAG*1000}}
+  if(turn&&t>born[si]+EGO.IN*1000)turn=null;const W=eg.width,H=eg.height,k=W/innerWidth,b=slab.getBoundingClientRect(),key=[t,si,W,H,b.top,Math.round(bass*40)].join('|');if(key===still2)return;still2=key;
+  if(show===null&&!eg.dead)try{show=new EGO.Show(eg)}catch(e){show=0;eg.dead=1}
+  const cap=b.width*(innerWidth>700?.088:.131)*k,l=[{k:si,u:still.matches?5:(t-born[si])/1000,v:-1}];if(turn&&turn.old>=0){const v=(t-turn.t)/1000;if(v<EGO.OUT)l.push({k:turn.old,u:(t-born[turn.old])/1000,v:Math.max(1e-4,v)})}
+  if(show&&turn&&dt>.024)show.most=Math.max(2,show.most-.25); // a slow device draws fewer moments
+  if(show)return show.draw(l.filter(q=>q.u>0),[(b.left+b.width/2)*k,(b.top+b.height/2)*k],cap,Math.min(1,bass));
+  /* no WebGL: the flat word */
+  const w=sg.width,h=sg.height,z=cap*w/(b.width*k);pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,w,h);pen.fillStyle='#fff';if(si){pen.font=`700 ${z*1.38}px Helvetica Neue,Helvetica,Arial,sans-serif`;pen.letterSpacing='-.03em';pen.textAlign='center';pen.textBaseline='middle';pen.fillText('oft joy',w/2,h/2)}else{pen.translate(w/2-EGO.W*z/2000,h/2-z/2);pen.scale(z/1000,z/1000);pen.fill(new Path2D(EGO.path),'evenodd')}}
+function drawSign(t,dt){if(T.logo)return fly(t,dt);if(t>due)go(si+1,t);const s=by(T.s),W=sg.width,H=sg.height;
   if(!s)return turnBoard(t,W,H);if(slab.className)flat();
   let q=si,fx=null,p=0,ph=0;if(turn){if(!s.flip)turn=null;else{p=(t-turn.t)*(s.wipe||250)/1000;if(p>s.c*2)turn=null;else{ph=p>s.c?1:0;q=ph?si:turn.old;const e=p-ph*s.c;fx=(x,y,on)=>on&&(x<L.x0||(ph?x<e:x>=e))?1:0}}} // flip-dots clear and write from left to right; the number stays
   const{all,no,ic,I,t0,t1,th,g,text}=plate,L=all[q],k=L.rolls.length&&!still.matches?Math.floor(Math.max(0,t-due+(shots[si].ms||4000)-700)/45):0,key=[q,k,fx?Math.floor(p):'',W].join('|');if(key===mark)return;mark=key;
@@ -2418,17 +2503,18 @@ let fixed={};
 
 /* the bars. One low, wide panel. Bars are two dots wide, in the dots of the sign; old Škodas have a painted board, so their bars are paint */
 const bc=$('#pBars'),bg=bc.getContext('2d'),dc=$('#pDust'),dg=dc.getContext('2d');let G=null,FQ=null,V=[],top0=-33,bass=0,dust=[];
-function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:1;BW2=wide?2000:1300;if(T.s)measure();const rt=ratio(),br=wide?4.7:2.3; // both panels share one width with wide margins, and the pair always fits the window
-  const r=Math.floor(Math.min(wide?Math.max(innerWidth*.76,Math.min(innerWidth-64,680)):innerWidth-32,1520,Math.max(280,(innerHeight-(wide?150:210))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
+function size(){if(!d.open)return;const dpr=Math.min(2,devicePixelRatio||1),wide=innerWidth>700;sf=wide?.57:1;BW2=wide?2000:1300;if(T.s)measure();const rt=T.logo?wide?8.4:5.6:ratio(),br=wide?4.7:2.3; // both panels share one width with wide margins, and the pair always fits the window
+  const r=Math.floor(Math.min(wide?Math.max(innerWidth*.76,Math.min(innerWidth-64,680)):innerWidth-32,1520,Math.max(280,(innerHeight-(wide?150:210)-(T.logo?24:0))/(1/rt+1/br))));d.style.setProperty('--w',r+'px');
   sg.width=r*dpr;sg.height=Math.round(r/rt*dpr);mark='';
   const N=wide?63:48,cols=N*3-1,p=r*dpr/cols,R=Math.round(r/br*dpr/p),s=by(T.s);bc.width=r*dpr;bc.height=Math.round(R*p);
   const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c},m=p*.75;
   const col=(rows,led)=>{const c=cv(p*2+2*m,rows*p+2*m),g=c.getContext('2d');
+    if(T.logo){g.fillStyle=led;g.fillRect(m,m,Math.round(p*2),rows*p);return c} // solid white bars
     if(!s){g.fillStyle=led;g.fillRect(m,m,p*2,rows*p);g.globalCompositeOperation='destination-out';for(let i=0;i<rows*2;i++){const a=Math.abs(Math.sin(i*91.7)*24634.6)%1,b=Math.abs(Math.sin(i*37.3+1)*9634.1)%1;g.globalAlpha=.2+a*.45;g.fillRect(m+a*p*2,m+b*rows*p,(.1+b*.5)*p,(.06+a*.16)*p)}return c}
     const dotAt=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();s.flip?g.rect(x-r,y-r,2*r,2*r):g.arc(x,y,r,0,7);g.fill()};
     for(let y=0;y<rows;y++)for(let x=0;x<2;x++){const X=m+(x+.5)*p,Y=m+(y+.5)*p;if(!s.flip){const q=g.createRadialGradient(X,Y,p*.3,X,Y,p*1.1);q.addColorStop(0,led+'50');q.addColorStop(1,led+'00');g.fillStyle=q;g.fillRect(X-p*1.1,Y-p*1.1,p*2.2,p*2.2)}dotAt(X,Y,p*(s.flip?.43:.42),led);if(s.led)dotAt(X,Y,p*.16,s.led)}return c};
-  const led=s?s.num?TCOL.T:s.col:PAINT;G={N,p,R,m,s,strip:col(R,led)};if(V.length!==N)V=new Float32Array(N)
-  d.style.setProperty('--led',s?s.col:PAINT);dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
+  const led=T.logo?'#fff':s?s.num?TCOL.T:s.col:PAINT;if(T.logo){eg.width=innerWidth*dpr;eg.height=innerHeight*dpr;still2=''}G={N,p,R,m,s,strip:col(R,led)};if(V.length!==N)V=new Float32Array(N)
+  d.style.setProperty('--led',T.logo?led:s?s.col:PAINT);dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;if(!dust.length)dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random()**2,a:Math.random()*6.3}))}
 const hash=q=>{const v=Math.sin(q*127.1+11.7)*43758.5453;return v-Math.floor(v)},murmur=(i,t)=>{const a=t/170+hash(i)*9,k=Math.floor(a),u=a-k,v=hash(i*31+k)*(1-u)+hash(i*31+k+1)*u;return .02+.2*v**3*(1-.6*i/G.N)}; // while the music is written the bars stir a little, each by itself
 /* the bars: 20 Hz to 20 kHz with the same width for every octave, so a kick drum is a whole hill with a foot on both sides.
    7 dB more is twice as high, so a verse stays low and a drop stands out. High notes get a small lift for each octave, as they are quieter in all music */
@@ -2468,16 +2554,16 @@ function levels(dt,t){const{N}=G,on=!!src,wait=!buf&&want;let o=null;
   for(let i=0;i<N;i++){const u=on?Math.min(1,Math.max(.03,o[i])):wait?murmur(i,t):0,k=u-V[i];V[i]+=k*(1-Math.exp(-dt/(k>0?.018:.15)))}
   bass=on?V.slice(Math.floor(N*.1),Math.ceil(N*.28)).reduce((a,v)=>a+v,0)/N/.18:bass*.94}
 function drawBars(){const{N,p,R,m,strip,s}=G,w=bc.width,h=bc.height,lo=s&&!s.flip?m*.6:0,H=R*p+2*m;bg.clearRect(0,0,w,h);
-  for(let i=0;i<N;i++){const x=i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
+  for(let i=0;i<N;i++){const x=T.logo?Math.round(i*3*p)-m:i*3*p-m,y=1+V[i]*(R-3),n=s?Math.floor(y):y,f=y-n,k=n*p+lo;bg.globalAlpha=1;bg.drawImage(strip,0,H-m-k,strip.width,k+m,x,h-k,strip.width,k+m);
     if(s&&!s.flip&&f>.12){bg.globalAlpha=f;bg.drawImage(strip,0,H-m-p,strip.width,p,x,h-(n+1)*p,strip.width,p)}}
   bg.globalAlpha=1}
 function drawDust(dt){const w=dc.width,h=dc.height,k=w/innerWidth;dg.clearRect(0,0,w,h);dg.fillStyle='#fff';for(const q of dust){const v=still.matches?0:dt*(.006+q.z*.03)*(src?1+bass*3.5:.6);q.x+=v;q.y-=v*(.35+Math.sin(q.a)*.5);q.a+=dt*.3;if(q.vy){q.x+=q.vx*dt;q.y+=q.vy*dt;const f=Math.exp(-2.4*dt);q.vx*=f;q.vy=Math.abs(q.vy)<.002?0:q.vy*f}if(q.x>1.02)q.x=-.02;if(q.y<-.02)q.y=1.02;if(q.y>1.02)q.y=-.02;dg.globalAlpha=.1+q.z*.5;dg.beginPath();dg.arc(q.x*w,q.y*h,(.6+q.z*2.1)*k,0,7);dg.fill()}dg.globalAlpha=1}
-let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);if(src||turn)run2+=dt*1000;drawSign(run2);if(src&&t-sat>200){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
+let last=0;const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;levels(dt,t);drawBars();drawDust(dt);if(src||turn)run2+=dt*1000;drawSign(run2,dt);if(src&&t-sat>(T.logo?40:200)){sat=t;clockface()}if(src&&!d.classList.contains('idle')&&t-since>3500&&!d.querySelector('.hush:focus-visible,.hush :focus-visible'))d.classList.add('idle')};
 const wake=()=>{since=performance.now();d.classList.remove('idle')};
 
 const busy=q=>{$('#pP').setAttribute('aria-disabled',q);$('#pR').disabled=q};
-async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0;mark='';turn=null;due=run2+(shots[0].ms||4000);say();
-  $('#pT').textContent=`T${T.n} ${T.t}`;const about=`oft joy${T.x?(/^feat/.test(T.x)?' ':' · ')+T.x:''} · ${car(T).name}`,s=$('#pS');s.classList.remove('bad');s.textContent=T.mine||T.file?'Loading the music…':'Writing the music…';const total=()=>{digits($('#pD'),mmss(len(T)));$('#pR').max=len(T);clockface()};total();busy(true);want=go2;face();const h='#tracks/t'+T.n;if(location.hash!==h)history.replaceState(null,'',h);document.title=`T${T.n} ${T.t}, oft joy`;
+async function open(N,go2){const me=++job;stop();T=N;buf=null;held=0;plan();si=0;mark='';turn=null;due=run2+(shots[0].ms||4000);say();d.classList.toggle('ego',!!T.logo);eg.hidden=!T.logo;{const r=$('#pR'),q=T.logo?bc:$('#pA');if(q.nextElementSibling!==r)q.after(r)}if(slab.className)flat();if(T.logo){born[0]=run2;if(!still.matches)turn={old:-1,t:run2}}
+  $('#pT').textContent=TNAME(T);const about=T.logo?'oft joy':`oft joy${T.x?(/^feat/.test(T.x)?' ':' · ')+T.x:''} · ${car(T).name}`,s=$('#pS');s.classList.remove('bad');s.textContent=T.mine||T.file?'Loading the music…':'Writing the music…';const total=()=>{digits($('#pD'),mmss(len(T)));$('#pR').max=len(T);clockface()};total();busy(true);want=go2;face();const h='#tracks/'+TID(T);if(location.hash!==h)history.replaceState(null,'',h);document.title=TNAME(T)+', oft joy';
   if(!d.open){night(true);d.showModal();$('#pP').focus({focusVisible:false});cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop)}size();wake();
   if(go2)audio();try{const b=await get(T);if(me!==job)return;buf=b;total();s.textContent=about;busy(false);face();if(!document.activeElement||document.activeElement===document.body||document.activeElement===d)$('#pP').focus({focusVisible:false});if(want)play()}catch(e){if(me===job)s.classList.add('bad'),s.textContent='This browser could not write the music. Try a current Chrome, Edge, Firefox or Safari.'}}
 /* full screen: the button, F or a double click. The dialog itself may not fill the screen, but the box in it may. Where the browser cannot do it, there is no button */
@@ -2488,8 +2574,8 @@ for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 const night=q=>{const o=document.documentElement;o.classList.toggle('dark',q);$('meta[name=theme-color]').content=getComputedStyle(o).getPropertyValue('--bg').trim()};
 const close=()=>{if(isFull())leave();night(false);job++;want=0;stop();face();cancelAnimationFrame(raf);document.title=ROOM.title()};
 if(/^\/tracks\/?$/.test(location.pathname))history.replaceState(null,'','/#tracks');
-let early=1;ROOM.on('tracks',{in:build2});ROOM.sub(h=>{const m=/^#tracks\/t(\d+)$/.exec(h),N=m&&TRACKS.find(q=>q.n===m[1]),f=early;early=0;if(N){if(d.open&&T===N)return;fromList=!f;open(N,!!navigator.userActivation?.hasBeenActive)}else if(d.open)d.close()});
-d.addEventListener('close',()=>{close();if(/^#tracks\//.test(location.hash)){if(fromList)history.back();else history.replaceState(null,'','#tracks')}$(`#tl a[href="#tracks/t${T.n}"]`)?.focus({preventScroll:true})});
+let early=1;ROOM.on('tracks',{in:build2});ROOM.sub(h=>{const m=/^#tracks\/(\w+)$/.exec(h),N=m&&TRACKS.find(q=>TID(q)===m[1]),f=early;early=0;if(N){if(d.open&&T===N)return;fromList=!f;open(N,!!navigator.userActivation?.hasBeenActive)}else if(d.open)d.close()});
+d.addEventListener('close',()=>{close();if(/^#tracks\//.test(location.hash)){if(fromList)history.back();else history.replaceState(null,'','#tracks')}$(`#tl a[href="#tracks/${TID(T)}"]`)?.focus({preventScroll:true})});
 $('#pX').onclick=()=>d.close();$('#pP').onclick=()=>{if(!buf){audio();want=!want;face()}else src?stop():play()};$('#pB').onclick=()=>pos()>3?seek(0):open(near(T,-1),1);$('#pN').onclick=()=>open(near(T,1),1);$('#pR').oninput=e=>seek(+e.target.value);
 /* your own files, from the button or dropped on the player: the first replaces the music of this track, the others the tracks after it. They stay in this browser tab */
 let hint=0;const take=async list=>{const fs=[...list].filter(f=>/^audio\//.test(f.type)||MIME.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).slice(0,TRACKS.length),bad=[...list].filter(f=>!fs.includes(f)).map(f=>f.name),at=T;let k=0;
@@ -2507,7 +2593,7 @@ UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses',
 document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+p.id.slice(2))});
 
 /* ---------- home: trolleybuses drive in one after another, each with the next track on its signs ---------- */
-{const seat=$('#seat'),stage=$('#stage'),view=$('#view'),now=$('#nowT'),RIDE=TRACKS.filter(T=>!/\?/.test(T.t));let i=RIDE.findIndex(T=>T.m==='trollino18')-1,timer=0,kept2=null,live=null;
+{const seat=$('#seat'),stage=$('#stage'),view=$('#view'),now=$('#nowT'),RIDE=TRACKS.filter(T=>!T.logo&&!/\?/.test(T.t));let i=RIDE.findIndex(T=>T.m==='trollino18')-1,timer=0,kept2=null,live=null;
   const wayOf=T=>(ROUTES.find(q=>q[4]==='T'&&q[0]===T.n&&T.t.startsWith(q[3])&&T.t.endsWith(q[1]))||ROUTES.find(q=>q[4]==='T'&&q[0]===T.n)||[,,T.t.replace('–',' – ')])[2];
   const dress=T=>{const to=T.t.split('–').pop().toLocaleUpperCase('lt'),b=wayOf(T);BOARD.set(T.n,T.t.replace('–',' – ').toLocaleUpperCase('lt'),b.split(' – ').filter(q=>!T.t.includes(q)).join(' – '));signs.forEach(s=>{s.rn=T.n;s.ac=null;if(s.via==='a')set(s,T.n,b,to,false);else set(s,T.n,to,s.via?b:'',false)})};
   const say=T=>{const old=now.lastElementChild,e=document.createElement('div');e.innerHTML=`T${T.n} <span lang="lt">${T.t}</span><small>Track by oft joy. ${MODELS.find(m=>m.id===T.m).name}</small>`;now.append(e);$('#nowP').href='#tracks/t'+T.n;$('#nowP').setAttribute('aria-label',`Play T${T.n} ${T.t}`);
@@ -2522,7 +2608,7 @@ document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel'
   function blocks(){const side=MODELS.map(m=>{const t=art(m,'L',1,{ink:'#fff',paper:'#cf1720'},1.7);return`<img alt="" src="${artUrl(t)}" style="--v:${artW(t)};--L:${m.body.L/1000}">`}).join('');
     const front=MODELS.map(m=>{const t=art(m,'F',0,{ink:'#171d3f'},1.6);return`<a href="#models/${m.id}" aria-label="${m.name} in 3D" title="${m.name}" style="--v:${artW(t)}"><img alt="" src="${artUrl(t)}"></a>`}).join('');
     $('#blocks').innerHTML=BLOCK('signs','Signs','Write anything on the signs of Vilnius buses and trolleybuses.',{w:7,b:'#121316',f:'#f4f2ea',h:430},`<div class="live"><canvas></canvas><div class="ctl">${UI.field('t','Number and text',{ph:'7 Stotis',max:60})}</div></div>`)
-      +BLOCK('tracks','Tracks','16 tracks by oft joy, each named after a trolleybus route.',{w:5,b:'#f4f3ec',f:'#b9141c',h:430},`<div class="nums live">${TRACKS.map(T=>`<a href="#tracks/t${T.n}" aria-label="Play T${T.n} ${T.t==='???'?'':T.t}">${T.n}</a>`).join('')}</div>`)
+      +BLOCK('tracks','Tracks','17 tracks by oft joy, 16 of them named after trolleybus routes.',{w:5,b:'#f4f3ec',f:'#b9141c',h:430},`<div class="nums live">${TRACKS.map(T=>`<a href="#tracks/${TID(T)}" aria-label="Play ${TNAME(T).replace('???','')}">${T.logo?EGO.svg():T.n}</a>`).join('')}</div>`)
       +BLOCK('museum','Museum','What Vilnius paid for its buses, trolleybuses, screens and dashboards.',{w:12,b:'#cf1720',f:'#fff',h:400},`<div class="parade"><div>${side}${side}</div></div>`)
       +BLOCK('models','3D models','Seven trolleybuses to turn, light up and download.',{w:8,b:'#cdd9e6',f:'#171d3f',h:400},`<div class="fronts live">${front}</div>`)
       +BLOCK('oftjoy','oft joy','The artist behind the tracks.',{w:4,b:'#ffd21f',f:'#17181b',h:400},'<canvas class="live"></canvas>');
