@@ -6,7 +6,7 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 
 ## The rooms
 
-The site is one file with eight rooms. The line of stops at the top takes you between six of them. EGOTRIP and VAR open from Home or Tracks.
+The site is one file with nine rooms. The line of stops at the top takes you between six of them. Wallpapers, EGOTRIP and VAR open from Home or Tracks.
 
 | Room | What is there |
 | --- | --- |
@@ -15,6 +15,7 @@ The site is one file with eight rooms. The line of stops at the top takes you be
 | [Models](https://vilnius.oftjoy.com/#models) | Seven trolleybuses in 3D or as line drawings |
 | [Museum](https://vilnius.oftjoy.com/#museum) | What Vilnius runs and what it paid, shown on the signs themselves, with the inside screens and dashboards |
 | [Tracks](https://vilnius.oftjoy.com/#tracks) | The tracklist and its player |
+| [Wallpapers](https://vilnius.oftjoy.com/#wallpapers) | Lock screens, Mac wallpapers, covers, stories, posters and shirt prints to change and download |
 | [EGOTRIP](https://vilnius.oftjoy.com/#egotrip) | The logo of the last track: the original, the 3D one and five fast versions, as SVG files to download |
 | [VAR](https://vilnius.oftjoy.com/#var) | The album title in different fonts on the same cover, with room to try your own font files |
 | [oft joy](https://vilnius.oftjoy.com/#oftjoy) | The artist. More to come. |
@@ -30,6 +31,7 @@ The sources are behind the "Sources" button at the bottom of the page.
 - See the route colours: red for trolleybuses, blue for buses, green for fast G buses, yellow on black for night buses. The digit of a night route can be level or raised: N1 or N¹.
 - Edit one sign at a time: front, side, rear and inside. The older signs are there too.
 - Make a one-minute music video of any route.
+- Make a wallpaper: a trolleybus at night, a wall of LEDs, a route on the map, a number, the title, place names, an inside screen or the EGOTRIP logo. Drag it, change the colour and download a PNG. The drawn designs also come as SVG. The phone preview shows a clock and notifications, and neither is in the file.
 - Play the tracklist: 16 tracks named after trolleybus routes, each with its own trolleybus and sign, and EGOTRIP with a 3D logo.
 
 ## Trolleybuses
@@ -131,7 +133,11 @@ This is an unofficial project. The City of Vilnius, its transport authority JUDU
 
 ## Fonts
 
-The [fonts](fonts) folder holds the free fonts of the VAR room, each with its own open licence (SIL OFL). Alphazet by [Type Forward](https://typeforward.com) is not in it: its licence allows graphics, but not sharing the file.
+The [fonts](fonts) folder holds the free fonts of the VAR room, each with its own open licence (SIL OFL). Alphazet by [Type Forward](https://typeforward.com) is not in it: its licence allows graphics, but not sharing the file. Satoshi by Indian Type Foundry is not in it either. It is free to use, but its licence (ITF Free Font License) is not open, so the page holds only the drawn title.
+
+## Map
+
+The map of Vilnius in the Wallpapers room is made from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, under the Open Database License. Every map wallpaper has this credit in small letters at the bottom. Keep it when you share or print one.
 
 ## License
 
