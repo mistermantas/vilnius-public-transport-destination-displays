@@ -48,7 +48,9 @@ p{margin:0;text-wrap:pretty}a{color:inherit;text-decoration-color:color-mix(in s
 @media(hover:hover) and (pointer:fine){.btn:hover:enabled,a.btn:hover{background:var(--soft)}.btn.main:hover:enabled,a.btn.main:hover{background:var(--acc2)}.btn.soft:hover:enabled{background:var(--soft2)}.btn.soft[aria-expanded=true]:hover:enabled{background:var(--sel)}a:hover{text-decoration-color:currentColor}.seg button:hover{color:var(--acc)}}
 /* segmented control and tabs */
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:14px;background:var(--card);box-shadow:var(--up)}.seg::-webkit-scrollbar{display:none}
-.seg.flat{background:var(--soft);box-shadow:none}
+.seg.flat{background:var(--soft);box-shadow:none}.seg:is(.ml,.mr){--a:0px;--z:0px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--z)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--z)),transparent)}.seg.ml{--a:44px}.seg.mr{--z:44px}
+/* tabs that stay under the line of stops while you scroll through a long list on a phone */
+.stick{margin:34px 0 28px}
 .seg>div{position:relative;display:flex;width:max-content;min-width:100%;padding:4px}
 .seg button,.seg i{flex:1 0 auto;display:grid;place-items:center;height:40px;padding:0 15px;border:0;border-radius:10px;background:none;color:var(--onc);font-weight:600;font-size:14px;font-style:normal;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .seg button:focus-visible{outline-offset:-3px}
@@ -157,7 +159,7 @@ section.part{padding-top:clamp(52px,7vw,92px)}
 .fronts{display:flex;align-items:end;margin:0 -12px -28px}.fronts a{flex:var(--v) 1 0;min-width:0;text-decoration:none;touch-action:manipulation;overflow:hidden;border-radius:12px}.fronts img{display:block;width:134%;margin:0 -17%;transition:transform 260ms var(--out);transform:translateY(2.4%)}.fronts a:focus-visible{outline-color:#171d3f;outline-offset:-2px}
 @media(hover:hover) and (pointer:fine){.fronts a:hover img{transform:translateY(-3%)}}
 /* ---------- signs ---------- */
-.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px;align-items:start;padding-bottom:72px}.panel .big{grid-column:1/-1}#tabs{margin:34px 0 28px}#rSigns .head1{padding-bottom:20px}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px;align-items:start;padding-bottom:72px}.panel .big{grid-column:1/-1}#rSigns .head1{padding-bottom:20px}
 /* ---------- museum ---------- */
 .hallh{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:22px}.hallh h2{font-size:clamp(26px,2.6vw,34px)}.part2{padding-top:clamp(76px,9vw,128px)}
 .hall{--m:clamp(25px,min(4.7vw,6.9svh),88px);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;outline-offset:-4px;padding-bottom:4px}.hall::-webkit-scrollbar{display:none}.hall.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
@@ -169,7 +171,7 @@ canvas.led{display:block;width:100%;border-radius:8px;background:#070808}.tag>ca
 .wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4.6vw,64px) clamp(20px,2.4vw,32px);margin-block:0;padding-top:0;padding-bottom:0;list-style:none}.wall>*{grid-column:span var(--w);min-width:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:16px}.wall>*>:first-child{align-self:end}
 .thing canvas{display:block;width:100%}.thing svg{display:block;width:100%;height:auto;overflow:visible}.thing .lcd svg{box-shadow:none}.thing .needle{transform-box:view-box;transform:rotate(var(--v))}.see .needle{animation:ignite 1900ms var(--io)}@keyframes ignite{0%{transform:rotate(var(--lo))}48%{transform:rotate(var(--hi))}}
 .thing .lamp{opacity:1}.see .lamp{animation:lamp 1500ms steps(1)}@keyframes lamp{0%{opacity:.12}16%{opacity:1}}
-#rMuseum{padding-bottom:96px;overflow-x:clip}
+#rMuseum{padding-bottom:96px;overflow-x:clip}@media(min-width:901px){#mBar,#hNo{display:none}}
 /* ---------- tracks: lines of a painted route board ---------- */
 .tl{list-style:none;margin:0;padding:0 0 72px}.tl li{border-top:2px solid var(--line)}
 .tl a{display:grid;grid-template-columns:92px minmax(0,1fr) 260px 64px;align-items:center;gap:24px;min-height:98px;padding:12px 16px;margin:0 -16px;border-radius:16px;text-decoration:none;touch-action:manipulation;transition:background-color 160ms ease,transform 140ms var(--out)}.tl a:active{transform:scale(.99)}
@@ -229,6 +231,26 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
 
 .title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px}.title p{margin:0;font-size:17px;line-height:1.4;max-width:34ch;text-wrap:balance}@media(min-width:901px){.title p{text-align:right}}
 @media(min-width:901px){.title{right:max(24px,calc(50vw - 596px))}}
+/* ---------- small screens ---------- */
+@media(max-width:900px),(max-height:500px){body{padding-bottom:0}.foot{position:static;view-transition-name:none}}
+@media(max-width:900px){
+ .stick{position:sticky;z-index:4;top:var(--top);margin:14px 0 16px;padding-top:8px;padding-bottom:12px;background:var(--bg)}#mBar.stick{margin:0 auto}#rSigns .stick{margin-inline:-8px;padding-inline:8px}.tag>canvas.led{width:100%}
+ .bar form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.bar form>*{grid-column:span 4;min-width:0}.bar form>.mid~.mid,.bar .num,#reset{grid-column:span 2}.bar .num~.txt1~.grow{grid-column:1/-1}
+ #rMuseum{padding-bottom:56px}.mhall:not(.open){display:none}.mhall .hallh{padding-top:8px;padding-bottom:16px}.mhall h2,.mhall .part2{display:none}#hNo{align-self:center;font:600 16px/1 Mont,Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}.wall{padding-top:12px}}
+@media(max-width:700px){
+ .head1{gap:10px;padding-top:24px;padding-bottom:18px}.head1 p{font-size:16px}
+ /* one trolleybus fills the screen; the scale is the same for all, set by the longest */
+ .hall{--m:calc((100vw - 40px)/18.2);scroll-snap-type:x mandatory}.road{gap:40px;padding:0 20px}.road li{width:calc(100vw - 40px);scroll-snap-stop:always}.car{margin:0 auto}.tag{margin-top:20px}
+ /* name on the left, price on the right */
+ :is(#road,#wall,#things .wide2) .lab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:baseline}:is(#road,#wall,#things .wide2) .lab p{grid-column:1/-1}:is(#road,#wall,#things .wide2) .lab .eur{grid-area:1/2;margin:0;max-width:46vw;font-size:21px;text-align:right}:is(#road,#wall,#things .wide2) .lab .eur.no{font-size:14px}
+ .lab h3{font-size:18px}.wall{gap:32px 16px}.wall>*{row-gap:12px}#things>*{grid-column:span 6}#things>:is(.wide2,:first-child,:last-child,:has([data-k])){grid-column:1/-1}#things>:not(.wide2) h3{font-size:16px}
+ #things>:last-child{grid-template:auto/repeat(2,minmax(0,1fr));grid-row:auto;column-gap:16px;align-items:center}#things>:last-child>*{align-self:center}
+ .block>canvas.live{width:100%}#views button,#views i{padding:0 8px;font-size:13px}#views{flex:1}
+ .title h1{font-size:30px}.title span{display:none}.stage{padding-top:16px}#view{height:min(36svh,84vw)}.dock>div:last-child .row+.row{display:grid;grid-template-columns:1fr 1fr}.dock .sw.box{justify-content:center}#get{grid-column:1/-1}}
+@media(max-width:374px){.line a{font-size:11px;letter-spacing:-.02em}.seg button,.seg i{padding:0 10px;font-size:13px}#views button,#views i{padding:0 5px;font-size:12px}:is(#road,#wall,#things .wide2) .lab .eur.no{grid-area:auto/1/auto/-1;max-width:none;text-align:left}}
+/* a phone on its side */
+@media(max-height:500px){:root{--top:62px}.hero{min-height:280px}.hero h1{top:0;font-size:min(11vw,27svh);line-height:1.1;white-space:nowrap}.hero #view{position:absolute;inset:24% 0 0;height:auto}.now{bottom:14px}.stick{position:static}}
+@media(max-height:500px) and (max-width:900px){#view{height:64svh}}
 </style>
 </head>
 <body>
@@ -252,13 +274,13 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
     <button type="button" class="btn soft" id="reset">Reset</button>
     <button type="button" class="btn main" id="aV">Make a video</button>
   </form></div>
-  <div class="wide"><div id="tabs"></div>
+  <div class="wide"><div class="stick"><div id="tabs"></div></div>
     <div class="panel" id="g-trolley"></div><div class="panel" id="g-inner" hidden></div><div class="panel" id="g-other" hidden></div><div class="panel" id="g-extra" hidden></div></div>
 </section>
 
 <section class="room" id="rModels" data-room="models" tabindex="-1" aria-labelledby="top" hidden>
   <div class="stage" id="stage">
-  <div class="title"><h1 id="top">Trolleybuses in 3D</h1><p>Drag to turn. Download the 3D model or a line drawing.</p></div>
+  <div class="title"><h1 id="top">Trolleybuses in 3D</h1><p>Drag to turn. <span>Download the 3D model or a line drawing.</span></p></div>
   <div id="view"><canvas id="wire" aria-hidden="true"></canvas><canvas id="gl" tabindex="0" role="img" aria-label="3D trolleybus. Drag it or use the arrow keys to turn it."></canvas><div id="draw"></div></div>
   <div class="dock">
     <div><div class="head"><div id="who" aria-live="polite"></div><div id="lights"></div></div><div id="mods"></div></div>
@@ -269,10 +291,11 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
 
 <section class="room" id="rMuseum" data-room="museum" tabindex="-1" aria-labelledby="h1m" hidden>
   <div class="wide head1"><h1 id="h1m">Museum</h1><p>What Vilnius runs and what it paid. The signs show the price of one vehicle, without VAT.</p></div>
-  <div class="wide hallh"><h2 id="hA">Trolleybuses</h2><div class="row"><button type="button" class="btn ico" id="hP" aria-label="Previous trolleybus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="btn ico" id="hN" aria-label="Next trolleybus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-  <div class="hall" id="hall" tabindex="0" role="region" aria-labelledby="hA"><ol class="road" id="road"></ol></div>
-  <div class="wide hallh part2"><h2 id="hB">Buses</h2></div><ul class="wall wide" id="wall" aria-labelledby="hB"></ul>
-  <div class="wide hallh part2"><h2 id="hC">Screens and dashboards</h2></div><ul class="wall wide" id="things" aria-labelledby="hC"></ul>
+  <div class="stick wide" id="mBar"><div id="mTabs"></div></div>
+  <div id="m-a" class="mhall"><div class="wide hallh"><h2 id="hA">Trolleybuses</h2><p id="hNo" aria-live="polite"></p><div class="row"><button type="button" class="btn ico" id="hP" aria-label="Previous trolleybus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="btn ico" id="hN" aria-label="Next trolleybus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <div class="hall" id="hall" tabindex="0" role="region" aria-labelledby="hA"><ol class="road" id="road"></ol></div></div>
+  <div id="m-b" class="mhall"><div class="wide hallh part2"><h2 id="hB">Buses</h2></div><ul class="wall wide" id="wall" aria-labelledby="hB"></ul></div>
+  <div id="m-c" class="mhall"><div class="wide hallh part2"><h2 id="hC">Screens and dashboards</h2></div><ul class="wall wide" id="things" aria-labelledby="hC"></ul></div>
 </section>
 
 <section class="room" id="rTracks" data-room="tracks" tabindex="-1" aria-labelledby="h1t" hidden>
@@ -727,7 +750,10 @@ const UI={
     const go=(v,snap)=>{if(v===cur&&!snap)return;me.set(v,snap);on(v)};
     el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v,e.detail===0)});
     el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const i=bs.indexOf(document.activeElement),b=bs[(i+d+bs.length)%bs.length];b.focus();go(b.dataset.v,1)});
-    me.items(items);new ResizeObserver(()=>place(1)).observe(el);return me}
+    const more=()=>{el.classList.toggle('ml',el.scrollLeft>6);el.classList.toggle('mr',el.scrollLeft<el.scrollWidth-el.clientWidth-6)};el.addEventListener('scroll',more,{passive:true});
+    me.items(items);new ResizeObserver(()=>{place(1);more()}).observe(el);return me},
+  /* after a change of tab: go back to the start of the new part if you were further down */
+  start(bar,part){const y=part.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;if(y<0)scrollBy({top:y-20,behavior:'instant'})}
 };
 /* a field with a search. list(text) gives [[group or '', [[value, html, name], ...]], ...] and text(value) is what the closed field shows */
 let combos=0;
@@ -2598,7 +2624,7 @@ d.addEventListener('pointermove',wake);d.addEventListener('pointerdown',wake);d.
 new ResizeObserver(()=>size()).observe(d);fonts.finally(()=>{mark=''})}
 
 /* the tabs above the signs */
-UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses','g-trolley'],['inner','Inside screens','g-inner'],['other','Electric MAN','g-other'],['extra','Older signs','g-extra']],value:'trolley',on:v=>{document.querySelectorAll('.panel').forEach(p=>{const y=p.id==='g-'+v;p.hidden=!y;if(y)p.animate(still.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})})}});
+UI.seg($('#tabs'),{label:'Signs',tabs:1,flat:1,items:[['trolley','Trolleybuses','g-trolley'],['inner','Inside screens','g-inner'],['other','Electric MAN','g-other'],['extra','Older signs','g-extra']],value:'trolley',on:v=>{document.querySelectorAll('.panel').forEach(p=>{const y=p.id==='g-'+v;p.hidden=!y;if(y)UI.start($('#tabs').parentNode,p);if(y)p.animate(still.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.23,1,.32,1)'})})}});
 document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+p.id.slice(2))});
 
 /* ---------- home: trolleybuses drive in one after another, each with the next track on its signs ---------- */
@@ -2656,12 +2682,15 @@ const usd=n=>'€'+n.toLocaleString('en-US'),text=(n,how)=>n?`<p class="eur">${(
 const PRICE=id=>{const r=signs.find(s=>s.id===id).r;return{f:id==='ng'?['eurn']:['eur23','eur','eur14','eurn'].slice(r>25?0:r>15?1:2)}};
 const boardSvg=(n,a,b)=>{let o=rc(0,0,BW,BH,'#f4f3ec');board({n,a,b},(d,q,w,c,e)=>o+=`<path d="${d}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(3)})" stroke="${c}" stroke-width="${(w/q.s).toFixed(2)}" stroke-opacity="${e}" stroke-linejoin="round" fill="none"/>`);return`<div class="board"><svg viewBox="0 0 1000 250" role="img" aria-label="Route board: ${n} ${a}">${o}</svg></div>`};
 let built=0,cars9=[],live=[],beat=0;
+/* on a phone or a small tablet the halls are tabs, on a large screen they follow each other */
+const hallOf=v=>{for(const e of document.querySelectorAll('.mhall'))e.classList.toggle('open',e.id==='m-'+v)};hallOf('a');
+UI.seg($('#mTabs'),{label:'Halls',tabs:1,items:[['a','Trolleybuses','m-a'],['b','Buses','m-b'],['c','Screens','m-c']],value:'a',on:v=>{hallOf(v);const p=$('#m-'+v);UI.start($('#mBar'),p);p.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease'})}});
 const make=()=>{built=1;
   $('#road').innerHTML=T9.map(([id,name,maker,n,count,note,sg,no,to,b])=>{const m=MODELS.find(q=>q.id===id);return`<li style="--L:${m.body.L/1000}"><div class="car"></div><div class="tag">${sg==='board'?boardSvg(no,to,b):'<canvas></canvas>'}${lab(name,maker,n,count,note)}</div></li>`}).join('');
   /* one trolleybus at a time raises its poles to the wires, and its sign changes from the route to the price */
   const hall=$('#hall'),li=[...$('#road').children],wall=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#cf1720';cars9=li.map((e,j)=>{const m=MODELS.find(q=>q.id===T9[j][0]),c=$('canvas',e),o={e,m,box:$('.car',e),v:0,to:0,s:0,at:0,on:0,d:T9[j].slice(6,9).concat(T9[j][3])};if(c){o.s=0;o.sg=UI.sign(c,T9[j][6])}o.draw=()=>o.box.innerHTML=art(m,'L',Math.max(.004,o.v),{ink:'#fff',paper:wall},1.25,'h');o.draw();if(o.sg)o.sg.say({n:o.d[1],a:o.d[2]},{},1);return o});
   let raf=0,lt=0,at=-1;const move=t=>{raf=0;const dt=Math.min(.03,(t-lt)/1000||.016);lt=t;let busy=0;for(const o of cars9){if(o.v===o.to&&!o.s)continue;o.s+=((o.to-o.v)*42-o.s*11)*dt;o.v+=o.s*dt;if(Math.abs(o.to-o.v)<.002&&Math.abs(o.s)<.01||still.matches){o.v=o.to;o.s=0}else busy=1;o.v=Math.min(1,o.v);o.draw()}if(busy)raf=requestAnimationFrame(move)};
-  const find=()=>{if(!hall.clientWidth)return;const c=hall.scrollLeft+hall.clientWidth/2,end=hall.scrollWidth-hall.clientWidth;let b=0,bd=1e9;li.forEach((e,j)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=j}});if(hall.scrollLeft>=end-2&&end>0)b=li.length-1;if(hall.scrollLeft<=2)b=0;if(b===at)return;at=b;cars9.forEach((o,j)=>{o.to=j===b?1:0;o.e.classList.toggle('at',j===b);const y=j===b;if(o.sg&&o.d[3]&&o.on!==y){o.on=y;o.sg.say(y?{n:o.d[1],a:euro(o.d[3])}:{n:o.d[1],a:o.d[2]},y?PRICE(o.d[0]):{})}});$('#hP').disabled=b===0;$('#hN').disabled=b===li.length-1;if(!raf)raf=requestAnimationFrame(move)};
+  const find=()=>{if(!hall.clientWidth)return;const c=hall.scrollLeft+hall.clientWidth/2,end=hall.scrollWidth-hall.clientWidth;let b=0,bd=1e9;li.forEach((e,j)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=j}});if(hall.scrollLeft>=end-2&&end>0)b=li.length-1;if(hall.scrollLeft<=2)b=0;if(b===at)return;at=b;cars9.forEach((o,j)=>{o.to=j===b?1:0;o.e.classList.toggle('at',j===b);const y=j===b;if(o.sg&&o.d[3]&&o.on!==y){o.on=y;o.sg.say(y?{n:o.d[1],a:euro(o.d[3])}:{n:o.d[1],a:o.d[2]},y?PRICE(o.d[0]):{})}});$('#hNo').textContent=`${b+1} of ${li.length}`;$('#hP').disabled=b===0;$('#hN').disabled=b===li.length-1;if(!raf)raf=requestAnimationFrame(move)};
   const to=j=>{const e=li[Math.max(0,Math.min(li.length-1,j))];hall.scrollTo({left:e.offsetLeft+e.offsetWidth/2-hall.clientWidth/2,behavior:still.matches?'auto':'smooth'})};
   $('#hP').onclick=()=>to(at-1);$('#hN').onclick=()=>to(at+1);hall.addEventListener('scroll',find,{passive:true});new ResizeObserver(find).observe(hall);
   hall.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target===hall){e.preventDefault();to(at+d)}};
