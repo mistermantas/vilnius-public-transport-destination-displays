@@ -6,7 +6,7 @@ Open [vilnius.oftjoy.com](https://vilnius.oftjoy.com), or download `index.html` 
 
 ## The rooms
 
-The site is one file with six rooms. The line of stops at the top takes you between them.
+The site is one file with seven rooms. The line of stops at the top takes you between six of them. EGOTRIP opens from Home or Tracks.
 
 | Room | What is there |
 | --- | --- |
@@ -15,6 +15,7 @@ The site is one file with six rooms. The line of stops at the top takes you betw
 | [Models](https://vilnius.oftjoy.com/#models) | Seven trolleybuses in 3D or as line drawings |
 | [Museum](https://vilnius.oftjoy.com/#museum) | What Vilnius runs and what it paid, shown on the signs themselves, with the inside screens and dashboards |
 | [Tracks](https://vilnius.oftjoy.com/#tracks) | The tracklist and its player |
+| [EGOTRIP](https://vilnius.oftjoy.com/#egotrip) | The logo of the last track: the original, the 3D one and five fast versions, as SVG files to download |
 | [oft joy](https://vilnius.oftjoy.com/#oftjoy) | The artist. More to come. |
 
 The sources are behind the "Sources" button at the bottom of the page.

@@ -23,6 +23,7 @@
 :root[data-room=models]:has(.night:not(.lines)){--bg:#232c4c;--ink:#f2f4fb;--mut:#b9c1dc;--line:#3b4569;--ring:#fff}
 :root[data-room=museum]{--bg:#cf1720;--ink:#fff;--mut:#ffe4e1;--line:#e2656b;--ring:#fff;--acc:#fff;--acc2:#ffe4e1;--onacc:#a90f17}
 :root[data-room=tracks]{--bg:#f4f3ec;--ink:#b9141c;--mut:#7d3b3d;--line:#dcc9c0;--ring:#171d3f}
+:root[data-room=egotrip]{--bg:#060607;--ink:#fff;--mut:#a9acb4;--line:#26272b;--card:#26282d;--onc:#fff;--soft:#212327;--soft2:#33363c;--ring:#fff;--acc:#fff;--acc2:#dcdde0;--onacc:#060607}
 :root[data-room=oftjoy]{--bg:#ffd21f;--ink:#17181b;--mut:#4f4100;--line:#d9ae00;--ring:#17181b;--acc:#17181b;--acc2:#33353b}
 :root{accent-color:var(--acc)}
 *{box-sizing:border-box}
@@ -178,6 +179,19 @@ canvas.led{display:block;width:100%;border-radius:8px;background:#070808}.tag>ca
 .tl .ego svg{grid-column:1/4;justify-self:start;height:44px;width:auto;max-width:100%}.tl i{font:700 58px/1 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .tl b{display:block;font:700 clamp(20px,2.3vw,30px)/1.15 Mont,Montserrat,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}.tl small{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:var(--mut)}.tl img{display:block;height:auto;margin-left:auto;mix-blend-mode:multiply}.tl time{text-align:right;font-variant-numeric:tabular-nums;font-size:16px;color:var(--mut)}
 @media(hover:hover) and (pointer:fine){.tl a:hover{background:#fff}.tl img{transition:transform 420ms var(--spring)}.tl a:hover img{transform:translateX(-14px)}}
+.more{padding-bottom:72px}.tl:has(+.more){padding-bottom:28px}
+/* ---------- egotrip: every logo on its own sheet, black and white in turn ---------- */
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.logo{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:clamp(300px,33vw,560px);padding:0 max(24px,calc(50vw - 596px)) 22px;background:#060607;color:#fff;overflow:hidden}
+.logo.full{grid-column:1/-1;min-height:clamp(340px,44vw,700px)}.logo:not(.full){padding-inline:clamp(20px,3.4vw,52px)}
+.logo.inv{background:#fff;color:#060607;--ink:#060607;--mut:#5a5c62;--soft:#ececee;--soft2:#dcdcdf;--ring:#060607}
+.logo>.art{display:grid;place-items:center;min-width:0;padding:40px 0 18px}.logo>.art svg{display:block;width:100%;height:auto;overflow:visible}.logo.full>.art svg{width:86%}
+.logo>.row{position:relative;justify-content:space-between}.logo h2{font-size:19px;letter-spacing:-.015em}.logo .btn{color:var(--ink)}
+.logo canvas{position:absolute;inset:0;width:100%;height:100%}
+.logo .b,.logo .ring{opacity:0}.logo.see .b{opacity:1;animation:slice 620ms var(--out) calc(var(--i)*38ms) backwards}.logo.see .ring{opacity:1;animation:ring 520ms var(--out) 300ms backwards}
+@keyframes slice{from{transform:translateX(var(--x));opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.05)}}.logo .ring{transform-origin:50% 50%}
+.block .word{display:block}.block .word svg{display:block;width:100%;height:auto}
+@media(max-width:700px){.logo.turn{background:#060607;color:#fff;--ink:#fff;--soft:#212327;--ring:#fff}.logo.turn+.logo{background:#fff;color:#060607;--ink:#060607;--soft:#ececee;--ring:#060607}.logos{grid-template-columns:minmax(0,1fr)}.logo,.logo.full{min-height:250px;padding:0 20px 16px}.logo.full:has(canvas){min-height:min(110vw,60svh)}.logo>.art{padding-top:30px}.logo.full>.art svg{width:100%}}
 /* ---------- oft joy ---------- */
 .joy{display:grid;align-content:center;gap:clamp(24px,4svh,44px);padding-top:28px;padding-bottom:28px}.joy canvas{display:block;width:100%;touch-action:pan-y}.joy p{max-width:44ch;font-size:clamp(18px,1.7vw,22px);line-height:1.4}
 .joy .row{justify-content:space-between;gap:20px 40px}
@@ -300,7 +314,11 @@ dialog[open]{opacity:1;transform:none;transition-duration:280ms}dialog::backdrop
 
 <section class="room" id="rTracks" data-room="tracks" tabindex="-1" aria-labelledby="h1t" hidden>
   <div class="wide head1"><h1 id="h1t">Tracks</h1><p>17 tracks by oft joy, 16 of them named after trolleybus routes. The music is a demo for now.</p></div>
-  <div class="wide"><ol class="tl" id="tl"></ol></div>
+  <div class="wide"><ol class="tl" id="tl"></ol><p class="more"><a class="btn main" href="#egotrip">EGOTRIP logos</a></p></div>
+</section>
+
+<section class="room" id="rEgo" data-room="egotrip" tabindex="-1" aria-labelledby="h1e" hidden>
+  <h1 id="h1e" class="vh">EGOTRIP</h1><div class="logos" id="logos"></div>
 </section>
 
 <section class="room joy wide" id="rJoy" data-room="oftjoy" tabindex="-1" aria-labelledby="h1j" hidden>
@@ -755,6 +773,7 @@ const UI={
   /* after a change of tab: go back to the start of the new part if you were further down */
   start(bar,part){const y=part.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;if(y<0)scrollBy({top:y-20,behavior:'instant'})}
 };
+UI.save=(data,type,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 /* a field with a search. list(text) gives [[group or '', [[value, html, name], ...]], ...] and text(value) is what the closed field shows */
 let combos=0;
 UI.combo=(el,{label,ph,none,list,text,on})=>{const id='cb'+ ++combos;
@@ -1926,8 +1945,7 @@ const bus=(()=>{
     ['h','Headlights','#5be08a','<path d="M13 5h1.5a7 7 0 0 1 0 14H13c-1.6-4.4-1.6-9.6 0-14zM9 6.5 3 8M8.5 12H3M9 17.5 3 19"/>'],['c','Lights inside','#ffd166','<path d="M9 17.5c0-2.5-3-3.8-3-7.5a6 6 0 0 1 12 0c0 3.7-3 5-3 7.5zM9.5 21h5"/>'],['b','Brake lights','#ff6b61','<circle cx="12" cy="12" r="6"/><path d="M12 9v3.5M12 15v.01M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14"/>']],
     on:v=>{lit=v;shine(v);stage.classList.toggle('night',!!dusk.to);const q=v.find(k=>'LHR'.includes(k))||'';if(still.matches)dusk.jump(dusk.to);if(q!==sig){sig=q;blink=1;sig0=last;signal()}dirty=1}});
   $('#up').onchange=e=>{up.to=+e.target.checked;if(still.matches)up.jump(up.to);sheet();dirty=1};
-  const save=(data,type,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-  get.textContent='Download 3D';get.onclick=async()=>{const u=up.to,end=u?'':', poles down';if(lines)return save(BUS.outline(M,views.value,u),'image/svg+xml',`${M.name}, ${FILE[views.value]}${end}.svg`);get.disabled=true;get.textContent='Making the file…';await new Promise(q=>setTimeout(q,30));try{save(await BUS.glb(M,u,signTex),'model/gltf-binary',`${M.name}${end}.glb`)}finally{get.disabled=false;get.textContent='Download 3D'}};
+  get.textContent='Download 3D';get.onclick=async()=>{const u=up.to,end=u?'':', poles down';if(lines)return UI.save(BUS.outline(M,views.value,u),'image/svg+xml',`${M.name}, ${FILE[views.value]}${end}.svg`);get.disabled=true;get.textContent='Making the file…';await new Promise(q=>setTimeout(q,30));try{UI.save(await BUS.glb(M,u,signTex),'model/gltf-binary',`${M.name}${end}.glb`)}finally{get.disabled=false;get.textContent='Download 3D'}};
   /* drag to turn; it keeps turning a little after you let go */
   cv3.addEventListener('pointerdown',e=>{if(drag||e.button)return;cv3.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp};vx=vy=0;yaw.jump(yaw.v);pit.jump(pit.v)});
   cv3.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(4,e.timeStamp-drag.t)/1000;if(!dx&&!dy)return;if(views.value)views.set('');const k=-.0062;yaw.jump(yaw.v+dx*k);pit.jump(Math.max(-.02,Math.min(1.52,pit.v+dy*.005)));vx=vx*.6+dx*k/dt*.4;vy=vy*.6+dy*.005/dt*.4;Object.assign(drag,{x:e.clientX,y:e.clientY,t:e.timeStamp});dirty=1});
@@ -2267,6 +2285,21 @@ const round=P=>P.map(([x,y,r],i)=>{const n=P.length,a=P[(i+n-1)%n],b=P[(i+1)%n],
 const shapes=[],d=[];let W=0;CAPS.forEach((L,i)=>{const o=L.slice(1).map(P=>P&&round(P.map(([x,y,r])=>[W+x+(1000-y)*SLANT,y,r])));shapes.push(o);W+=L[0]+(GAPS[i]||0);
   for(const Q of o)if(Q)d.push(Q.map((c,k)=>`${k?'L':'M'}${c.a.map(Math.round)}A${Math.round(c.r)} ${Math.round(c.r)} 0 0 ${c.s} ${c.b.map(Math.round)}`).join('')+'Z')});W+=1000*SLANT;
 const svg=(ink='currentColor')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(W)} 1000" aria-hidden="true"><path fill="${ink}" fill-rule="evenodd" d="${d.join('')}"/></svg>`;
+/* the fast cut of the same letters: wider, leaning more, with bars that end in a blade. The slit of the E can run through the whole word */
+const FAST=[
+  [1060,[[0,0,0],[1130,0,0],[950,262,150],[0,262,0]],[[0,369,0],[960,369,0],[800,631,130],[345,631,0],[345,738,0],[1060,738,0],[880,1000,150],[0,1000,0]]],
+  [1090,[[0,0,330],[1160,0,0],[980,262,150],[345,262,120],[345,738,120],[735,738,0],[735,640,0],[530,640,0],[680,430,0],[1090,430,0],[1090,1000,0],[0,1000,330]]],
+  [1110,[[0,0,330],[1110,0,400],[1110,1000,330],[0,1000,400]],0,[[345,262,130],[765,262,170],[765,738,130],[345,738,170]]],
+  [1010,[[140,0,0],[1130,0,0],[950,262,150],[725,262,0],[725,1000,0],[380,1000,0],[380,262,0],[-40,262,0]]],
+  [1090,[[0,0,0],[1090,0,330],[1090,640,270],[700,640,0],[1180,1000,0],[660,1000,0],[0,560,0],[0,369,0],[745,369,55],[745,262,55],[0,262,0]]],
+  [345,[[0,0,0],[345,0,0],[345,1000,0],[0,1000,0]]],
+  [1090,[[0,0,0],[1090,0,330],[1090,690,320],[345,690,0],[345,1000,0],[0,1000,0]],0,[[345,262,0],[745,262,75],[745,428,75],[345,428,0]]]],LEAN=.36;
+let FW=0;const fast=[];{const gap=[70,70,20,175,150,75];FAST.forEach((L,i)=>{for(const P of L.slice(1))if(P)fast.push(round(P.map(([x,y,r])=>[FW+x+(1000-y)*LEAN,y,r])).map((c,k)=>`${k?'L':'M'}${c.a.map(Math.round)}${c.r>1?`A${Math.round(c.r)} ${Math.round(c.r)} 0 0 ${c.s} ${c.b.map(Math.round)}`:''}`).join('')+'Z');FW+=L[0]+(gap[i]||0)});FW+=1000*LEAN}
+/* the versions. A band is a slice of the word from y to y: the slices come in one after the other when the logo is seen */
+const BANDS={solid:[[-5,1005]],cut:[[-5,262],[369,1005]],stripes:Array.from({length:9},(_,i)=>{const h=22+i*9.2;return[i*113.5+(i?0:-2),i*113.5+h]}),sunset:[[-5,40],[100,162],[212,286],[326,404],[432,508],[524,1005]]};let uid=0;
+const cut2=(kind,ink='currentColor')=>{const id='eg'+ ++uid,D=fast.join(''),m=kind==='outline'?90:0,p=`<path fill-rule="evenodd" d="${D}"/>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-m} ${-m} ${Math.round(FW)+m*2} ${1000+m*2}" fill="${ink}" aria-hidden="true">`+(kind==='outline'?`<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${-m}" y="${-m}" width="${Math.round(FW)+m*2}" height="${1000+m*2}"><path d="${D}" fill="#fff" stroke="#fff" stroke-width="136" stroke-miterlimit="3"/><path d="${D}" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="88" stroke-miterlimit="3"/></mask></defs><g class="b" style="--i:0;--x:-900px">${p}</g><g class="ring"><rect x="${-m}" y="${-m}" width="${Math.round(FW)+m*2}" height="${1000+m*2}" mask="url(#${id})"/></g>`
+    :BANDS[kind].map(([a,b],i)=>`<clipPath id="${id}-${i}"><rect x="-200" y="${a.toFixed(0)}" width="${Math.round(FW)+400}" height="${(b-a).toFixed(0)}"/></clipPath><g clip-path="url(#${id}-${i})"><g class="b" style="--i:${i};--x:${kind==='cut'&&i?1100:-1100}px">${p}</g></g>`).join(''))+'</svg>'};
 /* the same letters as points, in the height of a capital, with the middle of the word at 0 and y up */
 const arcs=Q=>Q.flatMap(c=>{const a=Math.atan2(c.a[1]-c.c[1],c.a[0]-c.c[0]);let w=Math.atan2(c.b[1]-c.c[1],c.b[0]-c.c[0])-a;w-=2*Math.PI*Math.round(w/2/Math.PI);const n=Math.max(2,Math.ceil(Math.abs(w)/.13));return Array.from({length:n+1},(_,i)=>[c.c[0]+c.r*Math.cos(a+w*i/n),c.c[1]+c.r*Math.sin(a+w*i/n)])});
 const area=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0),clean=P=>P.filter((p,i)=>{const q=P[(i+1)%P.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>1e-4});
@@ -2323,7 +2356,7 @@ class Show{
       g.uniformMatrix3fv(u('R'),false,[a*e+b*d*f,c*f,-b*e+a*d*f,-a*f+b*d*e,c*e,b*f+a*d*e,b*c,-d,a*c]);g.uniform3f(u('T'),0,-drop*o.near,D*(1-1/o.zoom));for(const q of['white','shine','run','lamp'])g.uniform1f(u(q),o[q]);
       g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(u('share'),1/n);g.uniform1f(u('grain'),j*7.3);g.disable(g.BLEND);g.colorMask(false,false,false,false);g.drawArrays(g.TRIANGLES,0,w.n);g.colorMask(true,true,true,true);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.drawArrays(g.TRIANGLES,0,w.n)}
     if(o.glint>.01)quad(at[0]+far*.985,at[1]-.47*cap,cap*2.6,cap*2.6,o.glint)}}
-return{svg,Show,IN,LAND,OUT,W,lit,flat,line}})();
+return{svg,cut:cut2,Show,IN,LAND,OUT,W,lit,flat,line}})();
 const SCN={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10]};
 const songLen=T=>T.form.length*8*60/T.bpm+2;
 function song(T){
@@ -2412,12 +2445,13 @@ const once=(els,f,o)=>{const w=new IntersectionObserver(q=>q.forEach(e=>{if(e.is
 const euro=n=>n.toLocaleString('lt-LT').replace(/\s/g,' ')+' €'; // 574990 -> 574 990 €
 
 /* ---------- rooms: one address for each, the line of stops at the top, and the move from room to room ---------- */
-const ROOM=(()=>{const LIST=[['home','Home','#cf1720'],['signs','Signs'],['models','Models'],['museum','Museum'],['tracks','Tracks'],['oftjoy','oft joy']],root=document.documentElement,el=k=>$(`[data-room=${k}].room`),hooks={},pos={};let cur=null,vt=null,keyed=0,rect=null;
-  const TITLE={home:'Vilnius ant ratų: destination displays and trolleybuses',signs:'Signs, Vilnius ant ratų',models:'Trolleybuses in 3D, Vilnius ant ratų',museum:'Museum, Vilnius ant ratų',tracks:'Tracks, Vilnius ant ratų',oftjoy:'oft joy, Vilnius ant ratų'};
+const ROOM=(()=>{const LIST=[['home','Home','#cf1720'],['signs','Signs'],['models','Models'],['museum','Museum'],['tracks','Tracks'],['egotrip','EGOTRIP','','tracks'],['oftjoy','oft joy']],root=document.documentElement,el=k=>$(`[data-room=${k}].room`),hooks={},pos={};let cur=null,vt=null,keyed=0,rect=null;
+  const TITLE={home:'Vilnius ant ratų: destination displays and trolleybuses',signs:'Signs, Vilnius ant ratų',models:'Trolleybuses in 3D, Vilnius ant ratų',museum:'Museum, Vilnius ant ratų',tracks:'Tracks, Vilnius ant ratų',egotrip:'EGOTRIP, Vilnius ant ratų',oftjoy:'oft joy, Vilnius ant ratų'};
   const of=h=>{h=h.replace(/^#/,'');const k=h.split('/')[0];return k!=='home'&&LIST.some(r=>r[0]===k)?k:h&&ROUTES.some(r=>slug(r)===h)?'signs':'home'};
-  const line=UI.line($('#line'),LIST.map(([k,t])=>[k,t,k==='home'?'#home':'#'+k]));
+  const line=UI.line($('#line'),LIST.filter(q=>!q[3]).map(([k,t])=>[k,t,k==='home'?'#home':'#'+k]));
   const swap=(k,y)=>{hooks[cur]?.out?.();LIST.forEach(([q])=>el(q).hidden=q!==k);root.classList.add('snap');root.dataset.room=k;cur=k;setTimeout(()=>root.classList.remove('snap'),80);document.title=TITLE[k];$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();hooks[k]?.in?.();scrollTo({top:y,behavior:'instant'})};
-  const show=(k,{snap,back,then}={})=>{if(k===cur){then();return}const from=LIST.findIndex(r=>r[0]===cur),to=LIST.findIndex(r=>r[0]===k),y=back&&pos[k]||0,first=cur===null,r=rect;rect=null;line.set(k,first||keyed);
+  const show=(k,{snap,back,then}={})=>{if(k===cur){then();return}const from=LIST.findIndex(r=>r[0]===cur),to=LIST.findIndex(r=>r[0]===k),y=back&&pos[k]||0,first=cur===null,r=rect;rect=null;line.set(LIST[to][3]||k,first||keyed); // a room without a stop of its own belongs to another one
+   
     const done=()=>{if(!first)el(k).focus({preventScroll:true});then()};vt?.skipTransition();
     if(first||snap||keyed||still.matches||!document.startViewTransition){swap(k,y);done();return}
     const v=vt=document.startViewTransition(()=>{swap(k,y);done()});const an=[];v.finished.finally(()=>{an.forEach(a=>a.cancel());if(vt===v)vt=null});
@@ -2645,12 +2679,13 @@ document.querySelectorAll('.panel').forEach(p=>{p.setAttribute('role','tabpanel'
     $('#blocks').innerHTML=BLOCK('signs','Signs','Write anything on the signs of Vilnius buses and trolleybuses.',{w:7,b:'#121316',f:'#f4f2ea',h:430},`<div class="live"><canvas></canvas><div class="ctl">${UI.field('t','Number and text',{ph:'7 Stotis',max:60})}</div></div>`)
       +BLOCK('tracks','Tracks','17 tracks by oft joy, 16 of them named after trolleybus routes.',{w:5,b:'#f4f3ec',f:'#b9141c',h:430},`<div class="nums live">${TRACKS.map(T=>`<a href="#tracks/${TID(T)}" aria-label="Play ${TNAME(T).replace('???','')}">${T.logo?EGO.svg():T.n}</a>`).join('')}</div>`)
       +BLOCK('museum','Museum','What Vilnius paid for its buses, trolleybuses, screens and dashboards.',{w:12,b:'#cf1720',f:'#fff',h:400},`<div class="parade"><div>${side}${side}</div></div>`)
+      +BLOCK('egotrip','EGOTRIP','The logo of the last track, in 3D and in five fast cuts.',{w:12,b:'#060607',f:'#fff',h:380},`<div class="word">${EGO.cut('sunset')}</div>`)
       +BLOCK('models','3D models','Seven trolleybuses to turn, light up and download.',{w:8,b:'#cdd9e6',f:'#171d3f',h:400},`<div class="fronts live">${front}</div>`)
       +BLOCK('oftjoy','oft joy','The artist behind the tracks.',{w:4,b:'#ffd21f',f:'#17181b',h:400},'<canvas class="live"></canvas>');
     const B=$('#blocks'),bl=[...B.children],w=new IntersectionObserver(q=>q.forEach(e=>e.target.classList.toggle('see',e.isIntersecting)));bl.forEach(b=>w.observe(b));
     live=UI.sign($('canvas',bl[0]),'t215');const inp=$('input',bl[0]),TALK=[['','VILNIUS ANT RATŲ'],['2','SAULĖTEKIS'],['','LABAS, VILNIAU!'],['7','STOTIS']];let n=0,wait=0;const talk=()=>{if(inp.value.trim())return;const[a,b]=TALK[n++%TALK.length];live.say({n:a,a:b});if(!still.matches)wait=setTimeout(talk,5200)};talk();
     inp.oninput=()=>{clearTimeout(wait);const v=inp.value.trim();if(!v){wait=setTimeout(talk,1200);return}const m=/^([a-z]?\d{1,3}[a-z]?)(?:\s+(.*))?$/i.exec(v);live.say(m?{n:m[1].toUpperCase(),a:m[2]||''}:{a:v},null,1)};
-    UI.discs($('canvas',bl[4]),{lines:['oft','joy'],font:'joy',on:'#17181b',off:'#ffdc4a',back:'#ffd21f',pad:1,gap:3})}}
+    UI.discs($('canvas',bl[5]),{lines:['oft','joy'],font:'joy',on:'#17181b',off:'#ffdc4a',back:'#ffd21f',pad:1,gap:3})}}
 ROOM.sub(h=>{const n=ROUTES.findIndex(r=>slug(r)===h.slice(1));if(n>=0&&aR.value!==String(n))aR.pick(n)});
 ROOM.on('models',{in(){bus.fit()}});
 ROOM.sub(h=>{const m=/^#models\/(.+)$/.exec(h);if(m&&MODELS.some(q=>q.id===m[1]))bus.pick(m[1])});
@@ -2738,6 +2773,19 @@ function things(){const eur=(a,b,c)=>`<div class="lab"><h3>${a}</h3><p class="eu
 ROOM.on('museum',{in(){if(!built)make();beat=setInterval(()=>{if(!document.hidden)live.forEach(f=>f())},3000)},out(){clearInterval(beat)}})}
 
 /* ---------- oft joy ---------- */
+/* ---------- the egotrip room ---------- */
+{let made=0,show=null,cv,raf=0,t0=0,on=false;const HOLD=5.4,LOOP=7.1,L=[['Original','',()=>EGO.svg(),1],['3D'],['Fast','inv','solid',1],['Cut','','cut'],['Outline','inv','outline'],['Stripes','inv turn','stripes'],['Sunset','','sunset']];
+const make=()=>{made=1;const box=$('#logos');box.innerHTML=L.map(([t,c,k,f],i)=>t==='3D'?`<article class="logo full see"><div class="art"><canvas role="img" aria-label="EGOTRIP in 3D"></canvas></div><div class="row"><h2>3D</h2><a class="btn soft" href="#tracks/egotrip">Play the track</a></div></article>`
+    :`<article class="logo ${c}${f?' full':''}"><div class="art">${typeof k==='string'?EGO.cut(k):k()}</div><div class="row"><h2>${t}</h2><button type="button" class="btn soft" data-i="${i}" aria-label="Download SVG: ${t}">Download SVG</button></div></article>`).join('');
+  box.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const[t,,k]=L[b.dataset.i];UI.save(typeof k==='string'?EGO.cut(k,'#000'):EGO.svg('#000'),'image/svg+xml',`EGOTRIP ${t.toLowerCase()}.svg`)};
+  const all=[...box.children];once(all,e=>e.classList.add('see'),{threshold:.3});
+  for(const e of all)e.onpointerenter=q=>{if(q.pointerType==='mouse'&&e.classList.contains('see')&&!still.matches)for(const a of e.getAnimations({subtree:true}))if(a.animationName){if(a.playState==='finished'){a.currentTime=0;a.play()}}};
+  cv=$('canvas',box);try{show=new EGO.Show(cv)}catch(e){cv.replaceWith(Object.assign(document.createElement('div'),{innerHTML:EGO.svg()}).firstChild);return}
+  new IntersectionObserver(q=>{const y=q[q.length-1].isIntersecting;if(y===on)return;on=y;if(y){t0=performance.now()+120;go()}}).observe(cv);new ResizeObserver(()=>{if(ROOM.cur==='egotrip')draw(performance.now())}).observe(cv)};
+/* the same flight as in the player, over and over: in, a moment of rest, out past the camera */
+const draw=t=>{const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const u=still.matches?3:(t-t0)/1000%LOOP;show.draw(u,u>HOLD?u-HOLD:-1,[w/2,h*.47],w*(w/k>700?.62:.8)/EGO.W*1000)};
+const go=()=>{cancelAnimationFrame(raf);const f=t=>{if(!on||ROOM.cur!=='egotrip')return;draw(t);if(!still.matches)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ROOM.on('egotrip',{in(){if(!made)make();if(show&&on){t0=performance.now()+120;go()}},out(){cancelAnimationFrame(raf)}})}
 {let joy=null;ROOM.on('oftjoy',{in(){if(joy)joy.write();else joy=UI.discs($('#joy'),{lines:['oft joy'],font:'joy',on:'#17181b',off:'#ffdc4a',back:'#ffd21f',pad:4,gap:5})}})}
 
 /* wide signs take the whole width, the others stand two in a row */
