@@ -2485,7 +2485,7 @@ function turnBoard(t,W,H){let u=turn?(t-turn.t)/1350:9; // the whole turn takes 
   edges[0].style.filter=`brightness(${Math.max(.12,.5*cs+.9*sn)})`;edges[1].style.filter=`brightness(${Math.max(.12,-.5*cs)})`;
   if(!turn.puff&&u>.24){turn.puff=1;const b=turn.box,cy=b.top+h/2;for(const q of dust){const X=q.x*innerWidth,Y=q.y*innerHeight,k=Math.exp(-(((Y-cy)/(h*2.2))**2))*(X>b.left-60&&X<b.right+60?1:0);if(k>.02){q.vy=(Y<cy?-1:1)*k*(.1+.25*q.z);q.vx=(X/innerWidth-.5)*k*.16}}}} // the board pushes the air
 /* EGOTRIP in 3D comes up from the bottom of the window, in front of everything. The line with "oft joy" and the title is flat, on the canvas of the sign. Each word lands on the first beat of a bar */
-const eg=$('#pEgo'),WAIT=[.26,.42];let show=null,born=[0,0],was3='',was2='';
+const eg=$('#pEgo'),WAIT=[.72,.42];let show=null,born=[0,0],was3='',was2='';
 eg.addEventListener('webglcontextlost',e=>{e.preventDefault();show=null});eg.addEventListener('webglcontextrestored',()=>{show=null;was3=''});
 function fly(t,dt){if(t>due){const n=1-si,bar=T.mine||T.file?0:240/T.bpm;if(!bar||!src||(pos()+WAIT[n]+EGO.LAND[n])%bar<.05||t>due+bar*1000){go(n,t);born[n]=t+WAIT[n]*1000}}
   if(turn&&t>born[si]+EGO.IN[si]*1000)turn=null;
