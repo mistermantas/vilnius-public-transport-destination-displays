@@ -129,6 +129,10 @@ Routes, stops and trips to the depot come from [stops.lt](https://www.stops.lt/v
 
 This is an unofficial project. The City of Vilnius, its transport authority JUDU and the operators are not involved.
 
+## Fonts
+
+The [fonts](fonts) folder holds the free fonts of the VAR room, each with its own open licence (SIL OFL). Alphazet by [Type Forward](https://typeforward.com) is not in it: its licence allows graphics, but not sharing the file.
+
 ## License
 
 The code is under the [MIT License](LICENSE). It does not cover the JUDU and Vilnius logos, which belong to their owners, or the embedded [Montserrat](https://github.com/JulietaUla/Montserrat) font, which is under the SIL Open Font License 1.1.
