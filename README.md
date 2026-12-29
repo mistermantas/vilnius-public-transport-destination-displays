@@ -10,7 +10,7 @@ The site is one file with nine rooms. The line of stops at the top takes you bet
 
 | Room | What is there |
 | --- | --- |
-| Home | A trolleybus drives in for each track. Below it, one block for every other room. |
+| Home | A trolleybus drives in for each track. Below it, one block for every other room, and one for the oral history project about Soviet Vilnius along route 7: [videos](https://www.youtube.com/playlist?list=PLRmOJhHv-PXlHxSj6vezhFELXQD-sOae2) and [article](https://edukamentas.lt/wiki/istorija/sovietinis-vilnius), both in Lithuanian. |
 | [Signs](https://vilnius.oftjoy.com/#signs) | Every sign and inside screen |
 | [Models](https://vilnius.oftjoy.com/#models) | Seven trolleybuses in 3D or as line drawings |
 | [Museum](https://vilnius.oftjoy.com/#museum) | What Vilnius runs and what it paid, shown on the signs themselves, with the inside screens and dashboards |
